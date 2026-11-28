@@ -10,8 +10,9 @@ import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 import { SITE_ORG_NAME } from "@/lib/site"
 
-const HUB_TITLE = "Location de benne en Île-de-France · communes desservies"
-const HUB_DESCRIPTION = `Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes. Paris, petite et grande couronne : commande en ligne ${SITE_ORG_NAME}.`
+const HUB_TITLE =
+  "Location de benne Île-de-France, Oise et Eure-et-Loir · communes desservies"
+const HUB_DESCRIPTION = `Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes. Île-de-France, Oise (60) et Eure-et-Loir (28) : commande en ligne ${SITE_ORG_NAME}.`
 
 export const metadata: Metadata = {
   title: { absolute: withBrandTitle(HUB_TITLE) },
@@ -49,11 +50,11 @@ export default function LocationBenneHubPage() {
           intent: "default",
           title: HUB_TITLE,
           description: HUB_DESCRIPTION,
-          h1Line1: "Location de benne en Île-de-France",
+          h1Line1: "Location de benne : Île-de-France, Oise et Eure-et-Loir",
           h1Line2: "Commande en ligne, tarif avant validation",
           intro:
-            "Dès 330 € HT · tarif selon adresse et déchet · commande en 2 minutes.",
-          chipLabel: "Gestion des déchets · Île-de-France",
+            "Dès 330 € HT · tarif selon adresse et déchet · commande en 2 minutes · IDF, 60 et 28.",
+          chipLabel: "Gestion des déchets · IDF · Oise · Eure-et-Loir",
           canonicalPath: "/location-benne",
         }}
       />

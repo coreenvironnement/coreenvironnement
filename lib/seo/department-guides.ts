@@ -26,6 +26,7 @@ export type DepartmentGuideCopy = {
   lead: string
   tarif: string
   particuliers: string
+  professionnels: string
   pose: string
 }
 
@@ -40,6 +41,10 @@ const FROM_PRICE = `${ENTRY_PRICE_LABEL} pour une benne 8 m³ gravats propres. T
 
 const TARIF_BLOCK = `Le forfait le plus accessible est la benne 8 m³ gravats propres : ${ENTRY_PRICE_HT_LABEL}, soit ${ENTRY_TTC} € TTC pour un particulier. Les autres volumes et déchets sont plus élevés. Le récapitulatif affiche le montant avant validation.`
 
+function proBloc(deptSlug: DepartmentGuideSlug): string {
+  return `Chantiers et entreprises : tarifs HT, BSD et demandes récurrentes — page professionnels dédiée au département (/professionnels/location-benne/${deptSlug}).`
+}
+
 const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
   "75-paris": {
     title: `Location de benne Paris ${ENTRY_PRICE_LABEL}`,
@@ -49,6 +54,7 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Commande en ligne en quelques minutes. Choisissez le type de déchet, le volume et la date à partir de 24 h après votre demande.",
+    professionnels: proBloc("75-paris"),
     pose:
       "Précisez l’accès camion et l’emplacement de pose. Sur voie publique, vérifiez les règles locales avant de valider.",
   },
@@ -60,6 +66,7 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Particuliers et pros : décrivez vos déchets via les catégories du site, puis validez adresse et date.",
+    professionnels: proBloc("77-seine-et-marne"),
     pose:
       "Indiquez rue, accès et stationnement. En cas de doute, contactez CORE avant la livraison.",
   },
@@ -71,6 +78,7 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Travaux, rénovation ou débarras : choisissez le flux dans le tunnel, puis indiquez l’adresse et la date souhaitée.",
+    professionnels: proBloc("78-yvelines"),
     pose:
       "Signalez l’emplacement prévu et les contraintes d’accès. Les règles de voirie dépendent de la commune.",
   },
@@ -82,6 +90,7 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Le tunnel vous guide vers les forfaits disponibles. Date minimale : 24 h après la commande.",
+    professionnels: proBloc("91-essonne"),
     pose:
       "Décrivez où la benne peut être déposée et la largeur disponible pour le camion.",
   },
@@ -93,6 +102,7 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Gravats, mélange non dangereux et autres flux du catalogue : adresse, accès et date dans le formulaire en ligne.",
+    professionnels: proBloc("92-hauts-de-seine"),
     pose:
       "Précisez emplacement, largeur de rue et stationnement. Appelez si l’accès est incertain.",
   },
@@ -104,6 +114,7 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Identifiez le type de déchets, le volume et l’adresse. Les flux acceptés sont ceux affichés dans le tunnel.",
+    professionnels: proBloc("93-seine-saint-denis"),
     pose:
       "Indiquez accès camion et emplacement. Les contraintes de voirie varient selon l’adresse exacte.",
   },
@@ -115,6 +126,7 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Rénovation, travaux ou débarras : sélectionnez la famille de déchets, puis complétez adresse et date.",
+    professionnels: proBloc("94-val-de-marne"),
     pose:
       "Précisez la pose prévue et les obstacles éventuels (portail, rue étroite).",
   },
@@ -126,28 +138,31 @@ const GUIDES: Record<DepartmentGuideSlug, DepartmentGuideCopy> = {
     tarif: TARIF_BLOCK,
     particuliers:
       "Commande particulier ou demande pro : même point de départ en ligne, montant TTC visible pour les particuliers au récapitulatif.",
+    professionnels: proBloc("95-val-d-oise"),
     pose:
       "Signalez l’accès et l’emplacement. Contactez CORE si la rue ou le stationnement est complexe.",
   },
   "28-eure-et-loir": {
     title: `Location de benne 28 ${ENTRY_PRICE_LABEL}`,
-    description: `${FROM_PRICE} Eure-et-Loir : Chartres, Dreux et communes voisines.`,
+    description: `${FROM_PRICE} Eure-et-Loir : Chartres, Dreux, Châteaudun, Nogent-le-Roi et communes voisines.`,
     lead:
-      `Chartres, Dreux et l’Eure-et-Loir : ${ENTRY_PRICE_LABEL} pour une benne 8 m³ gravats propres. Tarif selon adresse et déchet, commande en ligne.`,
+      `Chartres, Dreux, Lucé, Châteaudun et l’Eure-et-Loir : ${ENTRY_PRICE_LABEL} pour une benne 8 m³ gravats propres. Tarif selon adresse et déchet, commande en ligne.`,
     tarif: TARIF_BLOCK,
     particuliers:
       "Travaux, rénovation ou débarras : sélectionnez le type de déchets, le volume et l’adresse dans le tunnel en ligne.",
+    professionnels: proBloc("28-eure-et-loir"),
     pose:
       "Précisez l’emplacement de pose et l’accès camion. Contactez CORE en cas de doute sur la voirie.",
   },
   "60-oise": {
     title: `Location de benne 60 ${ENTRY_PRICE_LABEL}`,
-    description: `${FROM_PRICE} Oise : Beauvais, Compiègne, Creil et communes voisines.`,
+    description: `${FROM_PRICE} Oise : Beauvais, Compiègne, Creil, Senlis, Noyon et communes voisines.`,
     lead:
-      `Beauvais, Compiègne, Creil et l’Oise : ${ENTRY_PRICE_LABEL} pour une benne 8 m³ gravats propres. Même catalogue, tarif en ligne selon adresse et déchet.`,
+      `Beauvais, Compiègne, Creil, Chambly et l’Oise : ${ENTRY_PRICE_LABEL} pour une benne 8 m³ gravats propres. Même catalogue, tarif en ligne selon adresse et déchet.`,
     tarif: TARIF_BLOCK,
     particuliers:
       "Commande particulier en quelques minutes : déchets, volume, date et adresse au récapitulatif TTC.",
+    professionnels: proBloc("60-oise"),
     pose:
       "Indiquez rue, accès et stationnement. Les contraintes de pose dépendent de votre commune.",
   },

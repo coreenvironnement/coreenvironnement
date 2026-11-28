@@ -136,7 +136,14 @@ export function VitrineHomeClient({
           ) : null}
           {hubPage ? <VitrineSeoPricingSection showHubLink={false} /> : null}
           {localSeoData ? <VitrineLocalSeo seoVariant={seoVariant} /> : null}
-          <VitrineAudienceSwitch mode="particulier" />
+          <VitrineAudienceSwitch
+            mode="particulier"
+            proHref={
+              localSeoData
+                ? `/professionnels/location-benne/${localSeoData.slug}`
+                : undefined
+            }
+          />
           {particulierHome ? <VitrineParticulierIdfCommunes /> : null}
           <VitrineFinalCta />
         </main>

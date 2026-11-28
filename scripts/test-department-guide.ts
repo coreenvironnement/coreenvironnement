@@ -10,7 +10,7 @@ import { getDepartementPages, getLocalPageBySlug, getLocalPageCount } from "../l
 const errors: string[] = []
 const counts = getLocalPageCount()
 
-if (counts.total !== 484 || counts.departements !== 10) {
+if (counts.total !== 602 || counts.departements !== 10) {
   errors.push("Le nombre de routes SEO existantes a changé.")
 }
 
@@ -35,7 +35,8 @@ for (const slug of DEPARTMENT_GUIDE_SLUGS) {
     errors.push(`${slug}: copie du guide absente.`)
     continue
   }
-  const blob = `${copy.title} ${copy.description} ${copy.lead} ${copy.tarif} ${copy.particuliers} ${copy.pose}`.toLowerCase()
+  const blob =
+    `${copy.title} ${copy.description} ${copy.lead} ${copy.tarif} ${copy.particuliers} ${copy.professionnels} ${copy.pose}`.toLowerCase()
   if (!copy.title.includes("dès 330 €") || /\bHT\b/.test(copy.title)) {
     errors.push(`${slug}: le titre doit afficher 330 € sans la mention HT.`)
   }

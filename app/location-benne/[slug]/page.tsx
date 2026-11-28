@@ -5,6 +5,7 @@ import { VitrineJsonLd } from "@/components/seo/vitrine-json-ld"
 import { VitrineHome } from "@/components/vitrine/vitrine-home"
 import { getDepartmentGuideMeta } from "@/lib/seo/department-guides"
 import { buildLocalDescription, buildLocalTitle } from "@/lib/seo/local-copy"
+import { resolveParticulierLocalIndexing } from "@/lib/seo/local-canonical"
 import { getAllLocalPageSlugs, getLocalPageBySlug } from "@/lib/seo/local-pages"
 import {
   getShareOpenGraphImages,
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!page) return {}
 
   const siteUrl = getSiteUrl()
-  const canonical = `${siteUrl}/location-benne/${page.slug}`
+  const indexing = resolveParticulierLocalIndexing(page)
+  const canonical = `${siteUrl}${indexing.canonicalPath}`
   const guideMeta = getDepartmentGuideMeta(page)
   const title = guideMeta?.title ?? buildLocalTitle(page)
   const description = guideMeta?.description ?? buildLocalDescription(page)
@@ -53,7 +55,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       images: getShareTwitterImages(),
     },
-    robots: { index: true, follow: true },
+    robots: {
+      index: indexing.index,
+      follow: indexing.follow,
+    },
   }
 }
 

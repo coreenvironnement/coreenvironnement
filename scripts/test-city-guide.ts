@@ -21,11 +21,11 @@ const allSlugs = getAllLocalPageSlugs()
 const sourcedSlugs = new Set<string>()
 
 if (
-  counts.total !== 484 ||
+  counts.total !== 602 ||
   counts.departements !== 10 ||
-  counts.villes !== 318 ||
-  counts.longtail !== 156 ||
-  allSlugs.length !== 484
+  counts.villes !== 340 ||
+  counts.longtail !== 252 ||
+  allSlugs.length !== 602
 ) {
   errors.push("Le nombre de routes SEO existantes a changé.")
 }
@@ -79,7 +79,7 @@ if (/<h1[\s>]/i.test(guideSource)) {
 if (!homeSource.includes('localSeoData?.type === "ville"')) {
   errors.push("Le guide doit rester limité aux pages ville.")
 }
-if (!routeSource.includes("const canonical = `${siteUrl}/location-benne/${page.slug}`")) {
+if (!routeSource.includes("resolveParticulierLocalIndexing")) {
   errors.push("La formule canonical des pages locales a changé.")
 }
 if (CITY_OFFICIAL_INFO.some(({ citySlug }) => getLocalPageBySlug(citySlug)?.type === "longtail")) {

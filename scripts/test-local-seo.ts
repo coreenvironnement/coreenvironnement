@@ -5,7 +5,9 @@ import {
   buildLocalTitle,
 } from "../lib/seo/local-copy"
 import { buildLongtailTitle } from "../lib/seo/longtail-seo"
-import { getLocalPageBySlug } from "../lib/seo/local-pages"
+import { resolveParticulierLocalIndexing } from "../lib/seo/local-canonical"
+import { getLocalPageBySlug, getLocalPageCount } from "../lib/seo/local-pages"
+import { getProGeoLocalSlugs } from "../lib/seo/pro-local-copy"
 import { assertLocalSeoParity } from "../lib/seo/local-seo-parity"
 
 const result = assertLocalSeoParity()
@@ -53,6 +55,50 @@ if (
   checks.push(["longtail meaux title", false])
 }
 
+const particulierPoissy = getLocalPageBySlug("particulier-poissy")
+if (
+  !particulierPoissy ||
+  resolveParticulierLocalIndexing(particulierPoissy).canonicalPath !==
+    "/location-benne/poissy" ||
+  resolveParticulierLocalIndexing(particulierPoissy).index !== false
+) {
+  checks.push(["canonical particulier-poissy", false])
+}
+
+const professionnelVersailles = getLocalPageBySlug("professionnel-versailles")
+if (
+  !professionnelVersailles ||
+  resolveParticulierLocalIndexing(professionnelVersailles).canonicalPath !==
+    "/professionnels/location-benne/versailles" ||
+  resolveParticulierLocalIndexing(professionnelVersailles).index !== false
+) {
+  checks.push(["canonical professionnel-versailles", false])
+}
+
+const chartres = getLocalPageBySlug("chartres")
+if (!chartres || chartres.departementCode !== "28") {
+  checks.push(["ville chartres 28", false])
+}
+
+const gravatsChartres = getLocalPageBySlug("gravats-chartres")
+if (!gravatsChartres || gravatsChartres.departementCode !== "28") {
+  checks.push(["longtail gravats-chartres", false])
+}
+
+const proSlugs = getProGeoLocalSlugs()
+if (
+  !proSlugs.includes("28-eure-et-loir") ||
+  !proSlugs.includes("chartres") ||
+  !proSlugs.includes("60-oise")
+) {
+  checks.push(["pro geo slugs", false])
+}
+
+const count = getLocalPageCount()
+if (count.villes < 330) {
+  checks.push(["villes count 28/60", false])
+}
+
 const failed = checks.filter(([, ok]) => !ok)
 if (failed.length > 0) {
   console.error(failed.map(([name]) => name).join("\n"))
@@ -60,5 +106,5 @@ if (failed.length > 0) {
 }
 
 console.log(
-  `OK pages=${result.count.total} depts=${result.count.departements} villes=${result.count.villes} longtail=${result.count.longtail}`,
+  `OK pages=${result.count.total} depts=${result.count.departements} villes=${result.count.villes} longtail=${result.count.longtail} proGeo=${proSlugs.length}`,
 )

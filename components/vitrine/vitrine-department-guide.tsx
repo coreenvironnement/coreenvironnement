@@ -7,7 +7,7 @@ import { CheckmarkCircle02Icon } from "@hugeicons/core-free-icons"
 import { getDepartmentGuideCopy } from "@/lib/seo/department-guides"
 import type { LocalPage } from "@/lib/seo/local-copy"
 import { getCityPagesForDepartement } from "@/lib/seo/local-pages"
-import { getPrestationMeshLinksForDepartmentPage } from "@/lib/seo/prestation-mesh-lot1"
+import { getPrestationMeshLinksForDepartmentPage } from "@/lib/seo/prestation-mesh"
 import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from "@/lib/site"
 
 import { VITRINE_ICON_STROKE } from "./icons"
@@ -48,10 +48,11 @@ export function VitrineDepartmentGuide({ page }: { page: LocalPage }) {
             {copy.lead}
           </p>
 
-          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { title: "Tarif", body: copy.tarif },
               { title: "Particuliers", body: copy.particuliers },
+              { title: "Professionnels", body: copy.professionnels },
               { title: "Préparer la pose", body: copy.pose },
             ].map((card) => (
               <li
@@ -81,6 +82,14 @@ export function VitrineDepartmentGuide({ page }: { page: LocalPage }) {
                   </li>
                 ))}
               </ul>
+              <p className="mt-4 text-sm text-brand-muted">
+                <Link
+                  href={`/professionnels/location-benne/${page.slug}`}
+                  className="font-semibold text-brand-green underline-offset-2 hover:underline"
+                >
+                  Page professionnels {page.departementNom}
+                </Link>
+              </p>
             </div>
           ) : null}
 

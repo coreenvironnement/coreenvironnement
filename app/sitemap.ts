@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next"
 
+import { filterParticulierSitemapSlugs } from "@/lib/seo/local-canonical"
 import { getAllLocalPageSlugs, getLocalPageBySlug } from "@/lib/seo/local-pages"
+import { getProGeoLocalSlugs } from "@/lib/seo/pro-local-copy"
 import { getSiteUrl } from "@/lib/seo/site-url"
 
 /**
@@ -64,7 +66,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ]
 
-  const localPages: MetadataRoute.Sitemap = getAllLocalPageSlugs().map((slug) => {
+  const localSlugs = filterParticulierSitemapSlugs(getAllLocalPageSlugs())
+
+  const localPages: MetadataRoute.Sitemap = localSlugs.map((slug) => {
     const page = getLocalPageBySlug(slug)
     return {
       url: `${base}/location-benne/${slug}`,
@@ -74,5 +78,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   })
 
-  return [...staticPages, ...localPages]
+  const proLocalPages: MetadataRoute.Sitemap = getProGeoLocalSlugs().map((slug) => {
+    const page = getLocalPageBySlug(slug)
+    return {
+      url: `${base}/professionnels/location-benne/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: page?.type === "departement" ? 0.85 : 0.7,
+    }
+  })
+
+  return [...staticPages, ...localPages, ...proLocalPages]
 }

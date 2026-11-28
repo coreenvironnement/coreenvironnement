@@ -20,7 +20,42 @@ const DEPTS: Record<string, DeptRef> = {
   "93": { code: "93", nom: "Seine-Saint-Denis", slug: "93-seine-saint-denis" },
   "94": { code: "94", nom: "Val-de-Marne", slug: "94-val-de-marne" },
   "95": { code: "95", nom: "Val-d'Oise", slug: "95-val-d-oise" },
+  "28": { code: "28", nom: "Eure-et-Loir", slug: "28-eure-et-loir" },
+  "60": { code: "60", nom: "Oise", slug: "60-oise" },
 }
+
+const OUTER_DEPT_CITIES: CityRef[] = [
+  { name: "Chartres", dept: DEPTS["28"] },
+  { name: "Dreux", dept: DEPTS["28"] },
+  { name: "Lucé", dept: DEPTS["28"] },
+  { name: "Vernouillet", dept: DEPTS["28"] },
+  { name: "Mainvilliers", dept: DEPTS["28"] },
+  { name: "Châteaudun", dept: DEPTS["28"] },
+  { name: "Nogent-le-Roi", dept: DEPTS["28"] },
+  { name: "Lèves", dept: DEPTS["28"] },
+  { name: "Épernon", dept: DEPTS["28"] },
+  { name: "Illiers-Combray", dept: DEPTS["28"] },
+  { name: "Bailleau-l'Évêque", dept: DEPTS["28"] },
+  { name: "Beauvais", dept: DEPTS["60"] },
+  { name: "Compiègne", dept: DEPTS["60"] },
+  { name: "Creil", dept: DEPTS["60"] },
+  { name: "Senlis", dept: DEPTS["60"] },
+  { name: "Chantilly", dept: DEPTS["60"] },
+  { name: "Chambly", dept: DEPTS["60"] },
+  { name: "Nogent-sur-Oise", dept: DEPTS["60"] },
+  { name: "Montataire", dept: DEPTS["60"] },
+  { name: "Noyon", dept: DEPTS["60"] },
+  { name: "Clermont", dept: DEPTS["60"] },
+  { name: "Liancourt", dept: DEPTS["60"] },
+]
+
+const OUTER_DEPTS = [DEPTS["28"], DEPTS["60"]]
+const OUTER_PRESTATION_PREFIXES = [
+  "gravats",
+  "dib",
+  "enlevement-gravats",
+  "chantier",
+] as const
 
 function slugify(value: string) {
   return value
@@ -132,6 +167,7 @@ function buildLongTailPages(): LocalPage[] {
 
     if (rule.departments) {
       for (const dept of rule.departments) {
+        if (dept.code === "28" || dept.code === "60") continue
         const slug = `${rule.slugPrefix}-${dept.slug}`
         if (seenSlugs.has(slug)) continue
         seenSlugs.add(slug)
@@ -144,6 +180,36 @@ function buildLongTailPages(): LocalPage[] {
           departementSlug: dept.slug,
         })
       }
+    }
+  }
+
+  for (const prefix of OUTER_PRESTATION_PREFIXES) {
+    for (const city of OUTER_DEPT_CITIES) {
+      const slug = `${prefix}-${slugify(city.name)}`
+      if (seenSlugs.has(slug)) continue
+      seenSlugs.add(slug)
+      pages.push({
+        slug,
+        type: "longtail",
+        nom: city.name,
+        city: city.name,
+        departementCode: city.dept.code,
+        departementNom: city.dept.nom,
+        departementSlug: city.dept.slug,
+      })
+    }
+    for (const dept of OUTER_DEPTS) {
+      const slug = `${prefix}-${dept.slug}`
+      if (seenSlugs.has(slug)) continue
+      seenSlugs.add(slug)
+      pages.push({
+        slug,
+        type: "longtail",
+        nom: dept.nom,
+        departementCode: dept.code,
+        departementNom: dept.nom,
+        departementSlug: dept.slug,
+      })
     }
   }
 

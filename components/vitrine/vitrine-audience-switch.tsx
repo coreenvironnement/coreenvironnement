@@ -17,11 +17,22 @@ const AUDIENCE_META = {
   },
 } as const
 
-export function VitrineAudienceSwitch({ mode }: { mode: "particulier" | "pro" }) {
+export function VitrineAudienceSwitch({
+  mode,
+  particulierHref,
+  proHref,
+}: {
+  mode: "particulier" | "pro"
+  particulierHref?: string
+  proHref?: string
+}) {
   const copy =
     mode === "particulier"
-      ? particulierAccueil.switchPro
-      : particulierAccueil.switchParticulier
+      ? { ...particulierAccueil.switchPro, href: proHref ?? particulierAccueil.switchPro.href }
+      : {
+          ...particulierAccueil.switchParticulier,
+          href: particulierHref ?? particulierAccueil.switchParticulier.href,
+        }
   const { eyebrow, Icon, ctaClass } = AUDIENCE_META[mode]
 
   return (

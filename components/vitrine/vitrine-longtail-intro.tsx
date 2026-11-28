@@ -1,7 +1,7 @@
 "use client"
 
 import type { LocalPage } from "@/lib/seo/local-copy"
-import { buildLongtailTitle } from "@/lib/seo/longtail-seo"
+import { buildLongtailIntroParagraph, buildLongtailTitle } from "@/lib/seo/longtail-seo"
 import { getEntryPriceHt, getEntryPriceTtcParticulier } from "@/lib/seo/pricing-snapshot"
 
 import { useVitrineOrder } from "./order-context"
@@ -10,9 +10,6 @@ export function VitrineLongtailIntro({ page }: { page: LocalPage }) {
   const { openOrder } = useVitrineOrder()
   const ht = getEntryPriceHt()
   const ttc = getEntryPriceTtcParticulier()
-  const geo = page.city
-    ? `${page.city} (${page.departementCode})`
-    : `${page.departementNom} (${page.departementCode})`
 
   return (
     <section
@@ -28,8 +25,8 @@ export function VitrineLongtailIntro({ page }: { page: LocalPage }) {
             {buildLongtailTitle(page)}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-brand-muted">
-            Service {geo}. Dès {ht} € HT ({ttc} € TTC particulier pour une benne 8 m³ gravats propres).
-            Indiquez votre adresse et votre type de déchet : le montant s’affiche avant validation.
+            {buildLongtailIntroParagraph(page)} Dès {ht} € HT ({ttc} € TTC particulier pour une
+            benne 8 m³ gravats propres).
           </p>
           <button
             type="button"

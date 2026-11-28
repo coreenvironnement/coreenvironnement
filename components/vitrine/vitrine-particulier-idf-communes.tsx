@@ -6,7 +6,7 @@ import { HOME_EARLY_ALL_COMMUNES_LINK } from "@/lib/seo/early-local-links"
 import { localLinkPillClass } from "./vitrine-early-local-links"
 
 export function VitrineParticulierIdfCommunes() {
-  const { titre, intro, departements } = particulierAccueil.idfCommunes
+  const { titre, intro, departements, villesPhares } = particulierAccueil.idfCommunes
 
   return (
     <section
@@ -34,6 +34,22 @@ export function VitrineParticulierIdfCommunes() {
             </li>
           ))}
         </ul>
+        {villesPhares.length > 0 ? (
+          <>
+            <p className="mt-8 text-sm font-semibold text-brand-navy">
+              Eure-et-Loir et Oise — communes
+            </p>
+            <ul className="mt-3 flex flex-wrap justify-center gap-2">
+              {villesPhares.map(({ slug, label }) => (
+                <li key={slug}>
+                  <Link href={`/location-benne/${slug}`} className={localLinkPillClass}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
         <p className="mt-5">
           <Link
             href={HOME_EARLY_ALL_COMMUNES_LINK.href}

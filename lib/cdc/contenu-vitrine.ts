@@ -690,6 +690,14 @@ export const particulierAccueil = {
       { label: "Eure-et-Loir (28)", slug: "28-eure-et-loir" },
       { label: "Oise (60)", slug: "60-oise" },
     ],
+    /** Communes phares hors IDF — pages ville `/location-benne/{slug}`. */
+    villesPhares: [
+      { label: "Chartres", slug: "chartres", deptCode: "28" },
+      { label: "Dreux", slug: "dreux", deptCode: "28" },
+      { label: "Beauvais", slug: "beauvais", deptCode: "60" },
+      { label: "Compiègne", slug: "compiegne", deptCode: "60" },
+      { label: "Creil", slug: "creil", deptCode: "60" },
+    ],
   },
   faqTitre: "Vos questions sur la location de benne en Île-de-France",
   faqIntro:
@@ -834,40 +842,40 @@ export const professionnelsZonesInterventionSection = {
   intro:
     "Grâce à notre organisation en circuit court, nous mobilisons le camion disponible au plus près du lieu d'intervention sous 24 h ouvrées, limitant ainsi les trajets à vide et notre empreinte carbone.",
   departements: [
-    { label: "Paris (75)", href: "/location-benne/75-paris", deptCode: "75" },
+    { label: "Paris (75)", href: "/professionnels/location-benne/75-paris", deptCode: "75" },
     {
       label: "Seine-et-Marne (77)",
-      href: "/location-benne/77-seine-et-marne",
+      href: "/professionnels/location-benne/77-seine-et-marne",
       deptCode: "77",
     },
-    { label: "Yvelines (78)", href: "/location-benne/78-yvelines", deptCode: "78" },
-    { label: "Essonne (91)", href: "/location-benne/91-essonne", deptCode: "91" },
+    { label: "Yvelines (78)", href: "/professionnels/location-benne/78-yvelines", deptCode: "78" },
+    { label: "Essonne (91)", href: "/professionnels/location-benne/91-essonne", deptCode: "91" },
     {
       label: "Hauts-de-Seine (92)",
-      href: "/location-benne/92-hauts-de-seine",
+      href: "/professionnels/location-benne/92-hauts-de-seine",
       deptCode: "92",
     },
     {
       label: "Seine-Saint-Denis (93)",
-      href: "/location-benne/93-seine-saint-denis",
+      href: "/professionnels/location-benne/93-seine-saint-denis",
       deptCode: "93",
     },
     {
       label: "Val-de-Marne (94)",
-      href: "/location-benne/94-val-de-marne",
+      href: "/professionnels/location-benne/94-val-de-marne",
       deptCode: "94",
     },
     {
       label: "Val-d'Oise (95)",
-      href: "/location-benne/95-val-d-oise",
+      href: "/professionnels/location-benne/95-val-d-oise",
       deptCode: "95",
     },
     {
       label: "Eure-et-Loir (28)",
-      href: "/location-benne/28-eure-et-loir",
+      href: "/professionnels/location-benne/28-eure-et-loir",
       deptCode: "28",
     },
-    { label: "Oise (60)", href: "/location-benne/60-oise", deptCode: "60" },
+    { label: "Oise (60)", href: "/professionnels/location-benne/60-oise", deptCode: "60" },
   ],
 } as const
 

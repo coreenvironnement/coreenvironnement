@@ -5,7 +5,7 @@ import { ArrowUpRight01Icon, CheckmarkCircle02Icon, InformationCircleIcon } from
 
 import type { LocalPage } from "@/lib/seo/local-copy"
 import { getCityOfficialInfo } from "@/lib/seo/city-official-info"
-import { getPrestationMeshLinksForCityPage } from "@/lib/seo/prestation-mesh-lot1"
+import { getPrestationMeshLinksForCityPage } from "@/lib/seo/prestation-mesh"
 import {
   getEntryPriceHt,
   getEntryPriceTtcParticulier,
