@@ -13,9 +13,13 @@ import {
 import { VitrineAccountLinks } from "@/components/client-account-links"
 import { cn } from "@/lib/utils"
 
+import { particulierAccueil } from "@/lib/cdc/contenu-vitrine"
+
 import { VITRINE_ICON_STROKE } from "./icons"
 import { VitrineLogo } from "./logo"
 import { useVitrineOrder } from "./order-context"
+
+const VITRINE_HEADER_ESPACE_LABEL = "Mon espace" as const
 
 export const VITRINE_SCROLL_SOLID_THRESHOLD = 16
 
@@ -46,15 +50,25 @@ type NavItem = { label: string; id: string }
 const PARTICULIER_BASE = "/"
 const PRO_BASE = "/professionnels"
 
+/** Ordre conversion particulier : parcours → preuve → freins → aide → local → contact → marque (compte + CTA en bas du drawer). */
 const PARTICULIER_NAV: readonly NavItem[] = [
   { label: "Comment ça marche", id: "parcours" },
-  { label: "Conseils", id: "conseils" },
   { label: "Avis", id: "temoignages" },
   { label: "FAQ", id: "faq" },
+  { label: "Conseils", id: "conseils" },
+  { label: "Zones", id: "zones" },
 ]
 
+/** Pages secondaires : après ancres, avant compte + CTA (aligné footer : … → Qui sommes-nous → Contact). */
+const VITRINE_SECONDARY_PAGES: readonly { label: string; href: string }[] = [
+  { label: "Qui sommes-nous", href: "/qui-sommes-nous" },
+  { label: "Contactez-nous", href: "/contactez-nous" },
+]
+
+const QUI_SOMMES_NOUS_DESKTOP = VITRINE_SECONDARY_PAGES[0]
+
 const PRO_NAV: readonly NavItem[] = [
-  { label: "Comment ça marche", id: "fonctionnement" },
+  { label: "Nos solutions", id: "fonctionnement" },
   { label: "Engagements", id: "engagements" },
   { label: "Avis", id: "temoignages" },
   { label: "FAQ", id: "faq" },
@@ -73,23 +87,13 @@ const MOBILE_HEADER_TOUCH_CLASS =
 const MOBILE_HEADER_TOUCH_WIDTH_CLASS = "w-[calc(2.75rem*0.95)] shrink-0"
 
 /** Libellé compact (44 px) - équilibre avec le bouton menu ; le libellé complet reste en aria-label. */
-function AudienceMobileHeaderLabel({ isProPage }: { isProPage: boolean }) {
+function AudienceMobileHeaderLabel() {
   const lineClass =
     "w-full text-center text-[8px] font-semibold leading-[1.05] tracking-tight"
-  if (isProPage) {
-    return (
-      <span className="flex w-full flex-col items-center justify-center gap-px text-center leading-none">
-        <span className={lineClass}>Go</span>
-        <span className={lineClass}>page</span>
-        <span className={lineClass}>partic.</span>
-      </span>
-    )
-  }
   return (
     <span className="flex w-full flex-col items-center justify-center gap-px text-center leading-none">
-      <span className={lineClass}>Go</span>
-      <span className={lineClass}>page</span>
-      <span className={lineClass}>pro</span>
+      <span className={lineClass}>Mon</span>
+      <span className={lineClass}>espace</span>
     </span>
   )
 }
@@ -169,8 +173,11 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
 
   const logoHref = isProPage ? "/professionnels" : "/#accueil"
 
-  const hrefFor = (item: NavItem) =>
-    localIds.has(item.id) ? `#${item.id}` : `${baseHref}#${item.id}`
+  const hrefFor = (item: NavItem) => {
+    if (localIds.has(item.id)) return `#${item.id}`
+    if (!isProPage && item.id === "conseils") return "/blog#conseils"
+    return `${baseHref}#${item.id}`
+  }
 
   const onAnchorClick = (event: React.MouseEvent<HTMLAnchorElement>, item: NavItem) => {
     const target = localIds.has(item.id) ? document.getElementById(item.id) : null
@@ -192,10 +199,14 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
   }
 
   const audienceLink = isProPage
-    ? { label: "Go page particulier", href: "/" }
-    : { label: "Go page pro", href: "/professionnels" }
-
-  const audienceAriaLabel = audienceLink.label
+    ? {
+        label: VITRINE_HEADER_ESPACE_LABEL,
+        href: particulierAccueil.switchParticulier.href,
+      }
+  : {
+      label: VITRINE_HEADER_ESPACE_LABEL,
+      href: particulierAccueil.switchPro.href,
+    }
 
   const audienceUnderLogoClass = cn(
     "min-w-fit w-max max-w-[15rem] whitespace-nowrap rounded-full px-2.5 py-0.5 text-center text-[11px] font-semibold leading-tight transition-colors",
@@ -264,7 +275,8 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
                 <Link
                   href={audienceLink.href}
                   onClick={closeMenu}
-                  aria-label={audienceAriaLabel}
+                  aria-label={audienceLink.label}
+                  title={audienceLink.label}
                   className={audienceUnderLogoClass}
                 >
                   {audienceLink.label}
@@ -308,6 +320,24 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
                   />
                 </a>
               ))}
+              <Link
+                href={QUI_SOMMES_NOUS_DESKTOP.href}
+                onClick={closeMenu}
+                className={cn(
+                  "group relative whitespace-nowrap text-[14px] font-medium transition-colors duration-300 font-[family-name:var(--font-body)] xl:text-[15px]",
+                  solid
+                    ? "text-brand-navy hover:text-brand-navy/85"
+                    : "text-white/90 hover:text-white"
+                )}
+              >
+                {QUI_SOMMES_NOUS_DESKTOP.label}
+                <span
+                  className={cn(
+                    "absolute -bottom-[7px] left-0 h-px w-full origin-left scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100",
+                    solid ? "bg-brand-green" : "bg-white"
+                  )}
+                />
+              </Link>
             </nav>
 
             <div className="hidden items-center gap-2 lg:flex">
@@ -323,7 +353,7 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
               <Link
                 href={audienceLink.href}
                 onClick={closeMenu}
-                aria-label={audienceAriaLabel}
+                aria-label={audienceLink.label}
                 title={audienceLink.label}
                 className={cn(
                   MOBILE_HEADER_TOUCH_CLASS,
@@ -334,7 +364,7 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
                     : "border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/15"
                 )}
               >
-                <AudienceMobileHeaderLabel isProPage={isProPage} />
+                <AudienceMobileHeaderLabel />
               </Link>
             </div>
           </div>
@@ -381,21 +411,29 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
                 />
               </a>
             ))}
-            <Link
-              href={audienceLink.href}
-              onClick={closeMenu}
-              tabIndex={menuOpen ? 0 : -1}
-              className={MOBILE_LINK_CLASS}
-            >
-              {audienceLink.label}
-              <HugeiconsIcon
-                icon={ArrowUpRight01Icon}
-                size={18}
-                strokeWidth={VITRINE_ICON_STROKE}
-                className="opacity-50"
-              />
-            </Link>
-            <VitrineAccountLinks solid={solid} variant="mobile" onLinkClick={closeMenu} />
+            {VITRINE_SECONDARY_PAGES.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                onClick={closeMenu}
+                tabIndex={menuOpen ? 0 : -1}
+                className={MOBILE_LINK_CLASS}
+              >
+                {page.label}
+                <HugeiconsIcon
+                  icon={ArrowUpRight01Icon}
+                  size={18}
+                  strokeWidth={VITRINE_ICON_STROKE}
+                  className="opacity-50"
+                />
+              </Link>
+            ))}
+            <VitrineAccountLinks
+              solid={solid}
+              variant="mobile"
+              onLinkClick={closeMenu}
+              linkClassName={MOBILE_LINK_CLASS}
+            />
             <button
               type="button"
               onClick={handleOrder}

@@ -15,6 +15,7 @@ type AccountLink = { label: string; href: string }
 import type { VitrineNavContext } from "@/app/vitrine/nav-context-actions"
 
 const LOGIN_HREF = "/login?next=/espace/commandes"
+const MOBILE_GUEST_LABEL = "Connexion / créer un compte"
 
 function buildAccountLinks(ctx: VitrineNavContext): AccountLink[] {
   if (!ctx.isLoggedIn) {
@@ -42,12 +43,14 @@ type VitrineAccountLinksProps = {
   solid: boolean
   variant: "desktop" | "mobile"
   onLinkClick?: () => void
+  linkClassName?: string
 }
 
 export function VitrineAccountLinks({
   solid,
   variant,
   onLinkClick,
+  linkClassName,
 }: VitrineAccountLinksProps) {
   const [links, setLinks] = useState<AccountLink[] | null>(null)
   const [navCtx, setNavCtx] = useState<VitrineNavContext | null>(null)
@@ -66,42 +69,30 @@ export function VitrineAccountLinks({
   }, [])
 
   if (variant === "mobile") {
-    if (!links) {
-      return (
-        <Link
-          href="/login?next=/espace"
-          onClick={onLinkClick}
-          className="flex min-h-11 items-center justify-between border-b border-white/10 py-3 text-[17px] text-white/90 hover:text-white"
-        >
-          Connexion
-          <HugeiconsIcon
-            icon={ArrowUpRight01Icon}
-            size={18}
-            strokeWidth={VITRINE_ICON_STROKE}
-            className="opacity-50"
-          />
-        </Link>
-      )
-    }
+    const mobileLinkClass =
+      linkClassName ??
+      "group flex min-h-11 items-center justify-between border-b border-white/10 py-3 text-[17px] text-white/90 hover:text-white"
+
+    const mobileHref = navCtx ? resolveMonCompteHref(navCtx) : LOGIN_HREF
+    const mobileLabel =
+      navCtx && navCtx.isLoggedIn
+        ? (links?.[0]?.label ?? "Mon espace")
+        : MOBILE_GUEST_LABEL
+
     return (
-      <>
-        {links.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            onClick={onLinkClick}
-            className="group flex min-h-11 items-center justify-between border-b border-white/10 py-3 text-[17px] text-white/90 hover:text-white"
-          >
-            {link.label}
-            <HugeiconsIcon
-              icon={ArrowUpRight01Icon}
-              size={18}
-              strokeWidth={VITRINE_ICON_STROKE}
-              className="opacity-50"
-            />
-          </Link>
-        ))}
-      </>
+      <Link
+        href={mobileHref}
+        onClick={onLinkClick}
+        className={mobileLinkClass}
+      >
+        {mobileLabel}
+        <HugeiconsIcon
+          icon={ArrowUpRight01Icon}
+          size={18}
+          strokeWidth={VITRINE_ICON_STROKE}
+          className="opacity-50"
+        />
+      </Link>
     )
   }
 

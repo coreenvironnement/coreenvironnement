@@ -26,14 +26,30 @@ export function nationalDigitsForStorage(dial: string, nationalInput: string): s
   return n
 }
 
+/** Numéro français national en cours (0X… ou 9 chiffres sans 0 initial). */
+function looksLikeFrenchNationalDigits(digits: string): boolean {
+  if (/^0[1-9]\d*$/.test(digits)) return true
+  if (/^[1-9]\d{0,8}$/.test(digits)) return true
+  return false
+}
+
 /** Saisie internationale explicite ou collage E.164 dans le champ national. */
-export function inputLooksLikeInternational(rawInput: string): boolean {
+export function inputLooksLikeInternational(
+  rawInput: string,
+  currentDial: string = DEFAULT_CALLING_DIAL
+): boolean {
   const trimmed = rawInput.trim()
   if (!trimmed) return false
   if (trimmed.startsWith("+")) return true
 
   const digits = phoneDigitsOnly(trimmed)
   if (digits.startsWith("00") && digits.length > 4) return true
+
+  if (currentDial === "33") {
+    if (looksLikeFrenchNationalDigits(digits)) return false
+    if (digits.startsWith("33") && digits.length >= 11) return true
+    return false
+  }
 
   const match = parseDialFromDigits(digits)
   if (!match) return false
@@ -55,7 +71,7 @@ export function resolvePhoneNationalFieldInput(
     return { dial: currentDial, national: "" }
   }
 
-  if (inputLooksLikeInternational(trimmed)) {
+  if (inputLooksLikeInternational(trimmed, currentDial)) {
     const normalized =
       trimmed.startsWith("+") || /^00/.test(trimmed.replace(/\s/g, ""))
         ? trimmed
@@ -116,8 +132,10 @@ export function parseContactPhone(value: string): ParsedContactPhone {
 }
 
 export function formatNationalForDisplay(dial: string, nationalDigits: string): string {
-  if (dial === "33" && nationalDigits.length === 9 && !nationalDigits.startsWith("0")) {
-    return `0${nationalDigits}`
+  if (dial === "33" && nationalDigits.length > 0 && !nationalDigits.startsWith("0")) {
+    if (nationalDigits.length <= 9) {
+      return `0${nationalDigits}`
+    }
   }
   return nationalDigits
 }

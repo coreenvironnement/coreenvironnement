@@ -103,12 +103,14 @@ export const testimonials: Testimonial[] = [
   },
 ]
 
-/** Léon Grosse, NGE, GCC avec logos sous /public/ */
-export const testimonialsEntreprisesAvecLogo: Testimonial[] = [
+/** Page pro vitrine — Léon Grosse en tête, puis NGE et GCC (logos sous /public/). */
+export const testimonialsProVitrine: Testimonial[] = [
   testimonials.find((t) => t.id === "michael-r")!,
   testimonials.find((t) => t.id === "mohamed-e")!,
   testimonials.find((t) => t.id === "lea-m")!,
 ]
+
+export const testimonialsEntreprisesAvecLogo: Testimonial[] = testimonialsProVitrine
 
 export const testimonialsParticuliers: Testimonial[] = testimonials.filter(
   (t) => t.segment === "particulier"

@@ -12,6 +12,16 @@ export function getEntryPriceHt(): number {
   return getEntryPrestation()?.priceHt ?? 330
 }
 
+/** Libellé prix pour titres / meta SEO (symbole €, option « dès » et HT). */
+export function formatPriceLabel(
+  amount: number,
+  options?: { prefix?: "dès"; ht?: boolean },
+): string {
+  const euros = `${amount} €`
+  const withHt = options?.ht ? `${euros} HT` : euros
+  return options?.prefix === "dès" ? `dès ${withHt}` : withHt
+}
+
 export function getEntryPriceTtcParticulier(): number {
   return priceBreakdownFromHt(getEntryPriceHt()).ttc
 }

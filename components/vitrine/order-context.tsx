@@ -16,7 +16,10 @@ import {
   type OrderDemoMode,
 } from "@/lib/order/dev-order-demo"
 
-import { HOME_VOLUME_ESTIMATOR_HASH } from "@/lib/seo/early-local-links"
+import {
+  BLOG_VOLUME_ESTIMATOR_HREF,
+  HOME_VOLUME_ESTIMATOR_HASH,
+} from "@/lib/seo/early-local-links"
 
 import type { OrderAudience } from "@/components/order/order-audience-toggle"
 import type { AddressGeocodeHit } from "@/lib/geo/ban-api"
@@ -89,13 +92,14 @@ function resolvePhase(
 
 function scrollToVolumeEstimatorSection() {
   const anchor = document.getElementById(HOME_VOLUME_ESTIMATOR_HASH)
-  const conseils = document.getElementById("conseils")
-  ;(anchor ?? conseils)?.scrollIntoView({ behavior: "smooth", block: "start" })
-  if (typeof window !== "undefined") {
-    const nextHash = `#${HOME_VOLUME_ESTIMATOR_HASH}`
-    if (window.location.hash !== nextHash) {
-      window.history.replaceState(null, "", nextHash)
-    }
+  if (!anchor) {
+    window.location.assign(BLOG_VOLUME_ESTIMATOR_HREF)
+    return
+  }
+  anchor.scrollIntoView({ behavior: "smooth", block: "start" })
+  const nextHash = `#${HOME_VOLUME_ESTIMATOR_HASH}`
+  if (window.location.hash !== nextHash) {
+    window.history.replaceState(null, "", nextHash)
   }
 }
 

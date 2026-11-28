@@ -64,10 +64,7 @@ export function assertLocalSeoParity() {
       errors.push(`${slug}: chip not deterministic`)
     }
 
-    if (
-      !variant.h1Line1.includes("Louez une benne") ||
-      !variant.h1Line1.includes("travaux")
-    ) {
+    if (!variant.h1Line1.includes("Louez votre benne")) {
       errors.push(`${slug}: h1 left homepage template`)
     }
 

@@ -8,6 +8,7 @@ import {
   buildLongtailDescription,
   buildLongtailTitle,
 } from "@/lib/seo/longtail-seo"
+import { formatPriceLabel, getEntryPriceHt } from "@/lib/seo/pricing-snapshot"
 
 export type LocalPageType = "departement" | "ville" | "longtail"
 
@@ -51,6 +52,10 @@ function departmentWithArticle(code: string, nom: string): string {
       return "le Val-de-Marne"
     case "95":
       return "le Val-d'Oise"
+    case "28":
+      return "l'Eure-et-Loir"
+    case "60":
+      return "l'Oise"
     default:
       return nom
   }
@@ -116,7 +121,7 @@ export function buildLocalTitle(page: LocalPage): string {
     return buildLongtailTitle(page)
   }
   if (page.departementCode === "75" && !isCityScoped(page)) {
-    return "Location de benne à Paris dès 330 € HT · livraison 24 h"
+    return `Location de benne à Paris ${formatPriceLabel(getEntryPriceHt(), { prefix: "dès", ht: true })} · livraison 24 h`
   }
   if (isCityScoped(page) && page.city) {
     if (page.departementCode === "75" && page.city === "Paris") {
@@ -124,7 +129,7 @@ export function buildLocalTitle(page: LocalPage): string {
     }
     return `Location de benne à ${page.city} (${page.departementCode}) · tarif en ligne`
   }
-  return `Location de benne en ${page.departementNom} dès 330 € HT · livraison 24 h`
+  return `Location de benne en ${page.departementNom} ${formatPriceLabel(getEntryPriceHt(), { prefix: "dès", ht: true })} · livraison 24 h`
 }
 
 export function buildLocalDescription(page: LocalPage): string {

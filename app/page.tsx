@@ -7,14 +7,14 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata"
+import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 
 /** Métadonnées document homepage uniquement (H1 / contenu visuel inchangés). */
-const HOME_PAGE_DOCUMENT_TITLE =
-  "Location de benne en Île-de-France | Core Environnement"
+const HOME_PAGE_TITLE_BASE = "Location de benne en Île-de-France"
+const HOME_PAGE_DOCUMENT_TITLE = withBrandTitle(HOME_PAGE_TITLE_BASE)
 const HOME_PAGE_META_DESCRIPTION =
   "Des travaux ou un débarras ? Choisissez une benne adaptée à vos déchets, consultez le tarif selon votre adresse et réservez la livraison en ligne."
-const HOME_PAGE_SITE_NAME = "Core Environnement"
 
 type PageProps = {
   searchParams: Promise<{
@@ -38,7 +38,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: HOME_PAGE_DOCUMENT_TITLE,
       description: HOME_PAGE_META_DESCRIPTION,
       url: siteUrl,
-      siteName: HOME_PAGE_SITE_NAME,
+      siteName: SEO_BRAND_NAME,
       locale: "fr_FR",
       type: "website",
       images: getShareOpenGraphImages(),
@@ -65,7 +65,7 @@ export default async function HomePage({ searchParams }: PageProps) {
     <>
       <VitrineJsonLd
         faqSource="particulier"
-        websiteName={HOME_PAGE_SITE_NAME}
+        websiteName={SEO_BRAND_NAME}
         description={HOME_PAGE_META_DESCRIPTION}
       />
       <VitrineHome

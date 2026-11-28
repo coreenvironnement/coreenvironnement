@@ -1,14 +1,13 @@
-import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from "@/lib/site"
+import { SITE_ORG_NAME, SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from "@/lib/site"
 
-/** Titre document exact (sans suffixe automatique). */
-export const VOLUME_GUIDE_TITLE =
-  "Quel volume de benne choisir ? Guide m³ | CORE Environnement"
+/** Titre document sans suffixe marque (voir withBrandTitle). */
+export const VOLUME_GUIDE_TITLE = "Quel volume de benne choisir ? Guide m³"
 
 export const VOLUME_GUIDE_DESCRIPTION =
   "Estimez votre volume de déchets en m³, comparez les bennes et comprenez le rôle du poids avant de consulter votre tarif en Île-de-France."
 
 export const VOLUME_GUIDE_INTRO =
-  "Vous préparez des travaux ou un débarras ? Pour choisir votre benne, deux éléments comptent : la place occupée par vos déchets et leur poids. Voici des repères simples pour estimer votre volume et comparer les offres de CORE ENVIRONNEMENT en Île-de-France."
+  `Vous préparez des travaux ou un débarras ? Pour choisir votre benne, deux éléments comptent : la place occupée par vos déchets et leur poids. Voici des repères simples pour estimer votre volume et comparer les offres de ${SITE_ORG_NAME} en Île-de-France.`
 
 export const VOLUME_GUIDE_TOC = [
   {
@@ -57,7 +56,7 @@ export const VOLUME_GUIDE_PRICING_ROWS = [
 ] as const
 
 export const VOLUME_GUIDE_ESTIMATEUR_HREF =
-  "https://core-environnement.fr/#estimer-volume"
+  "https://core-environnement.fr/blog#estimer-volume"
 export const VOLUME_GUIDE_ORDER_CTA_HREF = "https://core-environnement.fr/#parcours"
 export const VOLUME_GUIDE_COMMUNES_HREF = "https://core-environnement.fr/location-benne"
 export const VOLUME_GUIDE_PHONE_DISPLAY = SITE_PHONE_DISPLAY

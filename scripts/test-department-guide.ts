@@ -10,12 +10,12 @@ import { getDepartementPages, getLocalPageBySlug, getLocalPageCount } from "../l
 const errors: string[] = []
 const counts = getLocalPageCount()
 
-if (counts.total !== 482 || counts.departements !== 8) {
+if (counts.total !== 484 || counts.departements !== 10) {
   errors.push("Le nombre de routes SEO existantes a changé.")
 }
 
-if (DEPARTMENT_GUIDE_SLUGS.length !== 8) {
-  errors.push("Les 8 guides départementaux doivent être définis.")
+if (DEPARTMENT_GUIDE_SLUGS.length !== 10) {
+  errors.push("Les 10 guides départementaux doivent être définis.")
 }
 
 const deptSlugs = getDepartementPages().map((p) => p.slug).sort()
@@ -79,4 +79,4 @@ if (errors.length > 0) {
   process.exit(1)
 }
 
-console.log("OK guide-departement 8 dept IDF")
+console.log("OK guide-departement 10 dept")

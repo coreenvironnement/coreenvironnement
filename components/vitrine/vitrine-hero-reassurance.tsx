@@ -8,65 +8,70 @@ import {
   type KeyboardEvent,
   type TouchEvent,
 } from "react"
+import { HugeiconsIcon } from "@hugeicons/react"
 import {
-  ClipboardText,
-  MapPin,
-  Truck,
-  type Icon as PhosphorIcon,
-} from "@phosphor-icons/react"
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  ClipboardCheckIcon,
+  CreditCardValidationIcon,
+  CustomerService01Icon,
+  PackageDimensions01Icon,
+  Timer02Icon,
+} from "@hugeicons/core-free-icons"
 
 import type { OrderAudience } from "@/components/order/order-audience-toggle"
+import {
+  heroReassuranceParticulier,
+  heroReassuranceProfessionnel,
+  type HeroReassuranceParticulierIconId,
+  type HeroReassuranceProfessionnelIconId,
+} from "@/lib/cdc/contenu-vitrine"
 import { cn } from "@/lib/utils"
 
+import { VITRINE_ICON_STROKE } from "./icons"
+
+type HeroReassuranceIconId =
+  | HeroReassuranceParticulierIconId
+  | HeroReassuranceProfessionnelIconId
+
 type ReassuranceItem = {
-  Icon: PhosphorIcon
+  iconId: HeroReassuranceIconId
   label: string
   description: string
 }
 
-const REASSURANCE_PARTICULIER: ReassuranceItem[] = [
-  {
-    Icon: Truck,
-    label: "Livraison possible sous 24 h",
-    description: "Selon votre adresse de livraison et les disponibilités.",
-  },
-  {
-    Icon: ClipboardText,
-    label: "Suivi de commande en ligne",
-    description:
-      "Consultez l’avancement de votre commande depuis votre espace client.",
-  },
-  {
-    Icon: MapPin,
-    label: "Livraison en Île-de-France",
-    description:
-      "Livraison et enlèvement à l’adresse de vos travaux ou de votre débarras.",
-  },
-]
+const HERO_REASSURANCE_ICONS = {
+  "prix-tout-compris": CreditCardValidationIcon,
+  "livraison-24h": Timer02Icon,
+  "benne-adaptee": PackageDimensions01Icon,
+  "intervention-24h": Timer02Icon,
+  "suivi-commande": ClipboardCheckIcon,
+  "interlocuteur-dedie": CustomerService01Icon,
+} as const satisfies Record<
+  HeroReassuranceIconId,
+  typeof CreditCardValidationIcon
+>
 
-const REASSURANCE_PROFESSIONNEL: ReassuranceItem[] = [
-  {
-    Icon: ClipboardText,
-    label: "Votre demande en ligne",
-    description:
-      "Renseignez l’adresse, les déchets et le volume pour préparer votre besoin.",
-  },
-  {
-    Icon: Truck,
-    label: "Suivi de commande en ligne",
-    description:
-      "Retrouvez l’avancement de vos commandes confirmées dans votre espace client.",
-  },
-  {
-    Icon: MapPin,
-    label: "Vos chantiers en Île-de-France",
-    description: "Consultez les offres proposées à l’adresse de votre chantier.",
-  },
-]
+const REASSURANCE_PARTICULIER: ReassuranceItem[] =
+  heroReassuranceParticulier.map((item) => ({
+    iconId: item.icone,
+    label: item.titre,
+    description: item.corps,
+  }))
+
+const REASSURANCE_PROFESSIONNEL: ReassuranceItem[] =
+  heroReassuranceProfessionnel.map((item) => ({
+    iconId: item.icone,
+    label: item.titre,
+    description: item.corps,
+  }))
 
 const AUTO_PLAY_MS = 5000
 const RESUME_AFTER_MS = 4000
 const SWIPE_THRESHOLD_PX = 48
+const SLIDE_TRANSITION_MS = 320
+
+type SlideTransitionDirection = "next" | "prev"
 
 type VitrineHeroReassuranceProps = {
   className?: string
@@ -83,6 +88,10 @@ export function VitrineHeroReassurance({
       : REASSURANCE_PARTICULIER
 
   const [activeIndex, setActiveIndex] = useState(0)
+  const [previousIndex, setPreviousIndex] = useState(0)
+  const [slideDirection, setSlideDirection] =
+    useState<SlideTransitionDirection>("next")
+  const activeIndexRef = useRef(0)
   const pauseUntilRef = useRef(0)
   const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const touchStartXRef = useRef<number | null>(null)
@@ -101,25 +110,50 @@ export function VitrineHeroReassurance({
     }, durationMs)
   }, [])
 
-  const goToSlide = useCallback(
-    (index: number) => {
+  const transitionToSlide = useCallback(
+    (index: number, direction: SlideTransitionDirection) => {
       const normalized =
         ((index % slideCount) + slideCount) % slideCount
+      const current = activeIndexRef.current
+      if (normalized === current) return
+      setPreviousIndex(current)
+      setSlideDirection(direction)
       setActiveIndex(normalized)
     },
     [slideCount]
   )
 
+  const goToSlide = useCallback(
+    (index: number, direction: SlideTransitionDirection = "next") => {
+      transitionToSlide(index, direction)
+    },
+    [transitionToSlide]
+  )
+
   const goNext = useCallback(() => {
-    goToSlide(activeIndex + 1)
-  }, [activeIndex, goToSlide])
+    transitionToSlide(activeIndex + 1, "next")
+  }, [activeIndex, transitionToSlide])
 
   const goPrev = useCallback(() => {
-    goToSlide(activeIndex - 1)
-  }, [activeIndex, goToSlide])
+    transitionToSlide(activeIndex - 1, "prev")
+  }, [activeIndex, transitionToSlide])
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex
+  }, [activeIndex])
+
+  useEffect(() => {
+    if (previousIndex === activeIndex) return
+    const timeoutId = window.setTimeout(() => {
+      setPreviousIndex(activeIndex)
+    }, SLIDE_TRANSITION_MS)
+    return () => window.clearTimeout(timeoutId)
+  }, [previousIndex, activeIndex])
 
   useEffect(() => {
     setActiveIndex(0)
+    setPreviousIndex(0)
+    activeIndexRef.current = 0
   }, [audience])
 
   useEffect(() => {
@@ -136,7 +170,11 @@ export function VitrineHeroReassurance({
 
     const tick = () => {
       if (Date.now() < pauseUntilRef.current) return
-      setActiveIndex((current) => (current + 1) % slideCount)
+      const current = activeIndexRef.current
+      const next = (current + 1) % slideCount
+      setPreviousIndex(current)
+      setSlideDirection("next")
+      setActiveIndex(next)
     }
 
     const intervalId = window.setInterval(tick, AUTO_PLAY_MS)
@@ -161,11 +199,14 @@ export function VitrineHeroReassurance({
       pauseAutoPlay()
     } else if (event.key === "Home") {
       event.preventDefault()
-      goToSlide(0)
+      goToSlide(0, activeIndex > 0 ? "prev" : "next")
       pauseAutoPlay()
     } else if (event.key === "End") {
       event.preventDefault()
-      goToSlide(slideCount - 1)
+      goToSlide(
+        slideCount - 1,
+        activeIndex < slideCount - 1 ? "next" : "prev"
+      )
       pauseAutoPlay()
     }
   }
@@ -194,11 +235,20 @@ export function VitrineHeroReassurance({
     pauseAutoPlay()
   }
 
-  const renderIcon = (Icon: PhosphorIcon, size: 20 | 22 | 24) => (
-    <Icon size={size} weight="regular" className="text-white" aria-hidden />
+  const renderReassuranceIcon = (item: ReassuranceItem, size: 20 | 22 | 24) => (
+    <HugeiconsIcon
+      icon={HERO_REASSURANCE_ICONS[item.iconId]}
+      size={size}
+      strokeWidth={VITRINE_ICON_STROKE}
+      className="text-white"
+      aria-hidden
+    />
   )
 
   const mobileSlideId = (index: number) => `hero-reassurance-slide-${index}`
+
+  const navButtonClass =
+    "hero-reassurance-carousel__nav-btn inline-flex size-11 min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/[0.08] text-white transition-colors hover:bg-white/[0.14] active:bg-white/[0.14] focus-visible:outline-none"
 
   return (
     <aside
@@ -226,77 +276,83 @@ export function VitrineHeroReassurance({
           className="hero-reassurance-carousel relative bg-[linear-gradient(180deg,#1a3d1c_0%,#122a14_48%,#0c1810_100%)] outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/25"
         >
           <div className="hero-reassurance-carousel__stage grid grid-cols-1 grid-rows-1">
-            {reassurance.map((item, index) => (
+            {reassurance.map((item, index) => {
+              const isTransitioning = previousIndex !== activeIndex
+              const isActive = index === activeIndex
+              const isEntering = isTransitioning && isActive
+              const isExiting = isTransitioning && index === previousIndex
+
+              return (
               <div
                 key={item.label}
                 id={mobileSlideId(index)}
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} sur ${slideCount}`}
-                aria-hidden={index !== activeIndex}
+                aria-hidden={!isActive}
+                inert={!isActive ? true : undefined}
                 className={cn(
-                  "hero-reassurance-carousel__slide col-start-1 row-start-1 flex w-full flex-col items-center justify-center gap-2 px-4 py-4 text-center sm:gap-2.5 sm:px-5",
-                  index === activeIndex
-                    ? "hero-reassurance-carousel__slide--active"
-                    : "hero-reassurance-carousel__slide--inactive"
+                  "hero-reassurance-carousel__slide col-start-1 row-start-1 flex w-full flex-row items-center gap-3 px-4 py-2.5 text-left sm:gap-3.5 sm:px-5",
+                  isEntering && "hero-reassurance-carousel__slide--entering",
+                  isExiting && "hero-reassurance-carousel__slide--exiting",
+                  isActive &&
+                    !isEntering &&
+                    "hero-reassurance-carousel__slide--active",
+                  !isActive &&
+                    !isExiting &&
+                    "hero-reassurance-carousel__slide--inactive",
+                  (isEntering || isExiting) &&
+                    `hero-reassurance-carousel__slide--dir-${slideDirection}`
                 )}
               >
-                <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-white/[0.1] bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-[2px]">
-                  {renderIcon(item.Icon, 22)}
+                <span className="hero-reassurance-carousel__slide-icon flex size-11 shrink-0 items-center justify-center self-center rounded-[10px] border border-white/[0.1] bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-[2px]">
+                  {renderReassuranceIcon(item, 22)}
                 </span>
-                <p className="max-w-[20rem] text-[15px] font-semibold leading-snug tracking-[-0.01em] text-white">
-                  {item.label}
-                </p>
-                <p className="max-w-[22rem] text-[12px] leading-relaxed text-[#b5d0b8] sm:text-[13px]">
-                  {item.description}
-                </p>
+                <div className="hero-reassurance-carousel__slide-body min-w-0 flex-1">
+                  <p className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-white">
+                    {item.label}
+                  </p>
+                  <p className="mt-0.5 text-[12px] leading-snug text-[#b5d0b8] sm:text-[13px]">
+                    {item.description}
+                  </p>
+                </div>
               </div>
-            ))}
+            )})}
           </div>
 
-          <div
-            className="hero-reassurance-carousel__indicators flex items-center justify-center gap-2.5 px-4 pb-3.5 pt-0"
-            role="tablist"
-            aria-label="Choisir un argument"
-          >
-            {reassurance.map((item, index) => (
-              <button
-                key={item.label}
-                type="button"
-                role="tab"
-                id={`hero-reassurance-tab-${index}`}
-                aria-selected={index === activeIndex}
-                aria-controls={mobileSlideId(index)}
-                tabIndex={index === activeIndex ? 0 : -1}
-                onClick={() => {
-                  goToSlide(index)
-                  pauseAutoPlay()
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === "ArrowRight") {
-                    event.preventDefault()
-                    goToSlide((index + 1) % slideCount)
-                    pauseAutoPlay()
-                  } else if (event.key === "ArrowLeft") {
-                    event.preventDefault()
-                    goToSlide((index - 1 + slideCount) % slideCount)
-                    pauseAutoPlay()
-                  }
-                }}
-                className="hero-reassurance-carousel__indicator flex h-6 items-center justify-center rounded-sm p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/35"
-              >
-                <span
-                  aria-hidden
-                  className={cn(
-                    "hero-reassurance-carousel__indicator-line block rounded-full transition-[width,opacity,background-color] duration-300 ease-out",
-                    index === activeIndex
-                      ? "hero-reassurance-carousel__indicator-line--active"
-                      : "hero-reassurance-carousel__indicator-line--idle"
-                  )}
-                />
-                <span className="sr-only">{item.label}</span>
-              </button>
-            ))}
+          <div className="hero-reassurance-carousel__nav flex items-center justify-center gap-3 px-4 pb-2.5 pt-0">
+            <button
+              type="button"
+              aria-label="Slide précédent"
+              className={navButtonClass}
+              onClick={() => {
+                goPrev()
+                pauseAutoPlay()
+              }}
+            >
+              <HugeiconsIcon
+                icon={ArrowLeft01Icon}
+                size={20}
+                strokeWidth={VITRINE_ICON_STROKE}
+                aria-hidden
+              />
+            </button>
+            <button
+              type="button"
+              aria-label="Slide suivant"
+              className={navButtonClass}
+              onClick={() => {
+                goNext()
+                pauseAutoPlay()
+              }}
+            >
+              <HugeiconsIcon
+                icon={ArrowRight01Icon}
+                size={20}
+                strokeWidth={VITRINE_ICON_STROKE}
+                aria-hidden
+              />
+            </button>
           </div>
         </div>
       </div>
@@ -321,7 +377,7 @@ export function VitrineHeroReassurance({
               )}
             >
               <span className="flex size-14 shrink-0 items-center justify-center rounded-xl border border-white/[0.1] bg-white/[0.07] shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] backdrop-blur-[2px] lg:size-[3.75rem] lg:rounded-[0.875rem]">
-                {renderIcon(item.Icon, 24)}
+                {renderReassuranceIcon(item, 24)}
               </span>
               <div className="min-w-0 pt-0.5">
                 <p className="text-[15px] font-semibold leading-snug tracking-[-0.01em] text-white lg:text-base">

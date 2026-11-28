@@ -1,4 +1,7 @@
-export const SITE_ORG_NAME = "CORE Environnement"
+export const SITE_ORG_NAME = "Core Environnement"
+
+/** E-mail de contact public et notifications internes (fallback). */
+export const SITE_CONTACT_EMAIL = "contact@core-environnement.fr"
 
 export const SITE_PHONE_DISPLAY = "06 31 13 86 56"
 export const SITE_PHONE_E164 = "+33631138656"
@@ -39,6 +42,10 @@ export function downloadSiteContactVCard(): void {
 }
 
 export const SITE_WHATSAPP_HREF = SITE_CONTACT_VCARD_WHATSAPP_HREF
+
+/** Horaires affichés (aide client, page contact). */
+export const SITE_CONTACT_HOURS_DISPLAY =
+  "Lundi au samedi · 8h00-20h00 · Fermé le dimanche"
 
 export const SITE_SOCIAL_LINKEDIN_URL =
   "https://www.linkedin.com/company/core-environnement"

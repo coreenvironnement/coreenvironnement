@@ -21,11 +21,11 @@ const allSlugs = getAllLocalPageSlugs()
 const sourcedSlugs = new Set<string>()
 
 if (
-  counts.total !== 482 ||
-  counts.departements !== 8 ||
+  counts.total !== 484 ||
+  counts.departements !== 10 ||
   counts.villes !== 318 ||
   counts.longtail !== 156 ||
-  allSlugs.length !== 482
+  allSlugs.length !== 484
 ) {
   errors.push("Le nombre de routes SEO existantes a changé.")
 }

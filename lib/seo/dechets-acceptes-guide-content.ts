@@ -1,8 +1,7 @@
 import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from "@/lib/site"
 
-/** Titre document exact (sans suffixe automatique). */
-export const DECHETS_ACCEPTES_GUIDE_TITLE =
-  "Déchets acceptés dans une benne : guide | CORE Environnement"
+/** Titre document sans suffixe marque (voir withBrandTitle). */
+export const DECHETS_ACCEPTES_GUIDE_TITLE = "Déchets acceptés dans une benne : guide"
 
 export const DECHETS_ACCEPTES_GUIDE_DESCRIPTION =
   "Gravats, terre, bois, plâtre, encombrants : découvrez les points à vérifier avant de remplir votre benne et les déchets nécessitant une collecte spécifique."

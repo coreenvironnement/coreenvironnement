@@ -81,7 +81,12 @@ function AdvisorChatIcon({ className }: { className?: string }) {
   )
 }
 
-export function VitrineParticulierConseils() {
+export function VitrineParticulierConseils({
+  hideHubCta = false,
+}: {
+  /** Masque le lien « Voir tous les guides » (redondant sur /blog). */
+  hideHubCta?: boolean
+} = {}) {
   const { conseils } = particulierAccueil
   const { openVolumeEstimator, volumeEstimatorRequestId } = useVitrineOrder()
   const [volumeExpanded, setVolumeExpanded] = useState(false)
@@ -240,12 +245,14 @@ export function VitrineParticulierConseils() {
           </div>
         </aside>
 
-        <p className="cp-hub-cta">
-          <Link className="cp-hub-cta__link" href={conseils.hub.href}>
-            {conseils.hub.label}
-            <ChevronIcon />
-          </Link>
-        </p>
+        {hideHubCta ? null : (
+          <p className="cp-hub-cta">
+            <Link className="cp-hub-cta__link" href={conseils.hub.href}>
+              {conseils.hub.label}
+              <ChevronIcon />
+            </Link>
+          </p>
+        )}
 
         <div
           id={HOME_VOLUME_ESTIMATOR_HASH}

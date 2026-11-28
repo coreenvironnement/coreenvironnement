@@ -72,6 +72,14 @@
     }
   }
 
+  /* Barre fixe hors flux vitrine : ancrage viewport (portal body), pleine largeur < lg. */
+  .vitrine-mobile-action-bar {
+    inset-inline: 0;
+    margin-inline: 0;
+    width: 100%;
+    max-width: none;
+  }
+
   .vitrine-root h1 {
     @apply font-[family-name:var(--font-display)] font-bold tracking-[-0.03em] text-balance;
   }
@@ -242,6 +250,8 @@
   }
 
   :is(.vitrine-root) :is(.section-title, .vitrine-h1, .vitrine-h2) + .vitrine-section-intro,
+  :is(.vitrine-root) :is(.section-title, .vitrine-h1, .vitrine-h2) + .vitrine-testimonials-google-rating,
+  :is(.vitrine-root) .vitrine-section-intro + .vitrine-testimonials-google-rating,
   .cp-section h2 + .cp-intro {
     margin-top: clamp(0.75rem, 1.2vw, 1rem);
   }
@@ -272,72 +282,158 @@
     }
   }
 
-  /* Page pro — section #engagements (3 cartes horizontales) */
-  .vitrine-root .pro-engagements__grid {
+  /* Page pro — section #engagements (tableau comparatif) */
+  .vitrine-root .pro-engagements__comparatif {
     width: 100%;
-    max-width: min(100%, 22.5rem);
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root .pro-engagements__grid {
-      max-width: min(100%, 28rem);
-    }
-  }
-
-  @media (min-width: 1024px) {
-    .vitrine-root .pro-engagements__grid {
-      max-width: min(100%, 34rem);
-    }
-  }
-
-  .vitrine-root .pro-engagements-card {
-    @apply shadow-[0_2px_8px_rgb(14_32_16/0.04),0_8px_24px_-12px_rgb(14_32_16/0.06)];
-  }
-
-  .vitrine-root .pro-engagements-card__lottie-frame {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
+    max-width: min(100%, 56rem);
     overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-brand-navy) 10%, #e3e9e6);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow:
+      0 2px 8px rgb(14 32 16 / 0.04),
+      0 8px 24px -12px rgb(14 32 16 / 0.06);
   }
 
-  .vitrine-root .pro-engagements-card__lottie-player {
-    flex-shrink: 0;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    max-width: 100%;
+  .vitrine-root .pro-engagements__table {
+    table-layout: fixed;
   }
 
-  .vitrine-root .pro-engagements-card__lottie-frame--icon {
-    overflow: visible;
+  .vitrine-root .pro-engagements__th {
+    @apply px-4 py-3 text-left font-[family-name:var(--font-display)] text-[10px] font-bold uppercase leading-snug tracking-[0.1em] text-white sm:px-5 sm:py-3.5 sm:text-[11px] lg:px-6;
+    vertical-align: middle;
   }
 
-  .vitrine-root .pro-engagements-card__static-icon {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+  .vitrine-root .pro-engagements__th--enjeux {
+    width: 26%;
+    background: #152a3b;
   }
 
-  .vitrine-root .pro-engagements__cta {
-    width: 100%;
-    max-width: min(100%, 22.5rem);
-    margin-inline: auto;
+  .vitrine-root .pro-engagements__th--traditionnelle {
+    width: 37%;
+    background: #3d5266;
   }
 
-  @media (min-width: 640px) {
-    .vitrine-root .pro-engagements__cta {
-      max-width: min(100%, 28rem);
-    }
+  .vitrine-root .pro-engagements__th--core {
+    width: 37%;
+    background: var(--color-brand-green);
   }
 
-  @media (min-width: 1024px) {
-    .vitrine-root .pro-engagements__cta {
-      max-width: 34rem;
-    }
+  .vitrine-root .pro-engagements__th--core .pro-engagements__th-core-label {
+    @apply inline-flex items-center gap-2;
+  }
+
+  .vitrine-root .pro-engagements__th-core-dot {
+    @apply inline-block size-2 shrink-0 rounded-full bg-white/90;
+  }
+
+  .vitrine-root .pro-engagements__row-label {
+    @apply border-t border-brand-border/50 px-4 py-3.5 text-left font-[family-name:var(--font-display)] text-[13px] font-semibold leading-snug tracking-[-0.02em] text-[#152a3b] sm:px-5 sm:py-4 sm:text-sm lg:px-6;
+    vertical-align: top;
+  }
+
+  .vitrine-root .pro-engagements__cell {
+    @apply border-t border-brand-border/50 px-4 py-3.5 align-top font-[family-name:var(--font-body)] text-[13px] leading-relaxed sm:px-5 sm:py-4 sm:text-[13.5px] sm:leading-[1.65] lg:px-6;
+  }
+
+  .vitrine-root .pro-engagements__cell--traditionnel {
+    @apply text-brand-muted;
+  }
+
+  .vitrine-root .pro-engagements__cell--core {
+    color: #152a3b;
+  }
+
+  .vitrine-root .pro-engagements__core-value {
+    @apply inline-flex items-start gap-2;
+  }
+
+  .vitrine-root .pro-engagements__check {
+    @apply mt-0.5 text-brand-green;
+  }
+
+  /* Pile mobile uniquement (md:hidden) — comparatif empilé */
+  .vitrine-root .pro-engagements__stack {
+    @apply p-3;
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-row {
+    @apply overflow-hidden rounded-xl border border-brand-border/60 bg-white p-4 shadow-[0_2px_8px_rgb(14_32_16/0.04)];
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-enjeu {
+    @apply m-0 pb-3.5 font-[family-name:var(--font-display)] text-[15px] font-semibold leading-snug tracking-[-0.02em] text-brand-navy;
+    border-bottom: 1px solid
+      color-mix(in srgb, var(--color-brand-navy) 8%, var(--color-brand-border));
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-blocks {
+    @apply mt-4 flex flex-col gap-2.5;
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-block {
+    @apply rounded-lg;
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-block--traditionnel {
+    @apply px-3 py-2.5;
+    background: color-mix(in srgb, var(--color-brand-bg-alt) 82%, #fff);
+    border: 1px solid color-mix(in srgb, var(--color-brand-navy) 6%, var(--color-brand-border));
+    border-left: 2px solid color-mix(in srgb, var(--color-brand-muted) 35%, var(--color-brand-border));
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-block--core {
+    @apply px-4 py-3.5;
+    background: color-mix(in srgb, var(--color-brand-green) 22%, #fff);
+    border: 1px solid color-mix(in srgb, var(--color-brand-green) 28%, var(--color-brand-border));
+    border-left: 4px solid var(--color-brand-green);
+    box-shadow: 0 2px 10px -4px color-mix(in srgb, var(--color-brand-green) 35%, transparent);
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-block-label {
+    @apply m-0 font-[family-name:var(--font-display)] text-[10px] font-bold uppercase tracking-[0.1em];
+    color: #3d5266;
+  }
+
+  .vitrine-root
+    .pro-engagements__stack
+    .pro-engagements__mobile-block--traditionnel
+    .pro-engagements__mobile-block-label {
+    @apply text-[9px] font-semibold tracking-[0.12em];
+    color: var(--color-brand-muted);
+  }
+
+  .vitrine-root
+    .pro-engagements__stack
+    .pro-engagements__mobile-block--core
+    .pro-engagements__mobile-block-label {
+    color: var(--color-brand-green-dark);
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__mobile-block-text {
+    @apply m-0 mt-1 font-[family-name:var(--font-body)] text-[13px] leading-[1.55] text-brand-text;
+  }
+
+  .vitrine-root
+    .pro-engagements__stack
+    .pro-engagements__mobile-block--traditionnel
+    .pro-engagements__mobile-block-text {
+    @apply mt-1 text-[12px] leading-[1.5] text-brand-muted;
+  }
+
+  .vitrine-root
+    .pro-engagements__stack
+    .pro-engagements__mobile-block--core
+    .pro-engagements__mobile-block-text {
+    @apply mt-2 text-[14px] font-medium leading-[1.6] text-brand-navy;
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__core-value {
+    @apply gap-2.5;
+  }
+
+  .vitrine-root .pro-engagements__stack .pro-engagements__check {
+    @apply mt-0.5 shrink-0 text-brand-green-dark;
   }
 
   .vitrine-root .pourquoi-core-card {
@@ -345,11 +441,11 @@
   }
 
   .vitrine-root .pourquoi-core-card__icon-wrap {
-    @apply flex size-[4.75rem] shrink-0 items-center justify-center rounded-2xl bg-[#E9F1EC] sm:size-[5.25rem];
+    @apply flex shrink-0 items-center justify-center;
   }
 
   .vitrine-root .pourquoi-core-card__icon {
-    @apply size-[3.875rem] object-contain;
+    @apply size-[6.5625rem] object-contain;
   }
 
   .vitrine-root .pourquoi-core-card__body {
@@ -376,14 +472,6 @@
       @apply gap-0 px-6 pb-7 pt-8;
     }
 
-    .vitrine-root .pourquoi-core-card__icon-wrap {
-      @apply size-[7.25rem] rounded-2xl;
-    }
-
-    .vitrine-root .pourquoi-core-card__icon {
-      @apply size-[5.5rem];
-    }
-
     .vitrine-root .pourquoi-core-card__body {
       @apply mt-5 flex-1 pt-0;
     }
@@ -395,6 +483,263 @@
     .vitrine-root .pourquoi-core-card__text {
       @apply mt-3 max-w-[17.5rem] text-[15px];
     }
+  }
+
+  /* Page Qui sommes-nous */
+  .vitrine-root .qui-sommes-nous-hero__grid {
+    @apply grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(260px,440px)] lg:gap-10 xl:gap-12;
+  }
+
+  .vitrine-root .qui-sommes-nous-hero__copy {
+    @apply w-full max-w-3xl text-center lg:max-w-none lg:text-left;
+  }
+
+  .vitrine-root .qui-sommes-nous-hero__header.vitrine-section-header {
+    @apply lg:text-left;
+  }
+
+  .vitrine-root .qui-sommes-nous-hero__header .section-eyebrow {
+    @apply lg:mx-0;
+  }
+
+  .vitrine-root .qui-sommes-nous-hero__header .vitrine-section-intro {
+    @apply lg:mx-0 lg:max-w-2xl lg:text-left;
+  }
+
+  .vitrine-root .qui-sommes-nous-hero__figure {
+    @apply m-0 w-full max-w-md shrink-0 lg:max-w-none;
+  }
+
+  .vitrine-root .qui-sommes-nous-hero__picture {
+    @apply block overflow-hidden rounded-[var(--radius-card)] border border-brand-border/80 bg-white shadow-[var(--shadow-vitrine-soft)];
+  }
+
+  .vitrine-root .qui-sommes-nous-hero__img {
+    @apply h-auto w-full object-cover;
+    aspect-ratio: 16 / 9;
+  }
+
+  .vitrine-root .qui-sommes-nous-prose {
+    @apply text-base leading-relaxed text-brand-muted;
+  }
+
+  .vitrine-root .qui-sommes-nous-value-grid {
+    @apply grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3;
+  }
+
+  .vitrine-root .qui-sommes-nous-expertise {
+    @apply grid lg:grid-cols-2;
+  }
+
+  .vitrine-root .qui-sommes-nous-card {
+    @apply flex h-full flex-col gap-4 border-brand-border/80 bg-white p-5 text-left sm:gap-5 sm:p-6;
+  }
+
+  .vitrine-root .qui-sommes-nous-icon-badge {
+    @apply inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-[#E9F1EC];
+  }
+
+  .vitrine-root .qui-sommes-nous-card__body {
+    @apply flex min-w-0 flex-1 flex-col;
+  }
+
+  .vitrine-root .qui-sommes-nous-card__eyebrow {
+    @apply text-[11px] font-bold uppercase tracking-[0.12em] text-brand-green;
+  }
+
+  .vitrine-root .qui-sommes-nous-card__title {
+    @apply mt-0 text-balance;
+  }
+
+  .vitrine-root .qui-sommes-nous-card__eyebrow + .qui-sommes-nous-card__title {
+    @apply mt-2;
+  }
+
+  .vitrine-root .qui-sommes-nous-card__text {
+    @apply mt-2 text-base leading-relaxed;
+  }
+
+  .vitrine-root .qui-sommes-nous-pilotage {
+    @apply flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(240px,300px)] lg:items-start lg:gap-8;
+  }
+
+  .vitrine-root .qui-sommes-nous-pilotage-lottie {
+    @apply m-0 w-full lg:col-start-2 lg:row-start-1;
+  }
+
+  .vitrine-root .qui-sommes-nous-pilotage-lottie__stage {
+    @apply relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-[var(--radius-card)] border border-brand-border bg-[#E9F1EC];
+  }
+
+  .vitrine-root .qui-sommes-nous-pilotage-lottie__canvas {
+    @apply h-full w-full max-h-[min(240px,52vw)] max-w-[min(100%,320px)];
+  }
+
+  .vitrine-root .qui-sommes-nous-pilotage-lottie__placeholder {
+    @apply size-full min-h-[160px] animate-pulse rounded-xl bg-[#dfe9e3]/60;
+  }
+
+  .vitrine-root .qui-sommes-nous-pilotage-lottie__caption {
+    @apply mt-3 text-center font-[family-name:var(--font-body)] text-xs leading-snug text-brand-muted sm:text-[13px] lg:text-left;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vitrine-root .qui-sommes-nous-pilotage-lottie__placeholder {
+      @apply animate-none;
+    }
+  }
+
+  /* Bandeau bas de page — bascule particulier ↔ pro */
+  .vitrine-root .audience-switch {
+    border-top: 1px solid color-mix(in srgb, var(--color-brand-border) 60%, transparent);
+    background: linear-gradient(
+      180deg,
+      var(--color-brand-bg-alt) 0%,
+      color-mix(in srgb, var(--color-brand-bg) 88%, var(--color-brand-bg-alt)) 100%
+    );
+    padding-block: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .vitrine-root .audience-switch__card {
+    width: 100%;
+    max-width: min(100%, 22.5rem);
+    margin-inline: auto;
+    border-color: #dce5df;
+    background: #fff;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+    box-shadow:
+      0 2px 8px rgb(14 32 16 / 0.04),
+      0 16px 40px -14px rgb(14 32 16 / 0.09);
+    text-align: center;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .audience-switch__card {
+      max-width: min(100%, 32rem);
+      padding: 1.75rem 2rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .vitrine-root .audience-switch__card {
+      max-width: 36rem;
+      padding: 2rem 2.25rem;
+    }
+  }
+
+  .vitrine-root .audience-switch__eyebrow {
+    margin-bottom: clamp(1rem, 2vw, 1.25rem);
+  }
+
+  .vitrine-root .audience-switch__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .audience-switch__body {
+      flex-direction: row;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: left;
+    }
+  }
+
+  .vitrine-root .audience-switch__icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    border: 1px solid color-mix(in srgb, var(--color-brand-green) 15%, transparent);
+    background: color-mix(in srgb, var(--color-brand-green) 7%, transparent);
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .audience-switch__icon {
+      width: 3.25rem;
+      height: 3.25rem;
+    }
+  }
+
+  .vitrine-root .audience-switch__icon-svg {
+    width: 1.375rem;
+    height: 1.375rem;
+    color: var(--color-brand-green);
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .audience-switch__icon-svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+  }
+
+  .vitrine-root .audience-switch__content {
+    display: flex;
+    min-width: 0;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .audience-switch__content {
+      align-items: flex-start;
+      gap: 1.125rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .vitrine-root .audience-switch__content {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem 1.5rem;
+    }
+  }
+
+  .vitrine-root .audience-switch__title {
+    margin: 0;
+    max-width: 22rem;
+    color: #152a3b;
+    font-family: Manrope, var(--font-body), ui-sans-serif, sans-serif;
+    font-size: clamp(1.0625rem, 0.35vw + 1rem, 1.25rem);
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -0.03em;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .audience-switch__title {
+      flex: 1;
+      min-width: min(100%, 12rem);
+      max-width: none;
+    }
+  }
+
+  .vitrine-root .audience-switch__cta {
+    width: 100%;
+    padding-inline: 1.375rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .audience-switch__cta {
+      width: auto;
+      flex-shrink: 0;
+    }
+  }
+
+  .vitrine-root .audience-switch__cta:focus-visible {
+    @apply outline-none ring-2 ring-brand-green/45 ring-offset-2 ring-offset-white;
   }
 
   /* Bandes landing blanches → palette tunnel commande */
@@ -770,31 +1115,47 @@
     @apply inline-flex h-9 w-9 items-center justify-center rounded-[0.55rem] border border-white/10 bg-white/[0.06] text-white/75 transition duration-200 hover:border-white/25 hover:bg-white/[0.12] hover:text-white;
   }
 
-  /* Cartes services — flip 3D */
+  /* Cartes services — affichage statique (#services pro) */
   .vitrine-root .service-flip-card {
-    @apply relative min-h-[20rem] cursor-default outline-none sm:min-h-[18.5rem];
-    perspective: 1100px;
+    @apply relative cursor-default outline-none;
   }
 
-  .vitrine-root .service-flip-inner {
-    @apply relative h-full min-h-[inherit] w-full;
-    transform-style: preserve-3d;
-    transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  .vitrine-root .service-flip-card--static {
+    @apply min-h-0;
+    perspective: none;
   }
 
-  .vitrine-root .service-flip-face {
-    @apply absolute inset-0 flex h-full min-h-[inherit] flex-col p-5 sm:p-6;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
+  .vitrine-root .service-flip-card--static .service-flip-face {
+    @apply relative inset-auto flex h-auto min-h-0 flex-col p-5 sm:p-6;
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
   }
 
-  .vitrine-root .service-flip-back {
-    transform: rotateY(180deg);
+  .vitrine-root #services .service-flip-card--static .service-flip-back {
+    @apply border-brand-green/15;
+    box-shadow:
+      0 2px 4px rgb(14 32 16 / 0.035),
+      0 10px 28px -8px rgb(14 32 16 / 0.09);
+    transition:
+      transform 300ms ease-out,
+      border-color 300ms ease-out,
+      box-shadow 300ms ease-out;
   }
 
-  .vitrine-root .service-flip-card.is-flipped .service-flip-inner,
-  .vitrine-root .service-flip-card--reduced.is-flipped .service-flip-inner {
-    transform: rotateY(180deg);
+  @media (hover: hover) and (pointer: fine) {
+    .vitrine-root #services .service-flip-card--static:hover .service-flip-back {
+      @apply -translate-y-1 border-brand-green/30;
+      box-shadow:
+        0 3px 6px rgb(53 162 56 / 0.045),
+        0 14px 34px -12px rgb(14 32 16 / 0.11);
+    }
+  }
+
+  .vitrine-root #services .service-flip-card--static,
+  .vitrine-root #services .service-flip-card--static.service-flip-card--featured,
+  .vitrine-root #services .service-flip-card--static.service-flip-card--featured-illustration {
+    min-height: 0;
   }
 
   .vitrine-root .service-flip-front-footer {
@@ -1252,30 +1613,6 @@
     @apply transition-transform duration-300 ease-out;
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .vitrine-root #services .service-flip-card:not(.is-flipped):hover .service-flip-front {
-      @apply -translate-y-1 border-brand-green/30;
-      box-shadow:
-        0 3px 6px rgb(53 162 56 / 0.045),
-        0 14px 34px -12px rgb(14 32 16 / 0.11);
-    }
-
-    .vitrine-root #services .service-flip-card:not(.is-flipped):hover .service-flip-icon-wrap {
-      @apply text-brand-green;
-    }
-
-    .vitrine-root #services .service-flip-card:not(.is-flipped):hover .service-flip-action {
-      @apply border-brand-green/40 bg-transparent text-brand-green;
-    }
-
-    .vitrine-root #services .service-flip-card:not(.is-flipped):hover .service-flip-action:hover {
-      @apply border-brand-green/55 bg-brand-green/[0.04];
-    }
-
-    .vitrine-root #services .service-flip-card:not(.is-flipped):hover .service-flip-action-icon {
-      transform: translateX(2px);
-    }
-  }
 
   .vitrine-root .service-flip-card--reduced .service-flip-inner {
     transform: none !important;
@@ -1433,65 +1770,58 @@
     }
   }
 
-  /* Page /professionnels — section Comment ça marche (timeline 3 étapes) */
-  .vitrine-root .pro-comment-marche__header .section-eyebrow {
-    @apply mb-3 bg-transparent p-0 font-[family-name:var(--font-display)] text-[11px] font-bold uppercase tracking-[0.14em] text-brand-green;
-    border-radius: 0;
+  /* Page /professionnels — Nos solutions opérationnelles (#fonctionnement) */
+  .vitrine-root .pro-solutions-operationnelles__card {
+    box-shadow:
+      0 1px 2px rgb(14 32 16 / 0.03),
+      0 8px 24px -10px rgb(14 32 16 / 0.08);
   }
 
-  .vitrine-root .pro-comment-marche__header .section-title {
-    @apply font-[family-name:var(--font-display)] text-[1.35rem] font-bold tracking-[-0.03em] text-brand-navy sm:text-[1.5rem] lg:text-[1.65rem];
+  .vitrine-root .pro-solutions-operationnelles__pill--green {
+    color: #1f6b28;
+    background: rgb(53 162 56 / 0.12);
   }
 
-  .vitrine-root .pro-comment-marche__header .vitrine-section-intro {
-    @apply mt-3 text-[14px] leading-relaxed sm:text-[15px];
+  .vitrine-root .pro-solutions-operationnelles__pill--amber {
+    color: #9a5b12;
+    background: rgb(251 191 36 / 0.22);
   }
 
-  .vitrine-root .pro-comment-marche__connector {
-    pointer-events: none;
+  .vitrine-root .pro-solutions-operationnelles__pill--slate {
+    color: #3d5568;
+    background: rgb(148 163 184 / 0.22);
   }
 
-  .vitrine-root .pro-comment-marche__step-icon,
-  .vitrine-root .pro-comment-marche__docs-lottie,
-  .vitrine-root .pro-comment-marche__example-lottie {
+  .vitrine-root .pro-solutions-operationnelles__cta {
     box-shadow: inset 0 0 0 1px rgb(53 162 56 / 0.06);
   }
 
-  .vitrine-root .pro-comment-marche__lottie-frame {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 100%;
-    min-width: 0;
-    min-height: 0;
-  }
-
-  .vitrine-root .pro-comment-marche__lottie-player {
-    flex-shrink: 0;
-    width: 100%;
-    height: 100%;
-    max-width: 100%;
-    max-height: 100%;
-  }
-
-  .vitrine-root .pro-comment-marche__lottie-static {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
-  .vitrine-root .pro-comment-marche__docs {
-    box-shadow: inset 0 0 0 1px rgb(197 207 201 / 0.35);
-  }
-
-  .vitrine-root #services .service-flip-card.is-flipped .service-flip-back {
-    @apply border-brand-green/15;
+  /* Page /professionnels — Pass déchetteries (#dechetteries-pro) */
+  .vitrine-root .pro-dechetteries-pass__panel {
+    background: linear-gradient(
+      128deg,
+      var(--color-brand-forest) 0%,
+      #0f2218 42%,
+      #132b1e 72%,
+      #163524 100%
+    );
     box-shadow:
-      0 2px 4px rgb(14 32 16 / 0.035),
-      0 10px 28px -8px rgb(14 32 16 / 0.09);
+      0 1px 2px rgb(14 32 16 / 0.08),
+      0 20px 48px -24px rgb(14 32 16 / 0.45);
   }
+
+  .vitrine-root .pro-dechetteries-pass__panel-glow {
+    background:
+      radial-gradient(72% 88% at 100% 18%, rgb(53 162 56 / 0.14) 0%, transparent 58%),
+      radial-gradient(55% 70% at 0% 100%, rgb(255 255 255 / 0.04) 0%, transparent 55%);
+  }
+
+  .vitrine-root .pro-dechetteries-pass__pill {
+    border: 1px solid rgb(255 255 255 / 0.1);
+    background: rgb(255 255 255 / 0.06);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+  }
+
 
   /* Carte 01 — verso grille « NOS SOLUTIONS » */
   .vitrine-root #services .service-flip-verso-solutions__title {
@@ -1604,10 +1934,203 @@
   .vitrine-root #services .service-flip-card--carte-contact .service-flip-front--illustration,
   .vitrine-root #services .service-flip-card--carte-digital .service-flip-front--illustration,
   .vitrine-root #services .service-flip-card--carte-dechets .service-flip-back--solutions,
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-back--concretement,
   .vitrine-root #services .service-flip-card--carte-contact .service-flip-back--concretement,
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-back--digital {
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-back--concretement {
     box-sizing: border-box;
     min-height: 100%;
+  }
+
+  /* Cartes 01–03 — verso lignes (maillage / multi-flux / digital) */
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-back--concretement,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-back--concretement,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-back--concretement {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-back--concretement > .flex,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-back--concretement > .flex,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-back--concretement > .flex {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-concretement__title,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-concretement__title,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-concretement__title {
+    max-width: 20rem;
+    font-size: 1.25rem;
+    line-height: 1.24;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-concretement__title,
+    .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-concretement__title,
+    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-concretement__title {
+      max-width: 21rem;
+      font-size: 1.3125rem;
+    }
+  }
+
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-concretement__title {
+    max-width: 21.5rem;
+  }
+
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-concretement__title {
+    max-width: 21.5rem;
+  }
+
+  .vitrine-root #services .service-flip-verso-concretement__subtitle {
+    display: inline-block;
+    margin: 0.5rem auto 0;
+    max-width: 18rem;
+    border-radius: 999px;
+    background: rgb(15 36 51 / 0.82);
+    padding: 0.25rem 0.625rem;
+    font-family: Manrope, var(--font-body), ui-sans-serif, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #fff;
+    text-align: center;
+    white-space: normal;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root #services .service-flip-verso-concretement__subtitle {
+      margin-top: 0.5625rem;
+      max-width: 20rem;
+      font-size: 0.6875rem;
+      padding: 0.3125rem 0.6875rem;
+    }
+  }
+
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-concretement__fill,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-concretement__fill,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-concretement__fill {
+    margin-top: 0.5rem;
+    min-height: 0;
+    justify-content: flex-start;
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-concretement__fill,
+    .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-concretement__fill,
+    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-concretement__fill {
+      margin-top: 0.625rem;
+      gap: 0.625rem;
+    }
+  }
+
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-lignes,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-lignes,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-lignes {
+    margin-top: 0;
+    flex: 0 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-ligne,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-ligne,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-ligne {
+    gap: 0.5rem;
+    padding: 0.5rem 0;
+    text-align: left;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-ligne,
+    .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-ligne,
+    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-ligne {
+      gap: 0.5625rem;
+      padding: 0.5625rem 0;
+    }
+  }
+
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-ligne:first-child,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-ligne:first-child,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-ligne:first-child {
+    padding-top: 0;
+  }
+
+  .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-ligne__desc,
+  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-ligne__desc,
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-ligne__desc {
+    font-size: 0.75rem;
+    line-height: 1.38;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root #services .service-flip-card--carte-dechets .service-flip-verso-maillage .service-flip-verso-ligne__desc,
+    .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-maillage .service-flip-verso-ligne__desc,
+    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage .service-flip-verso-ligne__desc {
+      font-size: 0.8125rem;
+      line-height: 1.42;
+    }
+  }
+
+  .vitrine-root .service-flip-verso-maillage-illustration {
+    margin: 0;
+    width: 100%;
+    max-width: 17.5rem;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .service-flip-verso-maillage-illustration {
+      max-width: 18.75rem;
+    }
+  }
+
+  .vitrine-root .service-flip-verso-maillage-illustration__media {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(53 162 56 / 0.12);
+    background: #fff;
+    aspect-ratio: 16 / 10;
+  }
+
+  .vitrine-root .service-flip-verso-maillage-illustration__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .vitrine-root .service-flip-verso-maillage-illustration__overlay {
+    position: absolute;
+    left: 0.5rem;
+    bottom: 0.5rem;
+    max-width: calc(100% - 1rem);
+    border-radius: 999px;
+    background: rgb(15 36 51 / 0.82);
+    padding: 0.25rem 0.5625rem;
+    font-family: Manrope, var(--font-body), ui-sans-serif, sans-serif;
+    font-size: 0.625rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: #fff;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root .service-flip-verso-maillage-illustration__overlay {
+      left: 0.625rem;
+      bottom: 0.625rem;
+      font-size: 0.6875rem;
+      padding: 0.3125rem 0.625rem;
+    }
   }
 
   .vitrine-root #services .service-flip-card--carte-dechets .service-flip-back--solutions {
@@ -1711,65 +2234,10 @@
     }
   }
 
-  /* Carte 02 — verso lignes « CONCRÈTEMENT » */
-  .vitrine-root #services .service-flip-card--carte-contact .service-flip-back--concretement {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow: hidden;
-    text-align: center;
-  }
-
-  .vitrine-root #services .service-flip-card--carte-contact .service-flip-back--concretement > .flex {
-    flex: 1 1 auto;
-    min-height: 0;
-    width: 100%;
-  }
-
   .vitrine-root #services .service-flip-verso-concretement {
     width: 100%;
     align-items: center;
     text-align: center;
-  }
-
-  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-concretement__fill {
-    margin-top: 0.625rem;
-    min-height: 0;
-    justify-content: center;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-concretement__fill {
-      margin-top: 0.75rem;
-    }
-  }
-
-  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-lignes {
-    margin-top: 0;
-    flex: 0 1 auto;
-    min-height: 0;
-  }
-
-  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-ligne {
-    gap: 0.5rem;
-    padding: 0.6875rem 0;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-ligne {
-      gap: 0.625rem;
-      padding: 0.75rem 0;
-    }
-  }
-
-  .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-phrase--concretement {
-    margin-top: 0.625rem;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-card--carte-contact .service-flip-verso-phrase--concretement {
-      margin-top: 0.75rem;
-    }
   }
 
   .vitrine-root #services .service-flip-verso-concretement__eyebrow {
@@ -1921,233 +2389,9 @@
     }
   }
 
-  /* Carte 03 — verso documents « VOTRE SUIVI DIGITAL » */
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-back--digital {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    overflow: hidden;
-  }
-
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-back--digital > .flex {
-    flex: 1 1 auto;
-    min-height: 0;
-    width: 100%;
-  }
-
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-digital__fill {
-    margin-top: 0.5rem;
-    min-height: 0;
-    justify-content: flex-start;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-digital__fill {
-      margin-top: 0.625rem;
-    }
-  }
-
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-documents {
-    margin-top: 0;
-    flex: 0 1 auto;
-    min-height: 0;
-    padding: 0.1875rem 0.625rem;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-documents {
-      padding: 0.25rem 0.75rem;
-    }
-  }
-
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-document {
-    gap: 0.5rem;
-    padding: 0.5rem 0;
-  }
-
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-document:first-child {
-    padding-top: 0.5rem;
-  }
-
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-document:last-child {
-    padding-bottom: 0.5rem;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-document {
-      gap: 0.625rem;
-      padding: 0.5625rem 0;
-    }
-
-    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-document:first-child {
-      padding-top: 0.5625rem;
-    }
-
-    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-document:last-child {
-      padding-bottom: 0.5625rem;
-    }
-  }
-
-  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-digital__pied {
-    margin-top: 0.625rem;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-digital__pied {
-      margin-top: 0.75rem;
-    }
-  }
-
-  .vitrine-root #services .service-flip-verso-digital {
-    width: 100%;
-    align-items: stretch;
-    text-align: center;
-  }
-
-  .vitrine-root #services .service-flip-verso-digital__eyebrow {
-    margin: 0;
-    font-size: 0.6875rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-align: center;
-  }
-
-  .vitrine-root #services .service-flip-verso-digital__title {
-    margin: 0.5rem 0 0;
-    font-size: 1.1875rem;
-    font-weight: 800;
-    line-height: 1.22;
-    letter-spacing: -0.032em;
-    color: #0f2433;
-    text-align: center;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-verso-digital__title {
-      margin-top: 0.625rem;
-      font-size: 1.3125rem;
-    }
-  }
-
-  .vitrine-root #services .service-flip-verso-digital__subtitle {
-    margin: 0.375rem auto 0;
-    max-width: 17.5rem;
-    font-family: Manrope, var(--font-body), ui-sans-serif, sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    line-height: 1.42;
-    letter-spacing: -0.01em;
-    color: var(--color-brand-muted);
-    text-align: center;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-verso-digital__subtitle {
-      max-width: 19rem;
-      font-size: 0.875rem;
-      line-height: 1.44;
-    }
-  }
-
-  .vitrine-root #services .service-flip-verso-documents {
-    display: flex;
-    width: 100%;
-    flex-direction: column;
-    margin-top: 0.875rem;
-    border-radius: 0.875rem;
-    background: rgb(243 246 244);
-    padding: 0.25rem 0.75rem;
+  .vitrine-root #services .service-flip-card--carte-digital .service-flip-verso-maillage-illustration__overlay {
+    white-space: normal;
     text-align: left;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-verso-documents {
-      margin-top: 1rem;
-      padding: 0.375rem 0.875rem;
-    }
-  }
-
-  .vitrine-root #services .service-flip-verso-document {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.625rem;
-    padding: 0.625rem 0;
-    border-bottom: 1px solid rgb(15 36 51 / 0.06);
-  }
-
-  .vitrine-root #services .service-flip-verso-document:last-child {
-    border-bottom: none;
-    padding-bottom: 0.6875rem;
-  }
-
-  .vitrine-root #services .service-flip-verso-document:first-child {
-    padding-top: 0.6875rem;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-verso-document {
-      gap: 0.75rem;
-      padding: 0.6875rem 0;
-    }
-  }
-
-  .vitrine-root #services .service-flip-verso-document__icon {
-    margin-top: 0.0625rem;
-  }
-
-  .vitrine-root #services .service-flip-verso-document__title {
-    margin: 0;
-    flex: 1;
-    min-width: 0;
-    font-family: Manrope, var(--font-body), ui-sans-serif, sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.32;
-    letter-spacing: -0.018em;
-    color: #0f2433;
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-verso-document__title {
-      font-size: 0.875rem;
-      line-height: 1.34;
-    }
-  }
-
-  .vitrine-root #services .service-flip-verso-digital__pied {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    margin: 0.875rem auto 0;
-    font-family: Manrope, var(--font-body), ui-sans-serif, sans-serif;
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.35;
-    letter-spacing: -0.015em;
-    color: var(--color-brand-green);
-  }
-
-  @media (min-width: 640px) {
-    .vitrine-root #services .service-flip-verso-digital__pied {
-      margin-top: 1rem;
-      font-size: 0.875rem;
-    }
-  }
-
-  .vitrine-root.vitrine--pro-home-mobile-centered
-    #services
-    .service-flip-card--carte-digital
-    .service-flip-verso-digital__title,
-  .vitrine-root.vitrine--pro-home-mobile-centered
-    #services
-    .service-flip-card--carte-digital
-    .service-flip-verso-digital__subtitle,
-  .vitrine-root.vitrine--pro-home-mobile-centered
-    #services
-    .service-flip-card--carte-digital
-    .service-flip-verso-digital__eyebrow {
-    text-align: center;
   }
 
   /* Hero — voile plein cadre sur la photo (image → overlay → contenu z-10) */
@@ -2561,48 +2805,130 @@
 }
 
 .vitrine-root .hero-reassurance-carousel__stage {
+  --hero-reassurance-shift: 10px;
+  --hero-reassurance-duration: 320ms;
+  --hero-reassurance-ease: cubic-bezier(0.22, 1, 0.36, 1);
+
   position: relative;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 1fr;
-  min-height: 10.25rem;
+  min-height: 5.25rem;
   align-items: center;
-  justify-items: center;
+  justify-items: stretch;
+  overflow: hidden;
   touch-action: pan-y;
+}
+
+@keyframes hero-reassurance-enter-next {
+  from {
+    opacity: 0;
+    transform: translateX(var(--hero-reassurance-shift));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-reassurance-exit-next {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--hero-reassurance-shift) * -1));
+  }
+}
+
+@keyframes hero-reassurance-enter-prev {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--hero-reassurance-shift) * -1));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-reassurance-exit-prev {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateX(var(--hero-reassurance-shift));
+  }
 }
 
 .vitrine-root .hero-reassurance-carousel__slide {
   grid-area: 1 / 1;
   min-width: 0;
-  transition: opacity 0.5s ease;
-  will-change: opacity;
+  backface-visibility: hidden;
+}
+
+.vitrine-root .hero-reassurance-carousel__slide-icon {
+  flex: 0 0 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.vitrine-root .hero-reassurance-carousel__slide-body {
+  text-align: left;
 }
 
 .vitrine-root .hero-reassurance-carousel__slide--active {
   opacity: 1;
+  transform: translateX(0);
   z-index: 1;
 }
 
 .vitrine-root .hero-reassurance-carousel__slide--inactive {
   opacity: 0;
+  transform: translateX(0);
   z-index: 0;
   pointer-events: none;
   user-select: none;
 }
 
-.vitrine-root .hero-reassurance-carousel__indicator-line {
-  height: 2px;
-  width: 0.5rem;
-  background-color: rgb(255 255 255 / 0.28);
+.vitrine-root .hero-reassurance-carousel__slide--entering.hero-reassurance-carousel__slide--dir-next {
+  animation: hero-reassurance-enter-next var(--hero-reassurance-duration)
+    var(--hero-reassurance-ease) both;
+  pointer-events: none;
+  z-index: 2;
 }
 
-.vitrine-root .hero-reassurance-carousel__indicator-line--active {
-  width: 1.75rem;
-  background-color: rgb(255 255 255);
+.vitrine-root .hero-reassurance-carousel__slide--exiting.hero-reassurance-carousel__slide--dir-next {
+  animation: hero-reassurance-exit-next var(--hero-reassurance-duration)
+    var(--hero-reassurance-ease) both;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.vitrine-root .hero-reassurance-carousel__indicator-line--idle {
-  width: 0.375rem;
-  background-color: rgb(255 255 255 / 0.22);
+.vitrine-root .hero-reassurance-carousel__slide--entering.hero-reassurance-carousel__slide--dir-prev {
+  animation: hero-reassurance-enter-prev var(--hero-reassurance-duration)
+    var(--hero-reassurance-ease) both;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vitrine-root .hero-reassurance-carousel__slide--exiting.hero-reassurance-carousel__slide--dir-prev {
+  animation: hero-reassurance-exit-prev var(--hero-reassurance-duration)
+    var(--hero-reassurance-ease) both;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.vitrine-root .hero-reassurance-carousel__nav-btn:focus-visible {
+  box-shadow:
+    0 0 0 2px rgb(255 255 255 / 0.38),
+    0 0 0 4px rgb(53 162 56 / 0.72);
 }
 
 .vitrine-root .particulier-testimonials-carousel {
@@ -2630,8 +2956,19 @@
     transition-duration: 0.01ms !important;
   }
 
-  .vitrine-root .hero-reassurance-carousel__slide {
-    transition: none;
+  .vitrine-root .hero-reassurance-carousel__slide--entering,
+  .vitrine-root .hero-reassurance-carousel__slide--exiting {
+    animation: none !important;
+  }
+
+  .vitrine-root .hero-reassurance-carousel__slide--active {
+    opacity: 1;
+    transform: none;
+  }
+
+  .vitrine-root .hero-reassurance-carousel__slide--inactive {
+    opacity: 0;
+    transform: none;
   }
 
   .vitrine-root .particulier-testimonials-carousel {
@@ -3692,16 +4029,11 @@
     @apply text-center;
   }
 
-  .vitrine-root.vitrine--pro-home-mobile-centered #engagements .pro-engagements-card {
+  .vitrine-root.vitrine--pro-home-mobile-centered #engagements .pro-engagements__mobile-row {
     @apply text-left;
   }
 
-  .vitrine-root.vitrine--pro-home-mobile-centered #fonctionnement .pro-comment-marche__header {
-    @apply text-center;
-  }
-
-  .vitrine-root.vitrine--pro-home-mobile-centered #fonctionnement .pro-comment-marche__step-inner,
-  .vitrine-root.vitrine--pro-home-mobile-centered #fonctionnement .pro-comment-marche__docs-inner {
+  .vitrine-root.vitrine--pro-home-mobile-centered #fonctionnement .pro-solutions-operationnelles__card {
     @apply text-left;
   }
 
@@ -3724,7 +4056,12 @@
   }
 
   .vitrine-root.vitrine--pro-home-mobile-centered #temoignages .snap-x {
-    @apply justify-center;
+    @apply justify-start;
+  }
+
+  .vitrine-root.vitrine--pro-home-mobile-centered #zones-intervention .pro-zones-intervention__header,
+  .vitrine-root.vitrine--pro-home-mobile-centered #zones-intervention .pro-zones-intervention__grid {
+    @apply text-center;
   }
 }
 

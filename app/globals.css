@@ -160,15 +160,9 @@
   }
 }
 
-/* Page 404 : masquer le chrome legacy (header vitrine / layout padding) sans JS client. */
-body:has([data-not-found-page]) [data-site-chrome="legacy-header"],
-body:has([data-not-found-page]) [data-site-chrome="vitrine-header"],
-body:has([data-not-found-page]) [data-site-chrome="legacy-backdrop"] {
+/* Page 404 : masquer le header vitrine sans JS client. */
+body:has([data-not-found-page]) [data-site-chrome="vitrine-header"] {
   display: none !important;
-}
-
-body:has([data-not-found-page]) [data-site-chrome="layout-main"] {
-  padding-top: 0 !important;
 }
 
 @keyframes not-found-benne-float {

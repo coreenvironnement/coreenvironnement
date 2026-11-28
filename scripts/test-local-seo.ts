@@ -27,7 +27,7 @@ const checks: Array<[string, boolean]> = [
   ],
   [
     "h1 meaux",
-    buildLocalH1(meaux) === "Louez une benne pour vos travaux à Meaux",
+    buildLocalH1(meaux) === "Louez votre benne à Meaux",
   ],
   [
     "desc meaux",

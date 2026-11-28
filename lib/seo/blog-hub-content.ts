@@ -1,8 +1,8 @@
-/** Titre document hub guides (sans suffixe automatique). */
-export const BLOG_HUB_TITLE = "Guides et conseils location de benne | CORE"
+/** Titre document hub guides sans suffixe marque (voir withBrandTitle). */
+export const BLOG_HUB_TITLE = "Guides et conseils location de benne"
 
 export const BLOG_HUB_DESCRIPTION =
-  "Volume, déchets acceptés et lecture du tarif : retrouvez les guides CORE ENVIRONNEMENT pour préparer votre location de benne en Île-de-France."
+  "Volume, déchets acceptés et lecture du tarif : retrouvez les guides Core Environnement pour préparer votre location de benne en Île-de-France."
 
 export const BLOG_HUB_H1 = "Guides et conseils"
 

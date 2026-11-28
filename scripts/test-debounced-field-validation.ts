@@ -19,7 +19,7 @@ assert(
     submitPing: false,
     idleInvalid: false,
   }),
-  "pas d’erreur tant que pas touché / idle"
+  "pas d’erreur tant que pas touché / idle (ex. champ vide au mount)"
 )
 
 assert(

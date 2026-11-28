@@ -87,7 +87,7 @@
 **Actuel (complet) :**
 
 - Eyebrow : `Pourquoi Core Environnement`
-- Titre : `Votre benne, l’esprit tranquille`
+- Titre : `Vos garanties avec Core Environnement`
 - Carte suivi : titre `Vous savez quand elle arrive` — `Suivez votre commande en direct et consultez l’heure prévue de livraison.`
 - Carte prix : titre `Vous connaissez le prix avant de payer` — `Votre tarif s’affiche avant de confirmer votre réservation.`
 - Carte valorisation : titre `Vos déchets deviennent des ressources` — `99 % des déchets pris en charge sont valorisés.`
@@ -152,8 +152,8 @@
 **Actuel (complet) :** (`finalCta` + `espaceClientVitrine`)
 
 - CTA final eyebrow : `Votre chantier, notre priorité`
-- Titre : `Besoin d'une benne` + `en Île-de-France ?`
-- Description : `Commandez votre benne en quelques minutes et laissez CORE ENVIRONNEMENT coordonner la suite, de la dépose jusqu'au traitement de vos déchets.`
+- Titre : `Prêt à simplifier l'évacuation` + `de vos déchets ?`
+- Description : `Obtenez votre devis immédiat en ligne ou échangez avec un conseiller sur vos besoins en déchets dangereux et non dangereux.`
 - CTA primaire : `Commander une benne` ; secondaire : `Nous contacter`
 - Réassurance : `Intervention sous 24h*`, `E-mail de confirmation`, `Traçabilité`, `Toute l'Île-de-France` ; note `*Selon disponibilités, hors week-ends et jours fériés.`
 - Espace client vitrine : `Bientôt disponible` / `Le suivi en ligne arrive. Aujourd'hui, on vous rappelle.` + description + `Espace client — bientôt disponible`

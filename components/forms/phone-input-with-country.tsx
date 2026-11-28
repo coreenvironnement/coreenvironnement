@@ -104,7 +104,7 @@ export function PhoneInputWithCountry({
   }
 
   function onNationalChange(next: string) {
-    const internationalPaste = inputLooksLikeInternational(next)
+    const internationalPaste = inputLooksLikeInternational(next, dial)
     const resolved = resolvePhoneNationalFieldInput(next, dial)
     setDial(resolved.dial)
     setNational(resolved.national)
@@ -209,7 +209,7 @@ export function PhoneInputWithCountry({
             autoComplete={autoComplete}
             disabled={disabled}
             value={national}
-            placeholder={dial === "33" ? "6 12 34 56 78" : "Numéro"}
+            placeholder={dial === "33" ? "06 12 34 56 78" : "Numéro"}
             onChange={(e) => onNationalChange(e.target.value)}
             onBlur={onBlur}
             aria-invalid={invalid ? true : undefined}
@@ -230,7 +230,7 @@ export function PhoneInputWithCountry({
             autoComplete={autoComplete}
             disabled={disabled}
             value={national}
-            placeholder={dial === "33" ? "6 12 34 56 78" : "Numéro"}
+            placeholder={dial === "33" ? "06 12 34 56 78" : "Numéro"}
             onChange={(e) => onNationalChange(e.target.value)}
             onBlur={onBlur}
             aria-invalid={invalid ? true : undefined}

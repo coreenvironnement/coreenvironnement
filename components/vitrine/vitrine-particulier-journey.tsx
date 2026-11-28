@@ -10,6 +10,8 @@ import { ParcoursLottieStepCard } from "./parcours-lottie-step-card"
 import { useVitrineOrder } from "./order-context"
 import { VitrineSectionHeader } from "./vitrine-section-header"
 
+const PARCOURS_LOTTIE_CAPTION_NUMS = new Set(["01", "02", "03", "04"])
+
 const STEP_LINK_CLASS =
   "inline-block font-[family-name:var(--font-body)] text-[15px] font-medium text-brand-navy underline underline-offset-2 transition-colors hover:text-brand-green focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 focus-visible:ring-offset-2"
 
@@ -50,6 +52,11 @@ export function VitrineParticulierJourney() {
                 num={step.num}
                 titre={step.titre}
                 animationSrc={src}
+                description={
+                  PARCOURS_LOTTIE_CAPTION_NUMS.has(step.num)
+                    ? step.texte
+                    : undefined
+                }
               />
             )
           })}

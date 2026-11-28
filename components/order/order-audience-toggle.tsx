@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "next/link"
 import { Briefcase, Check, User } from "lucide-react"
 
 import { cn } from "@/lib/utils"
@@ -23,6 +24,35 @@ type OrderAudienceToggleProps = {
   subdued?: boolean
   /** Hero : sans label, toggle type Good Collect (pill blanc actif). */
   variant?: "tunnel" | "hero"
+  /** Hero vitrine : l’option inactive avec URL navigue (évite onChange + push). */
+  hrefForAudience?: Partial<Record<OrderAudience, string>>
+}
+
+function heroSegmentClass(active: boolean) {
+  return cn(
+    SEGMENT_BUTTON_BASE,
+    "min-h-10 rounded-[0.65rem] sm:min-h-11",
+    active
+      ? "form-choice--selected bg-white text-brand-navy shadow-[0_1px_3px_rgb(14_32_16/0.12),0_4px_12px_-4px_rgb(14_32_16/0.15)]"
+      : SEGMENT_INACTIVE
+  )
+}
+
+function HeroSegmentLabel({
+  active,
+  label,
+}: {
+  active: boolean
+  label: string
+}) {
+  return (
+    <>
+      {active ? (
+        <Check className="size-3.5 shrink-0 text-brand-green" aria-hidden />
+      ) : null}
+      {label}
+    </>
+  )
 }
 
 export function OrderAudienceToggle({
@@ -30,6 +60,7 @@ export function OrderAudienceToggle({
   onChange,
   subdued,
   variant = "tunnel",
+  hrefForAudience,
 }: OrderAudienceToggleProps) {
   const heroOptions = [
     { id: "particulier" as const, label: "Particulier" },
@@ -54,25 +85,34 @@ export function OrderAudienceToggle({
       >
         {heroOptions.map((option) => {
           const active = audience === option.id
+          const href = !active ? hrefForAudience?.[option.id] : undefined
+
+          if (href) {
+            return (
+              <Link
+                key={option.id}
+                href={href}
+                role="radio"
+                aria-checked={false}
+                className={heroSegmentClass(false)}
+              >
+                <HeroSegmentLabel active={false} label={option.label} />
+              </Link>
+            )
+          }
+
           return (
             <button
               key={option.id}
               type="button"
               role="radio"
               aria-checked={active}
-              onClick={() => onChange(option.id)}
-              className={cn(
-                SEGMENT_BUTTON_BASE,
-                "min-h-10 rounded-[0.65rem] sm:min-h-11",
-                active
-                  ? "form-choice--selected bg-white text-brand-navy shadow-[0_1px_3px_rgb(14_32_16/0.12),0_4px_12px_-4px_rgb(14_32_16/0.15)]"
-                  : SEGMENT_INACTIVE
-              )}
+              onClick={() => {
+                if (!active) onChange(option.id)
+              }}
+              className={heroSegmentClass(active)}
             >
-              {active ? (
-                <Check className="size-3.5 shrink-0 text-brand-green" aria-hidden />
-              ) : null}
-              {option.label}
+              <HeroSegmentLabel active={active} label={option.label} />
             </button>
           )
         })}

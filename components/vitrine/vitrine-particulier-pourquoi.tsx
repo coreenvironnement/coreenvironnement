@@ -34,10 +34,12 @@ export function VitrineParticulierPourquoi() {
                   <Image
                     src={carte.image}
                     alt=""
-                    width={176}
-                    height={176}
+                    width={105}
+                    height={105}
                     className="pourquoi-core-card__icon"
-                    sizes="(max-width: 1023px) 62px, 88px"
+                    sizes="105px"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </div>
                 <div className="pourquoi-core-card__body">

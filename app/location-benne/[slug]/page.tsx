@@ -10,7 +10,7 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata"
-import { withBrandTitle } from "@/lib/seo/page-title"
+import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 
 type PageProps = {
@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: pageTitle,
       description,
       url: canonical,
-      siteName: "CORE ENVIRONNEMENT",
+      siteName: SEO_BRAND_NAME,
       locale: "fr_FR",
       type: "website",
       images: getShareOpenGraphImages(),

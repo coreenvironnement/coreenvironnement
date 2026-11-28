@@ -9,6 +9,7 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata";
+import { SEO_BRAND_NAME, SEO_TITLE_TEMPLATE } from "@/lib/seo/page-title";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
 const manrope = Manrope({
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
     default: "Location de benne en Île-de-France",
-    template: "%s | CORE ENVIRONNEMENT",
+    template: SEO_TITLE_TEMPLATE,
   },
   description:
     "Location de bennes en Île-de-France. Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes, livraison rapide sous 24 h.",
@@ -36,12 +37,12 @@ export const metadata: Metadata = {
     "location benne Paris",
     "benne gravats",
     "benne chantier",
-    "CORE ENVIRONNEMENT",
+    SEO_BRAND_NAME,
   ],
   openGraph: {
     type: "website",
     locale: "fr_FR",
-    siteName: "CORE ENVIRONNEMENT",
+    siteName: SEO_BRAND_NAME,
     images: getShareOpenGraphImages(),
   },
   twitter: {

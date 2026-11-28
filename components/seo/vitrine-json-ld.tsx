@@ -8,6 +8,7 @@ import { DEFAULT_VARIANT } from "@/lib/seo/landing-variants"
 import { buildLocalDescription } from "@/lib/seo/local-copy"
 import type { LocalPage } from "@/lib/seo/local-pages"
 import { getEntryPriceHt } from "@/lib/seo/pricing-snapshot"
+import { SEO_BRAND_NAME } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 import {
   SITE_GOOGLE_RATING,
@@ -155,7 +156,7 @@ function buildLocalBusinessSchema(
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${pageUrl}#organization`,
-    name: "CORE ENVIRONNEMENT",
+    name: SEO_BRAND_NAME,
     url: pageUrl,
     telephone: SITE_PHONE_HREF.replace("tel:", ""),
     description: businessDescription,
@@ -235,7 +236,7 @@ function buildWebSiteSchema(siteUrl: string, websiteName: string, description: s
   }
 }
 
-const DEFAULT_WEBSITE_NAME = "CORE ENVIRONNEMENT"
+const DEFAULT_WEBSITE_NAME = SEO_BRAND_NAME
 
 export function VitrineJsonLd({
   localPage,

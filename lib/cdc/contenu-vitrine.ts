@@ -4,6 +4,7 @@
  */
 
 import { ABONNEMENT_PRO_HT, ABONNEMENT_PRO_LABEL } from "@/lib/cdc/referentiels"
+import { SITE_ORG_NAME } from "@/lib/site"
 
 export const hero = {
   titre1Ligne1: "Location de Benne en Île-de-France :",
@@ -15,12 +16,72 @@ export const hero = {
     "Camion transportant une benne avec Paris et la Tour Eiffel en arrière-plan",
 } as const
 
+/** Bandeau réassurance hero (particulier) — 3 arguments, ordre = affichage carousel / desktop. */
+export const heroReassuranceParticulierIconIds = [
+  "prix-tout-compris",
+  "livraison-24h",
+  "benne-adaptee",
+] as const
+
+export type HeroReassuranceParticulierIconId =
+  (typeof heroReassuranceParticulierIconIds)[number]
+
+export const heroReassuranceParticulier = [
+  {
+    icone: "prix-tout-compris" satisfies HeroReassuranceParticulierIconId,
+    titre: "Prix tout compris",
+    corps:
+      "Livraison, enlèvement, location et recyclage des déchets. Aucun frais caché.",
+  },
+  {
+    icone: "livraison-24h" satisfies HeroReassuranceParticulierIconId,
+    titre: "Livraison sous 24h",
+    corps: "Réserver en ligne en 2 minutes ou par téléphone.",
+  },
+  {
+    icone: "benne-adaptee" satisfies HeroReassuranceParticulierIconId,
+    titre: "Benne adaptée",
+    corps: "Du 3m3 au 30m3, on vous aide à choisir.",
+  },
+] as const
+
+/** Bandeau réassurance hero (professionnel) — 3 arguments, ordre = affichage carousel / desktop. */
+export const heroReassuranceProfessionnelIconIds = [
+  "intervention-24h",
+  "suivi-commande",
+  "interlocuteur-dedie",
+] as const
+
+export type HeroReassuranceProfessionnelIconId =
+  (typeof heroReassuranceProfessionnelIconIds)[number]
+
+export const heroReassuranceProfessionnel = [
+  {
+    icone: "intervention-24h" satisfies HeroReassuranceProfessionnelIconId,
+    titre: "Intervention sous 24h",
+    corps:
+      "Ne bloquez plus vos chantiers. Suivez l'arrivée de votre chauffeur en temps réel et planifiez vos rotations en un clic.",
+  },
+  {
+    icone: "suivi-commande" satisfies HeroReassuranceProfessionnelIconId,
+    titre: "Traçabilité & Documents Centralisés",
+    corps:
+      "Retrouvez tous vos bordereaux de suivi, justificatifs de traitement et historiques d'opérations dans votre espace pro, prêts pour vos audits.",
+  },
+  {
+    icone: "interlocuteur-dedie" satisfies HeroReassuranceProfessionnelIconId,
+    titre: "Un Interlocuteur pour tous vos déchets",
+    corps:
+      "Ne jonglez plus entre plusieurs prestataires. Un seul contact dédié coordonne toutes vos évacuations, quelle que soit la nature de vos déchets.",
+  },
+] as const
+
 /** Section #services - page pro : « Pourquoi nous choisir » (3 cartes). */
 export const pourquoiNousChoisirSection = {
   eyebrow: "Pourquoi nous choisir",
-  titre: "Moins de gestion. Plus de temps pour vos chantiers.",
+  titre: "Pourquoi choisir Core Environnement ?",
   intro:
-    "Un partenaire pour coordonner vos bennes, vos interventions et leur suivi en Île-de-France.",
+    "Parce que la gestion de vos déchets ne devrait jamais ralentir vos chantiers ni alourdir votre administratif. Nous allions la réactivité d'un maillage logistique de proximité à la puissance d'un pilotage 100 % digital.",
 } as const
 
 export const versoGrilleIconIds = [
@@ -38,7 +99,18 @@ export type VersoGrilleItem = {
   readonly sousTitre: string
 }
 
-export const versoLignesIconIds = ["contact", "terrain", "logistique"] as const
+export const versoLignesIconIds = [
+  "contact",
+  "terrain",
+  "logistique",
+  "chrono",
+  "transport",
+  "carbone",
+  "benne",
+  "dechetterie",
+  "adr",
+  "check",
+] as const
 
 export type VersoLignesIconId = (typeof versoLignesIconIds)[number]
 
@@ -48,51 +120,33 @@ export type VersoLignesItem = {
   readonly description: string
 }
 
-export const versoDocumentsIconIds = [
-  "cerfa",
-  "pesee",
-  "intervention",
-  "valorisation",
-] as const
-
-export type VersoDocumentsIconId = (typeof versoDocumentsIconIds)[number]
-
-export type VersoDocumentsItem = {
-  readonly icon: VersoDocumentsIconId
-  readonly titre: string
-}
-
 export const pourquoiNousChoisir = [
   {
     titre: "Tous vos déchets. Un seul partenaire.",
-    eyebrowVerso: "NOS SOLUTIONS",
-    titreVerso: "À chaque déchet, sa solution.",
     sousTitreFront: "Bennes, déchetteries et solutions adaptées à vos chantiers.",
-    sousTitreVerso: "Des solutions adaptées aux contraintes de vos chantiers.",
-    phraseVerso:
-      "Un besoin particulier ? Nous étudions la solution adaptée.",
-    versoGrille: [
+    eyebrowVerso: "01 • Maillage territorial",
+    titreVerso: "Une logistique intelligente de proximité",
+    versoOverlay: "Intervention garantie < 24h",
+    versoLignes: [
       {
-        icon: "benne",
-        titre: "Bennes 8 à 30 m³",
-        sousTitre: "DIB, gravats, bois, plâtre…",
+        icon: "chrono",
+        titre: "Interventions sous 24h",
+        description:
+          "Pose, rotation ou retrait de benne rapide pour ne jamais bloquer l'avancement de vos équipes.",
       },
       {
-        icon: "recycle",
-        titre: "Déchetteries pro",
-        sousTitre: "Accès pour vos apports",
+        icon: "transport",
+        titre: "Coûts de transport maîtrisés",
+        description:
+          "En limitant les distances d'approche, vous ne payez plus pour des kilomètres inutiles.",
       },
       {
-        icon: "shield",
-        titre: "Flux réglementés",
-        sousTitre: "Prise en charge adaptée",
+        icon: "carbone",
+        titre: "Bilan carbone optimisé",
+        description:
+          "Moins de kilomètres parcourus à vide, c'est une réduction directe des émissions de CO₂ liées au transport de vos déchets.",
       },
-      {
-        icon: "construction",
-        titre: "Débarras & manutention",
-        sousTitre: "Sur chantier ou en locaux",
-      },
-    ] satisfies readonly VersoGrilleItem[],
+    ] satisfies readonly VersoLignesItem[],
     points: [
       "Bennes 8 à 30 m³ : DIB, gravats, bois, végétaux, plâtres…",
       "Accès déchetteries professionnelles : tarif unique, sans rendez-vous",
@@ -105,27 +159,28 @@ export const pourquoiNousChoisir = [
     titre: "Un interlocuteur dédié, même sur le terrain.",
     sousTitreFront:
       "Un contact qui coordonne vos interventions et peut venir directement sur vos chantiers.",
-    eyebrowVerso: "CONCRÈTEMENT",
-    titreVerso:
-      "Vous savez qui appeler.\nOn s'occupe de coordonner.",
-    phraseVerso: "Moins d'intermédiaires. Plus de simplicité.",
+    eyebrowVerso: "02 • Gestion multi-flux",
+    titreVerso: "Un interlocuteur unique pour tous vos flux",
+    sousTitreVerso: "Bennes, Déchetteries & Filières ADR",
+    versoOverlay: "Bennes, Déchetteries & Filières ADR",
     versoLignes: [
       {
-        icon: "contact",
-        titre: "Un seul contact",
-        description: "Pour toutes vos demandes, même sur plusieurs chantiers.",
+        icon: "benne",
+        titre: "Location de bennes",
+        description:
+          "Toutes capacités (de 3 à 30 m³) pour gravats, DIB, bois, métaux, cartons ou déchets verts.",
       },
       {
-        icon: "terrain",
-        titre: "Présent sur le terrain",
+        icon: "dechetterie",
+        titre: "Accès déchetteries professionnelles",
         description:
-          "Un déplacement possible pour étudier vos contraintes sur place.",
+          "Profitez immédiatement de tarifs négociés sur un large réseau de déchetteries partenaires, sans avoir à ouvrir de compte dans chaque déchetterie.",
       },
       {
-        icon: "logistique",
-        titre: "Une logistique coordonnée",
+        icon: "adr",
+        titre: "Gestion des déchets dangereux",
         description:
-          "Déposes, rotations et enlèvements organisés selon vos besoins.",
+          "Conditionnement homologué, transport ADR sécurisé et traitement en filières agréées (amiante, peintures, solvants, huiles, DEEE).",
       },
     ] satisfies readonly VersoLignesItem[],
   },
@@ -133,66 +188,88 @@ export const pourquoiNousChoisir = [
     titre: "Une benne pleine ? Une rotation en un clic.",
     sousTitreFront:
       "Gérez vos rotations et suivez vos commandes depuis votre espace pro.",
-    eyebrowVerso: "VOTRE SUIVI DIGITAL",
-    titreVerso: "Vos documents, toujours à portée de main.",
-    sousTitreVerso:
-      "Consultez vos justificatifs depuis votre mobile ou votre ordinateur.",
-    phraseVerso: "Mobile & ordinateur",
-    versoDocuments: [
+    eyebrowVerso: "03 • Espace Client 24/7",
+    titreVerso: "Le pilotage digital et la conformité réglementaire",
+    versoIllustration: "/pourquoi-core/espace-client-bsd-trackdechets.png",
+    versoIllustrationAlt:
+      "Suivi digital des déchets : tablette et interface de gestion sur chantier",
+    versoOverlay: "BSD Trackdéchets & Data RSE",
+    versoLignes: [
       {
-        icon: "cerfa",
-        titre: "Bordereaux de suivi des déchets (Cerfa)",
+        icon: "check",
+        titre: "Suivi opérationnel en temps réel",
+        description:
+          "Passez vos commandes en quelques clics et visualisez l'état de vos demandes (en cours, planifiées et réalisées) sur l'ensemble de vos sites.",
       },
       {
-        icon: "pesee",
-        titre: "Bons de pesée",
+        icon: "check",
+        titre: "Coffre-fort réglementaire",
+        description:
+          "Téléchargez à tout moment vos Bordereaux de suivi des déchets (BSD), bons de pesée, attestations de valorisation et registre déchets pour vos audits.",
       },
       {
-        icon: "intervention",
-        titre: "Bons d'intervention",
+        icon: "check",
+        titre: "Statistiques et indicateurs RSE",
+        description:
+          "Analysez vos performances par chantier et par typologie de déchet (tonnages évacués, nombre de rotations, taux de valorisation matière et énergétique).",
       },
-      {
-        icon: "valorisation",
-        titre: "Attestations de valorisation sur demande",
-      },
-    ] satisfies readonly VersoDocumentsItem[],
+    ] satisfies readonly VersoLignesItem[],
   },
 ] as const
 
-/** Section #engagements - page /professionnels (3 cartes + CTA devis). */
+/** Section #engagements - page /professionnels (comparatif). */
 export const professionnelsEngagementsSection = {
-  eyebrow: "NOS ENGAGEMENTS",
-  titre: "Vos contraintes de chantier, nos priorités.",
+  eyebrow: "COMPARATIF OPERATIONNEL",
+  titre: "Pourquoi changer vos habitudes de gestion ?",
   intro:
-    "Des réponses concrètes pour faciliter vos interventions au quotidien.",
-  cartes: [
-    {
-      id: "reactivite",
-      label: "RÉACTIVITÉ",
-      icon: "reactivite",
-      titre: "Une benne pleine ?",
-      texte: "Rotation possible dès le lendemain, selon disponibilités.",
-      texteAsterisque: true as const,
+    "Comparez concrètement l'organisation traditionnelle multi-prestataires avec le pilotage centralisé Core Environnement.",
+  comparatif: {
+    colonnes: {
+      enjeux: "Vos enjeux quotidiens",
+      traditionnelle: "Gestion traditionnelle",
+      core: `Avec ${SITE_ORG_NAME}`,
     },
-    {
-      id: "organisation",
-      label: "ORGANISATION",
-      icon: "organisation",
-      titre: "Une livraison à organiser ?",
-      texte: "Notre équipe confirme avec vous les modalités de l'intervention.",
-    },
-    {
-      id: "justificatifs",
-      label: "JUSTIFICATIFS",
-      icon: "justificatifs",
-      titre: "Des documents à fournir ?",
-      texte:
-        "Bons d'intervention, bons de pesée et bordereaux adaptés aux flux concernés.",
-    },
-  ],
-  noteJ1:
-    "Pour les demandes avant midi, hors week-ends et jours fériés, sous réserve de disponibilité et de faisabilité.",
-  cta: "Parlons de vos chantiers",
+    lignes: [
+      {
+        id: "delai-intervention",
+        enjeu: "Délai d'intervention",
+        traditionnel:
+          "Variable selon la disponibilité d'un dépôt unique",
+        core: "Sous 24h grâce au maillage de proximité",
+      },
+      {
+        id: "acces-dechetteries",
+        enjeu: "Accès déchetteries pro",
+        traditionnel:
+          "Ouverture de compte locale dans chaque établissement et tarifs publics",
+        core: "Accès immédiat sur tout le réseau avec des tarifs négociés",
+      },
+      {
+        id: "dechets-dangereux",
+        enjeu: "Déchets dangereux",
+        traditionnel: "Nécessite un prestataire spécialisé séparé",
+        core: "Intégré à votre gestion globale",
+      },
+      {
+        id: "suivi-interventions",
+        enjeu: "Suivi des interventions",
+        traditionnel: "Appels téléphoniques et e-mails dispersés",
+        core: "Espace client 24/7 (en cours, planifiées, réalisées)",
+      },
+      {
+        id: "documents-tracabilite",
+        enjeu: "Documents & Traçabilité",
+        traditionnel: "Recherche manuelle des BSD et tickets de pesée",
+        core: "100 % centralisés et téléchargeables en un clic",
+      },
+      {
+        id: "facturation",
+        enjeu: "Facturation",
+        traditionnel: "Multiples factures à réconcilier par fournisseur",
+        core: "Facture unique consolidée et ventilée par chantier",
+      },
+    ],
+  },
 } as const
 
 /** Archive CDC - détail rédactionnel (non affiché sur la vitrine pro actuelle). */
@@ -473,16 +550,16 @@ export const espaceClient = {
 export const particulierAccueil = {
   parcours: {
     eyebrow: "Comment ça se passe",
-    titre: "Louer une benne en 4 étapes",
+    titre: "Votre location de benne en 4 étapes simples",
     intro:
-      "Pour vos travaux ou un débarras, une benne sur place vous évite des allers-retours à la déchetterie.",
+      "Nos conseillers vous accompagnent de la réservation jusqu'au traitement de vos déchets.",
     cta: "Voir les bennes et les tarifs",
     etapes: [
       {
         num: "01",
-        titre: "Choisissez votre benne",
+        titre: "Choisissez le volume et le type de déchets",
         texte:
-          "Indiquez votre adresse, le type de déchets et le volume. Vous voyez le prix avant de payer.",
+          "Sélectionnez vos déchets (gravats, encombrants, déchets verts…), vos dates et le volume adapté à votre projet, de quoi vous éviter jusqu’à 10 allers-retours en déchetterie.",
         lien: {
           label: "Je ne sais pas quelle benne choisir",
           action: "volume-estimator" as const,
@@ -490,48 +567,48 @@ export const particulierAccueil = {
       },
       {
         num: "02",
-        titre: "On vous livre la benne",
+        titre: "Livraison à domicile ou sur voirie",
         texte:
-          "Le chauffeur la dépose à l’adresse indiquée. On vous contacte si besoin pour vérifier l’accès du camion.",
+          "Le jour J, le chauffeur vous appelle avant son arrivée pour confirmer votre présence. Il dépose la benne à l’endroit souhaité (pose sur terrain privé, ou sur voirie avec autorisation de mairie).",
       },
       {
         num: "03",
-        titre: "Remplissez la benne",
+        titre: "Remplissage à votre rythme",
         texte:
-          "Déposez les déchets prévus dans votre forfait, sans dépasser le bord de la benne.",
+          "Prenez le temps de vider votre maison ou d’avancer vos travaux sans pression. Dès que la benne est pleine, programmez son retrait en un clic depuis votre compte ou par téléphone.",
       },
       {
         num: "04",
-        titre: "On récupère la benne",
+        titre: "Enlèvement et recyclage en centre agréé",
         texte:
-          "Demandez le retrait quand vous avez fini. Vos déchets sont ensuite traités en centre agréé.",
+          "Nous venons récupérer la benne et acheminons vos déchets vers des centres de traitement agréés. Vous recevez ensuite un justificatif de suivi garantissant leur valorisation dans le respect des normes.",
       },
     ],
   },
   pourquoi: {
     eyebrow: "Pourquoi Core Environnement",
-    titre: "Votre benne, l’esprit tranquille",
+    titre: "Vos garanties avec Core Environnement",
     cta: "Voir les bennes et les tarifs",
     cartes: [
       {
         id: "suivi",
-        titre: "Vous savez quand elle arrive",
+        titre: "Un forfait tout inclus, zéro surprise",
         texte:
-          "Retrouvez l'état de votre commande et la date de livraison prévue dans votre espace client.",
-        image: "/images/core-icone-suivi-livraison-benne.webp",
+          "Le tarif affiché comprend la livraison, la location sur plusieurs jours, le retrait et le traitement de vos déchets. Vous connaissez le prix exact dès la réservation.",
+        image: "/pourquoi-core/forfait-tout-inclus.webp",
       },
       {
         id: "prix",
-        titre: "Vous connaissez le prix avant de payer",
+        titre: "Une présence locale dans toute l’Île-de-France",
         texte:
-          "Votre tarif s’affiche avant de confirmer votre réservation.",
-        image: "/images/core-icone-prix-location-benne.webp",
+          "De Paris jusqu’en grande couronne, nous livrons sous 24 h ouvrées dans tous les départements franciliens et vous guidons dans vos démarches d’autorisation en mairie.",
+        image: "/pourquoi-core/ile-de-france-proximite.webp",
       },
       {
         id: "valorisation",
         titre: "Vos déchets deviennent des ressources",
         texte: "Au moins 90 % des déchets pris en charge sont valorisés.",
-        image: "/images/core-icone-valorisation-dechets.webp",
+        image: "/pourquoi-core/valorisation-90-pourcent.webp",
       },
     ],
   },
@@ -595,6 +672,24 @@ export const particulierAccueil = {
       texte: "Notre équipe vous aide à faire le bon choix.",
       cta: "Parler à un conseiller",
     },
+  },
+  idfCommunes: {
+    titre: "Zones d'intervention",
+    intro:
+      "Grâce à notre organisation en circuit court, nous mobilisons le camion disponible au plus près du lieu d'intervention sous 24 h ouvrées, limitant ainsi les trajets à vide et notre empreinte carbone.",
+    /** Pills accueil particulier + bandeau local early — pages département `/location-benne/{slug}`. */
+    departements: [
+      { label: "Paris (75)", slug: "75-paris" },
+      { label: "Seine-et-Marne (77)", slug: "77-seine-et-marne" },
+      { label: "Yvelines (78)", slug: "78-yvelines" },
+      { label: "Essonne (91)", slug: "91-essonne" },
+      { label: "Hauts-de-Seine (92)", slug: "92-hauts-de-seine" },
+      { label: "Seine-Saint-Denis (93)", slug: "93-seine-saint-denis" },
+      { label: "Val-de-Marne (94)", slug: "94-val-de-marne" },
+      { label: "Val-d'Oise (95)", slug: "95-val-d-oise" },
+      { label: "Eure-et-Loir (28)", slug: "28-eure-et-loir" },
+      { label: "Oise (60)", slug: "60-oise" },
+    ],
   },
   faqTitre: "Vos questions sur la location de benne en Île-de-France",
   faqIntro:
@@ -662,72 +757,127 @@ export const professionnelsPage = {
     "Services, volumes, conformité et suivi : l’offre CORE ENVIRONNEMENT pour les entreprises et artisans en Île-de-France. Commande en ligne sans paiement immédiat ou espace pro en préparation.",
 } as const
 
-/** Libellés grille « exemple de demande » — alignés sur le tunnel pro (intent + récap). */
-export const PRO_TUNNEL_EXEMPLE_DEMANDE_CHAMPS = [
-  { id: "dechets" as const, label: "Déchets", valeur: "DIB" },
-  { id: "volume" as const, label: "Volume", valeur: "15 m³" },
-  { id: "lieu" as const, label: "Lieu", valeur: "Paris 11e" },
-  { id: "date" as const, label: "Date", valeur: "À préciser" },
-] as const
-
-/** Copy section « Comment ça marche » - page /professionnels uniquement. */
-export const professionnelsCommentCaFonctionne = {
-  eyebrow: "COMMENT ÇA MARCHE ?",
-  titre: "Un compte pro. Vos bennes à la demande.",
+/** Section #temoignages — page /professionnels. */
+export const professionnelsTemoignagesSection = {
+  eyebrow: "Témoignages clients",
+  titre: "Nos clients en parlent mieux que nous",
   intro:
-    "Ouvrez votre compte, choisissez vos bennes et gérez vos chantiers en toute simplicité.",
-  etapes: [
+    "Découvrez les retours d'expérience de ceux qui gèrent leurs déchets avec nous au quotidien.",
+} as const
+
+/** Section #fonctionnement — Nos solutions opérationnelles (/professionnels). */
+export const professionnelsSolutionsOperationnelles = {
+  eyebrow: "NOS SOLUTIONS OPÉRATIONNELLES",
+  titre: "Des contenants et exutoires adaptés à chaque besoin",
+  cta: "Chiffrer mon besoin en 2 min",
+  cartes: [
     {
-      num: "01",
-      id: "compte",
-      titre: "Créez votre compte pro",
+      id: "bennes",
+      pill: "Bennes 3 m³ à 30 m³",
+      pillVariant: "green",
+      titre: "Bennes à chaînes & Ampliroll",
       texte:
-        "Vos informations d'entreprise, Kbis et RIB. C'est tout pour constituer votre dossier.",
+        "Contenants de 3 m³ au 30 m³ ouverts, fermés ou avec portes arrière pour accès urbains restreints en petite couronne comme sur les grands chantiers d'Île-de-France.",
     },
     {
-      num: "02",
-      id: "dossier",
-      titre: "On étudie votre dossier",
+      id: "dangereux",
+      pill: "Sécurité & ADR",
+      pillVariant: "amber",
+      titre: "Conditionnement Déchets Dangereux",
       texte:
-        "Paiement à 30 jours si accordé. Sinon, d'autres modalités pour commander.",
+        "Mise à disposition de fûts, GRV, caisses-palettes et big-bags homologués pour aérosols, solvants, amiante, peintures, huiles et matériels souillés.",
     },
     {
-      num: "03",
-      id: "commande",
-      titre: "Commandez selon vos besoins",
+      id: "reporting",
+      pill: "Reporting & Audits",
+      pillVariant: "slate",
+      titre: "Espace Client & Data RSE",
       texte:
-        "Choisissez votre benne, votre adresse et votre date. Notre équipe confirme l'intervention.",
+        "Consolidation automatique de vos taux de valorisation par chantier, téléchargement des BSD, attestation de valorisation, bons de pesée et justificatifs pour vos DOE.",
     },
   ],
-  exempleDemande: {
-    titre: "Exemple de demande",
-    champs: PRO_TUNNEL_EXEMPLE_DEMANDE_CHAMPS,
+} as const
+
+export type ProfessionnelsSolutionsPillVariant =
+  (typeof professionnelsSolutionsOperationnelles.cartes)[number]["pillVariant"]
+
+/** Bloc pass déchetteries pro — page /professionnels (#dechetteries-pro). */
+export const professionnelsDechetteriesPassSection = {
+  eyebrow: "PASS MULTI-SITES • ARTISANS & ENTREPRISES BTP",
+  titre: "Accès Déchetteries Professionnelles à tarifs négociés",
+  introAvant:
+    "Vos équipes se déplacent d'un chantier à l'autre avec leurs utilitaires ou camions-bennes ? Accédez à notre réseau de déchetteries professionnelles partenaires partout en Île-de-France ",
+  introAccent: "sans avoir à ouvrir de compte sur chaque site.",
+  introApres:
+    " Une seule facture mensuelle ventilée par chantier et tous vos tickets de pesée centralisés dans votre espace client.",
+  pills: [
+    "Zéro dossier à remplir sur place",
+    "Tarifs grands comptes dès le 1er passage",
+    "Imputation analytique par chantier",
+  ],
+  ctaPrimary: {
+    label: "Découvrir le pilotage dans Mon espace",
+    href: "/login?next=/espace",
   },
-  documents: {
-    titre: "Vos documents, sans avoir à les réclamer.",
-    texte:
-      "Bordereaux, bons de pesée et justificatifs accessibles à tout moment, sur mobile ou ordinateur.",
-    ligne: "Un service en plus, à votre rythme.",
-    prixLibelle: "Accès documentaire facultatif",
-    prixMontant: `${ABONNEMENT_PRO_HT} € HT`,
-    prixUnite: "/mois/utilisateur",
-    badge: "OPTIONNEL",
+  ctaSecondary: {
+    label: "Ouvrir un compte Pro",
+    href: "/pro",
   },
-  cta: "Ouvrir mon compte professionnel",
-  ctaHref: "/pro",
-  footnote: "Sans abonnement obligatoire pour commander",
 } as const
 
 export const professionnelsFaqModalitesPaiement =
   "Votre demande professionnelle s’effectue en ligne, sans paiement dans le formulaire. Les modalités de règlement sont précisées avec notre équipe avant confirmation de la prestation."
 
+/** Section #zones-intervention — page /professionnels (hubs département `/location-benne/{slug}`). */
+export const professionnelsZonesInterventionSection = {
+  titre: "Zones d'intervention",
+  intro:
+    "Grâce à notre organisation en circuit court, nous mobilisons le camion disponible au plus près du lieu d'intervention sous 24 h ouvrées, limitant ainsi les trajets à vide et notre empreinte carbone.",
+  departements: [
+    { label: "Paris (75)", href: "/location-benne/75-paris", deptCode: "75" },
+    {
+      label: "Seine-et-Marne (77)",
+      href: "/location-benne/77-seine-et-marne",
+      deptCode: "77",
+    },
+    { label: "Yvelines (78)", href: "/location-benne/78-yvelines", deptCode: "78" },
+    { label: "Essonne (91)", href: "/location-benne/91-essonne", deptCode: "91" },
+    {
+      label: "Hauts-de-Seine (92)",
+      href: "/location-benne/92-hauts-de-seine",
+      deptCode: "92",
+    },
+    {
+      label: "Seine-Saint-Denis (93)",
+      href: "/location-benne/93-seine-saint-denis",
+      deptCode: "93",
+    },
+    {
+      label: "Val-de-Marne (94)",
+      href: "/location-benne/94-val-de-marne",
+      deptCode: "94",
+    },
+    {
+      label: "Val-d'Oise (95)",
+      href: "/location-benne/95-val-d-oise",
+      deptCode: "95",
+    },
+    {
+      label: "Eure-et-Loir (28)",
+      href: "/location-benne/28-eure-et-loir",
+      deptCode: "28",
+    },
+    { label: "Oise (60)", href: "/location-benne/60-oise", deptCode: "60" },
+  ],
+} as const
+
 export const finalCta = {
   eyebrow: "Votre chantier, notre priorité",
-  titre: "Besoin d'une benne",
-  titreSuite: "en Île-de-France ?",
+  titre: "Prêt à simplifier l'évacuation",
+  titreSuite: "de vos déchets ?",
   description:
-    "Commandez votre benne en quelques minutes et laissez CORE ENVIRONNEMENT coordonner la suite, de la dépose jusqu'au traitement de vos déchets.",
-  ctaPrimary: "Commander une benne",
+    "Obtenez votre devis immédiat en ligne ou échangez avec un conseiller sur vos besoins en déchets dangereux et non dangereux.",
+  ctaPrimary: "Demander un devis en ligne",
   ctaSecondary: "Nous contacter",
   reassurance: [
     "Intervention sous 24h*",

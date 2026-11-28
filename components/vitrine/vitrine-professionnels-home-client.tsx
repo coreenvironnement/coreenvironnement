@@ -8,12 +8,14 @@ import { VitrineOrderProvider } from "./order-context"
 import { VitrineOrderModal } from "./order-modal"
 import { VitrineEngagements } from "./vitrine-engagements"
 import { VitrineFaq } from "./vitrine-faq"
+import { VitrineZonesIntervention } from "./vitrine-zones-intervention"
 import { VitrineFinalCta } from "./vitrine-final-cta"
 import { VitrineFooter } from "./vitrine-footer"
 import { VitrineHeader } from "./vitrine-header"
 import { VitrineMobileActionBar } from "./vitrine-mobile-action-bar"
 import { VitrineHero } from "./vitrine-hero"
-import { VitrineCommentCaMarchePro } from "./vitrine-comment-ca-marche-pro"
+import { VitrineDechetteriesProPass } from "./vitrine-dechetteries-pro-pass"
+import { VitrineSolutionsOperationnelles } from "./vitrine-solutions-operationnelles"
 import { VitrineServices } from "./vitrine-sections"
 
 export function VitrineProfessionnelsHomeClient({
@@ -40,9 +42,11 @@ export function VitrineProfessionnelsHomeClient({
           />
           <VitrineServices />
           <VitrineEngagements />
-          <VitrineCommentCaMarchePro />
+          <VitrineSolutionsOperationnelles />
+          <VitrineDechetteriesProPass />
           <TestimonialsSection vitrine proOnly />
           <VitrineFaq professionnelsPage />
+          <VitrineZonesIntervention />
           <VitrineFinalCta />
           <VitrineAudienceSwitch mode="pro" />
         </main>

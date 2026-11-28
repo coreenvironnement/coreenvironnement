@@ -128,7 +128,7 @@ export function VitrineHomeClient({
             <VitrineLongtailIntro page={localSeoData} />
           ) : null}
           {!particulierHome ? <VitrineParticulierJourney /> : null}
-          <VitrineParticulierConseils />
+          {!particulierHome ? <VitrineParticulierConseils /> : null}
           <TestimonialsSection vitrine particulierOnly />
           <VitrineParticulierFaq faqTitle={faqTitle} />
           {localSeoData?.type === "ville" ? (

@@ -130,16 +130,16 @@ export default function FinalCta({ onOrder }: { onOrder: () => void }) {
             id="final-cta-title"
             className="mt-5 font-display text-[clamp(1.95rem,4.2vw,3rem)] font-bold leading-[1.11] tracking-[-0.034em] text-white"
           >
-            Besoin d’une benne
-            <span className="block">en Île-de-France ?</span>
+            Prêt à simplifier l’évacuation
+            <span className="block">de vos déchets ?</span>
           </h2>
 
           <p
             className="mt-5 max-w-[33rem] text-[15.5px] leading-[1.7] sm:mt-6 sm:text-[16.5px]"
             style={{ color: "rgba(255,255,255,0.68)" }}
           >
-            Commandez votre benne en quelques minutes et laissez CORE ENVIRONNEMENT
-            coordonner la suite, de la dépose jusqu’au traitement de vos déchets.
+            Obtenez votre devis immédiat en ligne ou échangez avec un conseiller sur vos
+            besoins en déchets dangereux et non dangereux.
           </p>
 
           {/* CTA */}

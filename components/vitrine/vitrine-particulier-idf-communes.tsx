@@ -1,36 +1,34 @@
 import Link from "next/link"
 
-import {
-  HOME_EARLY_ALL_COMMUNES_LINK,
-  HOME_EARLY_LOCAL_SECTOR_LINKS,
-} from "@/lib/seo/early-local-links"
+import { particulierAccueil } from "@/lib/cdc/contenu-vitrine"
+import { HOME_EARLY_ALL_COMMUNES_LINK } from "@/lib/seo/early-local-links"
 
 import { localLinkPillClass } from "./vitrine-early-local-links"
 
 export function VitrineParticulierIdfCommunes() {
+  const { titre, intro, departements } = particulierAccueil.idfCommunes
+
   return (
     <section
+      id="zones"
       className="vitrine-particulier-idf-communes border-t border-brand-border/60 bg-brand-bg-alt py-10 sm:py-12"
       aria-labelledby="particulier-idf-communes-title"
     >
       <nav
         className="container-x text-center"
-        aria-label="Communes desservies en Île-de-France"
+        aria-label="Départements desservis"
       >
         <h2
           id="particulier-idf-communes-title"
           className="section-title text-balance text-brand-navy"
         >
-          Votre benne en Île-de-France
+          {titre}
         </h2>
-        <p className="vitrine-section-intro mx-auto max-w-2xl">
-          Retrouvez les informations utiles pour louer une benne dans votre
-          commune.
-        </p>
+        <p className="vitrine-section-intro mx-auto max-w-2xl">{intro}</p>
         <ul className="mt-6 flex flex-wrap justify-center gap-2">
-          {HOME_EARLY_LOCAL_SECTOR_LINKS.map(({ href, label }) => (
-            <li key={href}>
-              <Link href={href} className={localLinkPillClass}>
+          {departements.map(({ slug, label }) => (
+            <li key={slug}>
+              <Link href={`/location-benne/${slug}`} className={localLinkPillClass}>
                 {label}
               </Link>
             </li>

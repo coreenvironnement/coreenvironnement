@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 
-import { withBrandTitle } from "@/lib/seo/page-title"
+import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
 import {
   getShareOpenGraphImages,
   getShareTwitterImages,
@@ -22,7 +22,7 @@ export function publicPageMetadata(
       title: pageTitle,
       description,
       url,
-      siteName: "CORE ENVIRONNEMENT",
+      siteName: SEO_BRAND_NAME,
       locale: "fr_FR",
       type: "website",
       images: getShareOpenGraphImages(),

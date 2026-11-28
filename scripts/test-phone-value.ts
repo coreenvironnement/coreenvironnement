@@ -4,6 +4,7 @@
  */
 import {
   buildInternationalPhone,
+  inputLooksLikeInternational,
   isValidContactPhone,
   normalizeContactPhoneForStorage,
   parseContactPhone,
@@ -54,6 +55,36 @@ assert(partial.dial === "33" && partial.national === "612", "saisie partielle in
 assert(
   normalizeContactPhoneForStorage("+33 6 12 34 56 78") === "+33612345678",
   "normalize storage"
+)
+
+const frPrefixes = ["07", "06", "05", "01", "02"] as const
+for (const prefix of frPrefixes) {
+  const resolved = resolvePhoneNationalFieldInput(prefix, "33")
+  assert(resolved.dial === "33", `indicatif FR inchangé pour ${prefix}`)
+  assert(
+    !inputLooksLikeInternational(prefix, "33"),
+    `pas de détection internationale pour ${prefix}`
+  )
+}
+
+const fr07mid = resolvePhoneNationalFieldInput("07", "33")
+assert(fr07mid.dial === "33" && fr07mid.national === "07", "saisie 07 nationale")
+
+const frDisplayPartial = parseContactPhone("+337")
+assert(frDisplayPartial.dial === "33" && frDisplayPartial.national === "07", "affichage 07 partiel")
+
+const noRussia = resolvePhoneNationalFieldInput("712345678", "33")
+assert(noRussia.dial === "33", "mobile FR sans 0 ne bascule pas +7")
+assert(
+  buildInternationalPhone(noRussia.dial, noRussia.national) === "+33712345678",
+  "E.164 mobile 07 sans 0 initial"
+)
+
+const noAustralia = resolvePhoneNationalFieldInput("612345678", "33")
+assert(noAustralia.dial === "33", "mobile FR sans 0 ne bascule pas +61")
+assert(
+  buildInternationalPhone(noAustralia.dial, noAustralia.national) === "+33612345678",
+  "E.164 mobile 06 sans 0 initial"
 )
 
 console.log("OK: phone-value")

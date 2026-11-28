@@ -25,8 +25,10 @@ import { VitrineLogo } from "./logo"
 const NAV_LINKS = [
   { href: "/location-benne", label: "Villes desservies" },
   { href: "/#parcours", label: "Comment ça marche" },
-  { href: "/#conseils", label: "Conseils" },
+  { href: "/blog#conseils", label: "Conseils" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/qui-sommes-nous", label: "Qui sommes-nous" },
+  { href: "/contactez-nous", label: "Contactez-nous" },
   { href: "/professionnels", label: "Professionnels" },
   { href: "/pro", label: "Compte pro" },
 ] as const

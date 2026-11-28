@@ -2,7 +2,7 @@
  * Mentions légales - informations d'identification de CORE ENVIRONNEMENT.
  */
 
-import { SITE_PHONE_DISPLAY } from "@/lib/site"
+import { SITE_CONTACT_EMAIL, SITE_PHONE_DISPLAY } from "@/lib/site"
 
 export const LEGAL_COMPANY = {
   name: "CORE ENVIRONNEMENT",
@@ -16,7 +16,7 @@ export const LEGAL_COMPANY = {
   capital: "1 000,00 €",
   naf: "82.99Z - Autres activités de soutien aux entreprises n.c.a.",
   director: "le président de CORE ENVIRONNEMENT",
-  email: "contact@coreenvironnement.fr",
+  email: SITE_CONTACT_EMAIL,
   phone: SITE_PHONE_DISPLAY,
   host: "Vercel Inc., 440 Terry Avenue North, Seattle, WA 98109, États-Unis (https://vercel.com)",
 } as const

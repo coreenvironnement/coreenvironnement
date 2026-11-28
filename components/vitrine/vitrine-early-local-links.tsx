@@ -3,6 +3,7 @@
 import Link from "next/link"
 
 import {
+  BLOG_VOLUME_ESTIMATOR_HREF,
   getEarlyLocalLinksForPage,
   HOME_EARLY_LOCAL_LINKS,
   HOME_VOLUME_ESTIMATOR_HASH,
@@ -22,6 +23,7 @@ const pillLinkClass = localLinkPillClass
 
 function isVolumeEstimatorHref(href: string): boolean {
   return (
+    href === BLOG_VOLUME_ESTIMATOR_HREF ||
     href === `/#${HOME_VOLUME_ESTIMATOR_HASH}` ||
     href === `#${HOME_VOLUME_ESTIMATOR_HASH}`
   )

@@ -3,9 +3,10 @@ import { Suspense } from "react"
 import { AuthPageShell } from "@/components/auth/auth-page-shell"
 import { SignupForm } from "@/components/auth/signup-form"
 import { VitrinePublicShell } from "@/components/vitrine/vitrine-public-shell"
+import { SEO_BRAND_NAME } from "@/lib/seo/page-title"
 
 export const metadata = {
-  title: "Créer un compte · CORE Environnement",
+  title: `Créer un compte · ${SEO_BRAND_NAME}`,
   robots: { index: false, follow: false },
 }
 

@@ -1,11 +1,14 @@
 import Image from "next/image"
 import { Star } from "lucide-react"
 
+import { GoogleRatingBadge } from "@/components/vitrine/google-rating-badge"
 import { ParticulierTestimonialsCarousel } from "@/components/vitrine/particulier-testimonials-carousel"
 import { ParticulierTestimonialIcon } from "@/components/vitrine/particulier-testimonial-icon"
+import { professionnelsTemoignagesSection } from "@/lib/cdc/contenu-vitrine"
 import {
   testimonialsEntreprisesAvecLogo,
   testimonialsParticuliers,
+  testimonialsProVitrine,
 } from "@/lib/testimonials"
 import type { ClientSegment, Testimonial } from "@/lib/testimonials"
 import { cn } from "@/lib/utils"
@@ -70,7 +73,7 @@ function cardArticleClass(vitrine?: boolean, extra?: string) {
   return cn(
     "flex flex-col rounded-2xl p-4 sm:p-5",
     vitrine
-      ? "w-[calc(100vw-2rem)] shrink-0 snap-center border border-brand-green/14 bg-brand-warm-field shadow-[var(--shadow-vitrine-soft)] max-md:text-center sm:w-full sm:min-w-0 md:text-left"
+      ? "w-[calc(100vw-2rem)] shrink-0 snap-start border border-brand-green/14 bg-brand-warm-field shadow-[var(--shadow-vitrine-soft)] max-md:text-center sm:w-full sm:min-w-0 md:text-left"
       : "w-[min(100vw-3rem,380px)] shrink-0 snap-center sm:w-[calc(50%-0.75rem)] sm:max-w-none lg:w-[calc(33.333%-0.75rem)] border border-white/40 bg-card/90 shadow-[0_14px_50px_-28px_rgba(27,65,143,0.35)] backdrop-blur-sm",
     extra
   )
@@ -227,23 +230,23 @@ export function TestimonialsSection({
   const items = particulierOnly
     ? testimonialsParticuliers
     : proOnly
-      ? testimonialsEntreprisesAvecLogo
+      ? testimonialsProVitrine
       : vitrine
         ? vitrineTestimonials
         : null
 
   const sectionEyebrow = proOnly
-    ? "Témoignages clients"
+    ? professionnelsTemoignagesSection.eyebrow
     : particulierOnly
       ? "Avis clients"
       : "Témoignages"
   const sectionTitle = proOnly
-    ? "Des professionnels partagent leur expérience"
+    ? professionnelsTemoignagesSection.titre
     : particulierOnly
-      ? "Ils ont loué une benne pour leurs travaux"
+      ? "Ils ont évacué leurs déchets avec Core Environnement"
       : "Ils nous font confiance sur le terrain"
   const sectionIntro = proOnly
-    ? "Livraison, enlèvement et échanges avec notre équipe : des professionnels racontent comment se passent leurs prestations sur chantier."
+    ? professionnelsTemoignagesSection.intro
     : particulierOnly
       ? "Rénovation ou débarras : nos clients racontent comment s’est passée leur location, de la commande à l’enlèvement."
       : subtitleForVariant(particulierOnly, proOnly)
@@ -266,9 +269,31 @@ export function TestimonialsSection({
           <h2 className={cn("text-balance", vitrine ? "section-title" : "mt-2 text-2xl font-bold tracking-tight text-brand-navy sm:text-3xl")}>
             {sectionTitle}
           </h2>
-          <p className={cn(vitrine ? "vitrine-section-intro" : "mt-3 text-sm sm:text-base text-muted-foreground")}>
-            {sectionIntro}
-          </p>
+          {vitrine && particulierOnly ? (
+            <div className="vitrine-testimonials-google-rating flex justify-center">
+              <GoogleRatingBadge variant="temoignages" hideStars />
+            </div>
+          ) : (
+            <>
+              <p
+                className={cn(
+                  vitrine ? "vitrine-section-intro" : "mt-3 text-sm sm:text-base text-muted-foreground"
+                )}
+              >
+                {sectionIntro}
+              </p>
+              {vitrine && proOnly ? (
+                <div className="vitrine-testimonials-google-rating flex justify-center">
+                  <GoogleRatingBadge variant="temoignages" hideStars />
+                </div>
+              ) : null}
+            </>
+          )}
+          {vitrine && proOnly ? (
+            <div className="vitrine-testimonials-google-rating mt-5 flex justify-center sm:mt-6">
+              <GoogleRatingBadge variant="temoignages" />
+            </div>
+          ) : null}
         </div>
 
         {vitrine && items ? (

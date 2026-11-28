@@ -16,19 +16,21 @@ import {
   PRIX_LOCATION_BENNE_ARTICLE_DESCRIPTION,
   PRIX_LOCATION_BENNE_ARTICLE_TITLE,
 } from "@/lib/seo/prix-location-benne-article-content"
+import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 
 const CANONICAL_PATH = "/blog/prix-location-benne"
+const PAGE_TITLE = withBrandTitle(PRIX_LOCATION_BENNE_ARTICLE_TITLE)
 
 export const metadata: Metadata = {
-  title: { absolute: PRIX_LOCATION_BENNE_ARTICLE_TITLE },
+  title: { absolute: PAGE_TITLE },
   description: PRIX_LOCATION_BENNE_ARTICLE_DESCRIPTION,
   alternates: { canonical: `${getSiteUrl()}${CANONICAL_PATH}` },
   openGraph: {
-    title: PRIX_LOCATION_BENNE_ARTICLE_TITLE,
+    title: PAGE_TITLE,
     description: PRIX_LOCATION_BENNE_ARTICLE_DESCRIPTION,
     url: `${getSiteUrl()}${CANONICAL_PATH}`,
-    siteName: "CORE ENVIRONNEMENT",
+    siteName: SEO_BRAND_NAME,
     locale: "fr_FR",
     type: "article",
     images: buildShareOpenGraphImages(
@@ -41,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: PRIX_LOCATION_BENNE_ARTICLE_TITLE,
+    title: PAGE_TITLE,
     description: PRIX_LOCATION_BENNE_ARTICLE_DESCRIPTION,
     images: buildShareTwitterImages(SITE_IMAGES.prixLocationBenneArticle.cover),
   },

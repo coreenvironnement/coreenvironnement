@@ -46,6 +46,12 @@ export function useDebouncedInvalidField(
       return
     }
 
+    // Ne pas déclencher le debounce au mount (champ vide) : blur / submit gèrent le requis.
+    if (value.trim().length === 0) {
+      setIdleInvalid(false)
+      return
+    }
+
     setIdleInvalid(false)
     const timer = window.setTimeout(() => {
       setIdleInvalid(!isValidRef.current(valueRef.current))

@@ -6,12 +6,12 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata"
-import { withBrandTitle } from "@/lib/seo/page-title"
+import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
+import { SITE_ORG_NAME } from "@/lib/site"
 
 const HUB_TITLE = "Location de benne en Île-de-France · communes desservies"
-const HUB_DESCRIPTION =
-  "Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes. Paris, petite et grande couronne : commande en ligne CORE ENVIRONNEMENT."
+const HUB_DESCRIPTION = `Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes. Paris, petite et grande couronne : commande en ligne ${SITE_ORG_NAME}.`
 
 export const metadata: Metadata = {
   title: { absolute: withBrandTitle(HUB_TITLE) },
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: withBrandTitle(HUB_TITLE),
     description: HUB_DESCRIPTION,
     url: `${getSiteUrl()}/location-benne`,
-    siteName: "CORE ENVIRONNEMENT",
+    siteName: SEO_BRAND_NAME,
     locale: "fr_FR",
     type: "website",
     images: getShareOpenGraphImages(),

@@ -24,10 +24,10 @@ export const DEFAULT_VARIANT: SeoVariant = {
   title: "Location de benne en Île-de-France",
   description:
     "Location de bennes en Île-de-France. Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes, livraison rapide sous 24 h.",
-  h1Line1: "Louez une benne pour vos travaux en Île-de-France",
+  h1Line1: "Louez votre benne en Île-de-France",
   h1Line2: "",
   intro:
-    "Rénovation ou débarras : choisissez votre benne en ligne. Nous organisons sa livraison, son enlèvement et le traitement des déchets acceptés.",
+    "Un forfait tout inclus pensé pour les particuliers : travaux, débarras ou jardin, réservez en ligne et faites-vous livrer dès demain.",
   chipLabel: "Gestion des déchets · Île-de-France",
 }
 
@@ -55,7 +55,7 @@ export const PROFESSIONNELS_HERO_VARIANT: SeoVariant = {
   h1Line1: "Location de benne pour vos chantiers en Île-de-France",
   h1Line2: "",
   intro:
-    "Préparez votre demande en ligne. Une fois votre commande confirmée, retrouvez son avancement dans votre espace client. Notre équipe organise la livraison et l’enlèvement de votre benne.",
+    "Chantiers, artisans, industriels : réservez votre contenant en 2 minutes et pilotez vos rotations, enlèvements et documents réglementaires depuis votre espace pro.",
   chipLabel: "Professionnels · Île-de-France",
   canonicalPath: "/professionnels",
 }

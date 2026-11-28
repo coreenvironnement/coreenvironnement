@@ -16,12 +16,14 @@ type ParcoursLottieStepCardProps = {
   num: string
   titre: string
   animationSrc: string
+  description?: string
 }
 
 export function ParcoursLottieStepCard({
   num,
   titre,
   animationSrc,
+  description,
 }: ParcoursLottieStepCardProps) {
   const reduceMotion = useReducedMotion()
   const rootRef = useRef<HTMLLIElement>(null)
@@ -91,16 +93,31 @@ export function ParcoursLottieStepCard({
           />
         )}
       </div>
-      <div className="parcours-lottie-card__caption flex min-h-[3.25rem] items-center justify-center gap-2.5 border-t border-[#e8ece9] bg-white px-3.5 py-3 text-center sm:gap-3 sm:px-4 sm:py-3.5">
+      <div
+        className={
+          description
+            ? "parcours-lottie-card__caption flex items-start justify-center gap-2.5 border-t border-[#e8ece9] bg-white px-3.5 py-3 text-center sm:gap-3 sm:px-4 sm:py-3.5 md:justify-start md:px-4 md:py-4 md:text-left"
+            : "parcours-lottie-card__caption flex min-h-[3.25rem] items-center justify-center gap-2.5 border-t border-[#e8ece9] bg-white px-3.5 py-3 text-center sm:gap-3 sm:px-4 sm:py-3.5"
+        }
+      >
         <span
-          className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E9F1EC] font-[family-name:var(--font-body)] text-[13px] font-semibold tabular-nums text-brand-muted"
+          className={
+            description
+              ? "mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E9F1EC] font-[family-name:var(--font-body)] text-[13px] font-semibold tabular-nums text-brand-muted"
+              : "flex size-8 shrink-0 items-center justify-center rounded-full bg-[#E9F1EC] font-[family-name:var(--font-body)] text-[13px] font-semibold tabular-nums text-brand-muted"
+          }
           aria-hidden
         >
           {num}
         </span>
-        <h3 className="vitrine-h3 text-center">
-          {titre}
-        </h3>
+        <div className="min-w-0 flex-1 text-center md:text-left">
+          <h3 className="vitrine-h3 text-center md:text-left">{titre}</h3>
+          {description ? (
+            <p className="mt-1.5 text-balance font-[family-name:var(--font-body)] text-[13px] leading-snug text-brand-muted sm:text-sm sm:leading-relaxed">
+              {description}
+            </p>
+          ) : null}
+        </div>
       </div>
     </li>
   )

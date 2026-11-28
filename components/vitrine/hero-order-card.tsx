@@ -13,6 +13,7 @@ import {
   type OrderAudience,
 } from "@/components/order/order-audience-toggle"
 import { useOrderAudienceSession } from "@/lib/auth/use-order-audience-session"
+import { particulierAccueil } from "@/lib/cdc/contenu-vitrine"
 import { getEntryPriceTtcParticulier } from "@/lib/seo/pricing-snapshot"
 import { cn } from "@/lib/utils"
 
@@ -75,6 +76,11 @@ export function HeroOrderCard({
       ? minTtc.toLocaleString("fr-FR", { maximumFractionDigits: 0 })
       : null
 
+  const heroAudienceHrefs: Partial<Record<OrderAudience, string>> =
+    defaultAudience === "professionnel"
+      ? { particulier: particulierAccueil.switchParticulier.href }
+      : { professionnel: particulierAccueil.switchPro.href }
+
   const handleAudience = (value: OrderAudience) => {
     patchDraft({ audience: value })
     setAddressError(null)
@@ -126,6 +132,7 @@ export function HeroOrderCard({
             variant="hero"
             audience={audience}
             onChange={handleAudience}
+            hrefForAudience={heroAudienceHrefs}
           />
         ) : sessionAudience.loading ? null : (
           <p className="rounded-xl bg-white/60 px-3 py-2 text-center text-[13px] font-medium text-brand-navy">
@@ -141,7 +148,7 @@ export function HeroOrderCard({
             "text-center text-[15px] sm:text-[15px]"
           )}
         >
-          {isPro ? "Où se trouve votre chantier ?" : "Où faut-il livrer la benne ?"}
+          {isPro ? "Adresse de livraison" : "Où faut-il livrer la benne ?"}
         </p>
         <AddressAutocomplete
           id="hero-order-address"

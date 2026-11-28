@@ -434,6 +434,20 @@ const DEPARTEMENTS: DepartementDef[] = [
       "Neuville-sur-Oise",
     ],
   },
+  {
+    code: "28",
+    nom: "Eure-et-Loir",
+    slug: "28-eure-et-loir",
+    villesPrincipales: ["Chartres", "Dreux", "Lucé", "Vernouillet", "Mainvilliers"],
+    cities: [],
+  },
+  {
+    code: "60",
+    nom: "Oise",
+    slug: "60-oise",
+    villesPrincipales: ["Beauvais", "Compiègne", "Creil", "Senlis", "Chantilly"],
+    cities: [],
+  },
 ]
 
 function dedupeCities(cities: string[]): string[] {

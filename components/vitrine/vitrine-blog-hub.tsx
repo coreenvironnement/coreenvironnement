@@ -11,6 +11,7 @@ import {
 } from "@/lib/seo/prix-location-benne-article-content"
 import { VOLUME_GUIDE_DESCRIPTION } from "@/lib/seo/volume-guide-content"
 
+import { VitrineParticulierConseils } from "./vitrine-particulier-conseils"
 import { VitrineFooter } from "./vitrine-footer"
 import { VITRINE_HEADER_CONTENT_OFFSET_CLASS } from "./header-layout"
 import { VitrineHeader } from "./vitrine-header"
@@ -47,7 +48,7 @@ const GUIDE_LINKS = [
 export function VitrineBlogHub() {
   return (
     <VitrineOrderProvider>
-      <div className="vitrine-root vitrine--with-action-bar min-h-screen">
+      <div className="vitrine-root vitrine--with-action-bar vitrine--blog-hub vitrine--mobile-centered vitrine--particulier-home-desktop-centered min-h-screen">
         <VitrineHeader />
         <main id="contenu" className={VITRINE_HEADER_CONTENT_OFFSET_CLASS}>
           <nav aria-label="Fil d'Ariane" className="container-x pb-2">
@@ -115,6 +116,7 @@ export function VitrineBlogHub() {
               </ul>
             </div>
           </section>
+          <VitrineParticulierConseils hideHubCta />
         </main>
         <VitrineFooter />
         <VitrineMobileActionBar />
