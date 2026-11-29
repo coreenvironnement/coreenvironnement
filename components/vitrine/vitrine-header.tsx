@@ -10,7 +10,10 @@ import {
   Menu01Icon,
 } from "@hugeicons/core-free-icons"
 
-import { VitrineAccountLinks } from "@/components/client-account-links"
+import {
+  VitrineAccountLinks,
+  VitrineHeaderMonEspaceLink,
+} from "@/components/client-account-links"
 import { cn } from "@/lib/utils"
 
 import { particulierAccueil } from "@/lib/cdc/contenu-vitrine"
@@ -350,11 +353,9 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
                 MOBILE_HEADER_TOUCH_WIDTH_CLASS
               )}
             >
-              <Link
-                href={audienceLink.href}
+              <VitrineHeaderMonEspaceLink
                 onClick={closeMenu}
-                aria-label={audienceLink.label}
-                title={audienceLink.label}
+                ariaLabel={VITRINE_HEADER_ESPACE_LABEL}
                 className={cn(
                   MOBILE_HEADER_TOUCH_CLASS,
                   MOBILE_HEADER_TOUCH_WIDTH_CLASS,
@@ -365,7 +366,7 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
                 )}
               >
                 <AudienceMobileHeaderLabel />
-              </Link>
+              </VitrineHeaderMonEspaceLink>
             </div>
           </div>
         </div>

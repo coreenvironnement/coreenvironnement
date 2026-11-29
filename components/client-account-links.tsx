@@ -1,7 +1,7 @@
 "use client"
 
 import Link from "next/link"
-import { useEffect, useState } from "react"
+import { useEffect, useState, type ReactNode } from "react"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowUpRight01Icon, UserIcon } from "@hugeicons/core-free-icons"
 
@@ -14,7 +14,8 @@ type AccountLink = { label: string; href: string }
 
 import type { VitrineNavContext } from "@/app/vitrine/nav-context-actions"
 
-const LOGIN_HREF = "/login?next=/espace/commandes"
+export const VITRINE_LOGIN_HREF = "/login?next=/espace/commandes"
+const LOGIN_HREF = VITRINE_LOGIN_HREF
 const MOBILE_GUEST_LABEL = "Connexion / créer un compte"
 
 function buildAccountLinks(ctx: VitrineNavContext): AccountLink[] {
@@ -44,6 +45,43 @@ type VitrineAccountLinksProps = {
   variant: "desktop" | "mobile"
   onLinkClick?: () => void
   linkClassName?: string
+}
+
+/** Bouton compact header mobile (« Mon espace ») → connexion ou espace client. */
+export function VitrineHeaderMonEspaceLink({
+  onClick,
+  className,
+  children,
+  ariaLabel = "Mon espace",
+}: {
+  onClick?: () => void
+  className?: string
+  children: ReactNode
+  ariaLabel?: string
+}) {
+  const [href, setHref] = useState(LOGIN_HREF)
+
+  useEffect(() => {
+    let cancelled = false
+    getVitrineNavContext().then((ctx) => {
+      if (!cancelled) setHref(resolveMonCompteHref(ctx))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  return (
+    <Link
+      href={href}
+      onClick={onClick}
+      aria-label={ariaLabel}
+      title={ariaLabel}
+      className={className}
+    >
+      {children}
+    </Link>
+  )
 }
 
 export function VitrineAccountLinks({
