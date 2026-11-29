@@ -190,9 +190,6 @@ export const pourquoiNousChoisir = [
       "Gérez vos rotations et suivez vos commandes depuis votre espace pro.",
     eyebrowVerso: "03 • Espace Client 24/7",
     titreVerso: "Le pilotage digital et la conformité réglementaire",
-    versoIllustration: "/pourquoi-core/espace-client-bsd-trackdechets.png",
-    versoIllustrationAlt:
-      "Suivi digital des déchets : tablette et interface de gestion sur chantier",
     versoOverlay: "BSD Trackdéchets & Data RSE",
     versoLignes: [
       {
@@ -689,14 +686,6 @@ export const particulierAccueil = {
       { label: "Val-d'Oise (95)", slug: "95-val-d-oise" },
       { label: "Eure-et-Loir (28)", slug: "28-eure-et-loir" },
       { label: "Oise (60)", slug: "60-oise" },
-    ],
-    /** Communes phares hors IDF — pages ville `/location-benne/{slug}`. */
-    villesPhares: [
-      { label: "Chartres", slug: "chartres", deptCode: "28" },
-      { label: "Dreux", slug: "dreux", deptCode: "28" },
-      { label: "Beauvais", slug: "beauvais", deptCode: "60" },
-      { label: "Compiègne", slug: "compiegne", deptCode: "60" },
-      { label: "Creil", slug: "creil", deptCode: "60" },
     ],
   },
   faqTitre: "Vos questions sur la location de benne en Île-de-France",

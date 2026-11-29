@@ -274,26 +274,14 @@ export function TestimonialsSection({
               <GoogleRatingBadge variant="temoignages" hideStars />
             </div>
           ) : (
-            <>
-              <p
-                className={cn(
-                  vitrine ? "vitrine-section-intro" : "mt-3 text-sm sm:text-base text-muted-foreground"
-                )}
-              >
-                {sectionIntro}
-              </p>
-              {vitrine && proOnly ? (
-                <div className="vitrine-testimonials-google-rating flex justify-center">
-                  <GoogleRatingBadge variant="temoignages" hideStars />
-                </div>
-              ) : null}
-            </>
+            <p
+              className={cn(
+                vitrine ? "vitrine-section-intro" : "mt-3 text-sm sm:text-base text-muted-foreground"
+              )}
+            >
+              {sectionIntro}
+            </p>
           )}
-          {vitrine && proOnly ? (
-            <div className="vitrine-testimonials-google-rating mt-5 flex justify-center sm:mt-6">
-              <GoogleRatingBadge variant="temoignages" />
-            </div>
-          ) : null}
         </div>
 
         {vitrine && items ? (
