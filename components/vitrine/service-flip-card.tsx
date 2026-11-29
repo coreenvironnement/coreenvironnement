@@ -164,6 +164,12 @@ function titreVerso(carte: PourquoiCarte): string {
   return verso ?? (carte as { titre: string }).titre
 }
 
+function versoBandeauText(carte: PourquoiCarte): string | null {
+  if (hasSousTitreVerso(carte)) return carte.sousTitreVerso
+  if (hasVersoOverlay(carte)) return carte.versoOverlay
+  return null
+}
+
 export function ServiceFlipCard({
   service,
   index,
@@ -180,9 +186,11 @@ export function ServiceFlipCard({
   const versoGrille = hasVersoGrille(service)
   const versoLignes = hasVersoLignes(service)
   const versoMaillageIllustration = hasVersoIllustration(service)
+  const bandeauText = versoBandeauText(service)
+  const versoBandeauAfterLignes =
+    versoLignes && !versoMaillageIllustration && bandeauText != null
   const versoOverlayBandeau =
-    !versoMaillageIllustration &&
-    (hasSousTitreVerso(service) || hasVersoOverlay(service))
+    !versoMaillageIllustration && !versoBandeauAfterLignes && bandeauText != null
   const showVersoTitle =
     versoTitre !== service.titre || versoOverlayBandeau
   const versoEyebrow = hasEyebrowVerso(service)
@@ -213,11 +221,7 @@ export function ServiceFlipCard({
                 ) : null}
                 {versoOverlayBandeau ? (
                   <p className="service-flip-verso-concretement__subtitle">
-                    {hasSousTitreVerso(service)
-                      ? service.sousTitreVerso
-                      : hasVersoOverlay(service)
-                        ? service.versoOverlay
-                        : null}
+                    {bandeauText}
                   </p>
                 ) : null}
               </div>
@@ -257,6 +261,11 @@ export function ServiceFlipCard({
                     </div>
                   ))}
                 </div>
+                {versoBandeauAfterLignes ? (
+                  <p className="service-flip-verso-concretement__subtitle service-flip-verso-concretement__subtitle--after-lignes">
+                    {bandeauText}
+                  </p>
+                ) : null}
                 {hasPhraseVerso(service) ? (
                   <p className="service-flip-verso-phrase service-flip-verso-phrase--concretement shrink-0">
                     {service.phraseVerso}

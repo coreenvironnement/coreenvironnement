@@ -362,7 +362,7 @@
   }
 
   .vitrine-root .pro-engagements__stack .pro-engagements__mobile-enjeu {
-    @apply m-0 pb-3.5 font-[family-name:var(--font-display)] text-[15px] font-semibold leading-snug tracking-[-0.02em] text-brand-navy;
+    @apply m-0 pb-3.5 text-center font-[family-name:var(--font-display)] text-[15px] font-semibold leading-snug tracking-[-0.02em] text-brand-navy;
     border-bottom: 1px solid
       color-mix(in srgb, var(--color-brand-navy) 8%, var(--color-brand-border));
   }
@@ -2008,6 +2008,17 @@
       max-width: 20rem;
       font-size: 0.6875rem;
       padding: 0.3125rem 0.6875rem;
+    }
+  }
+
+  .vitrine-root #services .service-flip-verso-concretement__subtitle--after-lignes {
+    margin-top: 1.25rem;
+    margin-bottom: 0.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .vitrine-root #services .service-flip-verso-concretement__subtitle--after-lignes {
+      margin-top: 1.5rem;
     }
   }
 

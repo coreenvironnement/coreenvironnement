@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
 import { createPortal } from "react-dom"
 
@@ -46,10 +47,39 @@ function isFormField(el: EventTarget | null): boolean {
  * Masquée quand le menu du header ou la modale de commande est ouvert(e),
  * ou pendant la saisie dans un champ (clavier mobile).
  */
+/** Affiche la barre une fois le hero (#accueil) entièrement défilé hors écran. */
+function usePastHeroBanner(): boolean {
+  const pathname = usePathname()
+  const [pastHero, setPastHero] = useState(false)
+
+  useEffect(() => {
+    const sync = () => {
+      const hero = document.getElementById("accueil")
+      if (!hero) {
+        setPastHero(true)
+        return
+      }
+      const bottom = hero.getBoundingClientRect().bottom
+      setPastHero(bottom <= 8)
+    }
+
+    sync()
+    window.addEventListener("scroll", sync, { passive: true })
+    window.addEventListener("resize", sync, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", sync)
+      window.removeEventListener("resize", sync)
+    }
+  }, [pathname])
+
+  return pastHero
+}
+
 export function VitrineMobileActionBar() {
   const { open: orderOpen, headerMenuOpen, openOrder } = useVitrineOrder()
   const [fieldFocused, setFieldFocused] = useState(false)
   const [portalReady, setPortalReady] = useState(false)
+  const pastHero = usePastHeroBanner()
 
   useEffect(() => {
     setPortalReady(true)
@@ -66,7 +96,7 @@ export function VitrineMobileActionBar() {
     }
   }, [])
 
-  if (!portalReady || headerMenuOpen || orderOpen || fieldFocused) return null
+  if (!portalReady || !pastHero || headerMenuOpen || orderOpen || fieldFocused) return null
 
   const iconClass = "h-[1.3125rem] w-[1.3125rem]"
 
