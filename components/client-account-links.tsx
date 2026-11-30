@@ -74,6 +74,7 @@ export function VitrineHeaderMonEspaceLink({
   return (
     <Link
       href={href}
+      prefetch={false}
       onClick={onClick}
       aria-label={ariaLabel}
       title={ariaLabel}
@@ -120,6 +121,7 @@ export function VitrineAccountLinks({
     return (
       <Link
         href={mobileHref}
+        prefetch={false}
         onClick={onLinkClick}
         className={mobileLinkClass}
       >
@@ -139,6 +141,7 @@ export function VitrineAccountLinks({
   return (
     <Link
       href={monCompteHref}
+      prefetch={false}
       className={cn(
         DESKTOP_MON_COMPTE_BTN_CLASS,
         solid ? "btn-ghost-dark" : "btn-ghost-light"
@@ -176,6 +179,7 @@ export function SiteAccountLinks({ className, onItemClick }: SiteAccountLinksPro
         <Link
           key={item.href}
           href={item.href}
+          prefetch={false}
           onClick={onItemClick}
           className={cn(
             "rounded-xl px-3 py-2.5 text-sm font-medium text-brand-navy transition hover:bg-primary/10 hover:text-primary md:py-2",
