@@ -119,7 +119,9 @@ export function VitrineHomeClient({
           {localSeoData ? (
             <VitrineEarlyLocalLinks mode="local" page={localSeoData} />
           ) : null}
-          {localSeoData ? <GoogleReviewsReassurance /> : null}
+          {localSeoData ? (
+            <GoogleReviewsReassurance localPage={localSeoData} />
+          ) : null}
           {hubPage ? <VitrineLocationHub /> : null}
           {localSeoData?.type === "departement" ? (
             <VitrineDepartmentGuide page={localSeoData} />

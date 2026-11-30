@@ -12,6 +12,7 @@ import type { OrderAudience } from "@/components/order/order-audience-toggle"
 
 import { LocalBreadcrumbs } from "@/components/seo/local-breadcrumbs"
 import type { LocalPage } from "@/lib/seo/local-copy"
+import { resolveGoogleMapsUrl } from "@/lib/seo/department-google-maps"
 
 import { GoogleRatingBadge } from "./google-rating-badge"
 import { HeroOrderCard } from "./hero-order-card"
@@ -70,6 +71,7 @@ export function VitrineHero({
     : "pointer-events-none absolute inset-0 overflow-hidden"
 
   const introText = seoVariant.intro ?? hero.titre2
+  const googleMapsUrl = resolveGoogleMapsUrl(localPage)
 
   return (
     <>
@@ -124,7 +126,12 @@ export function VitrineHero({
                 className="animate-fade-up mb-3 hidden sm:mb-5 lg:mb-5 lg:block lg:self-start"
                 style={{ animationDelay: "80ms" }}
               >
-                <GoogleRatingBadge variant="hero" compact className="lg:self-start" />
+                <GoogleRatingBadge
+                  variant="hero"
+                  compact
+                  className="lg:self-start"
+                  mapsUrl={googleMapsUrl}
+                />
               </div>
             ) : null}
 
@@ -171,7 +178,10 @@ export function VitrineHero({
             )}
             style={{ animationDelay: "280ms" }}
           >
-            <HeroOrderCard defaultAudience={heroOrderAudience} />
+            <HeroOrderCard
+              defaultAudience={heroOrderAudience}
+              googleMapsUrl={googleMapsUrl}
+            />
           </div>
 
         </div>

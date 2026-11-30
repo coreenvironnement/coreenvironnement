@@ -1,17 +1,20 @@
 import { Star } from "lucide-react"
 
-import {
-  SITE_GOOGLE_MAPS_URL,
-  SITE_GOOGLE_RATING,
-  SITE_GOOGLE_REVIEW_COUNT,
-} from "@/lib/site"
+import type { LocalPage } from "@/lib/seo/local-copy"
+import { resolveGoogleMapsUrl } from "@/lib/seo/department-google-maps"
+import { SITE_GOOGLE_RATING, SITE_GOOGLE_REVIEW_COUNT } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 type GoogleReviewsReassuranceProps = {
   className?: string
+  localPage?: LocalPage
 }
 
-export function GoogleReviewsReassurance({ className }: GoogleReviewsReassuranceProps) {
+export function GoogleReviewsReassurance({
+  className,
+  localPage,
+}: GoogleReviewsReassuranceProps) {
+  const mapsUrl = resolveGoogleMapsUrl(localPage)
   return (
     <section
       aria-labelledby="google-reviews-reassurance-title"
@@ -49,7 +52,7 @@ export function GoogleReviewsReassurance({ className }: GoogleReviewsReassurance
           </p>
           <p className="mt-3">
             <a
-              href={SITE_GOOGLE_MAPS_URL}
+              href={mapsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="text-sm font-semibold text-brand-green underline-offset-2 transition-colors hover:text-brand-green-dark hover:underline"

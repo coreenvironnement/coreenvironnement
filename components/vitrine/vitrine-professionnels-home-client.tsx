@@ -1,6 +1,7 @@
 "use client"
 
 import { TestimonialsSection } from "@/components/testimonials-section"
+import type { LocalPage } from "@/lib/seo/local-copy"
 import { PROFESSIONNELS_HERO_VARIANT, type SeoVariant } from "@/lib/seo/landing-variants"
 
 import { VitrineAudienceSwitch } from "./vitrine-audience-switch"
@@ -22,10 +23,12 @@ export function VitrineProfessionnelsHomeClient({
   heroBackdrop,
   seoVariant = PROFESSIONNELS_HERO_VARIANT,
   particulierHref,
+  localSeoData,
 }: {
   heroBackdrop: React.ReactNode
   seoVariant?: SeoVariant
   particulierHref?: string
+  localSeoData?: LocalPage
 }) {
   return (
     <VitrineOrderProvider>
@@ -43,6 +46,7 @@ export function VitrineProfessionnelsHomeClient({
             seoVariant={seoVariant}
             heroOrderAudience="professionnel"
             heroBackdrop={heroBackdrop}
+            localPage={localSeoData}
           />
           <VitrineServices />
           <VitrineEngagements />

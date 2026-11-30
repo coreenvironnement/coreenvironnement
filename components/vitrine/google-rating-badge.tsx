@@ -18,6 +18,8 @@ type GoogleRatingBadgeProps = {
   embedded?: boolean
   /** Masque les étoiles (ex. bandeau témoignages). */
   hideStars?: boolean
+  /** Fiche Google (défaut : URL globale site). */
+  mapsUrl?: string
 }
 
 function RatingStars({ className }: { className?: string }) {
@@ -40,6 +42,7 @@ export function GoogleRatingBadge({
   compact = false,
   embedded = false,
   hideStars = false,
+  mapsUrl = SITE_GOOGLE_MAPS_URL,
 }: GoogleRatingBadgeProps) {
   const ratingLabel = SITE_GOOGLE_RATING.toLocaleString("fr-FR", {
     minimumFractionDigits: 1,
@@ -55,7 +58,7 @@ export function GoogleRatingBadge({
 
   return (
     <a
-      href={SITE_GOOGLE_MAPS_URL}
+      href={mapsUrl}
       target="_blank"
       rel="noopener noreferrer"
       className={cn(

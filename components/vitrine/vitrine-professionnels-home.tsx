@@ -36,6 +36,7 @@ export function VitrineProfessionnelsHome({
       heroBackdrop={heroBackdrop}
       seoVariant={variant}
       particulierHref={particulierHref}
+      localSeoData={localSeoData}
     />
   )
 }

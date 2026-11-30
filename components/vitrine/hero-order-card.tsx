@@ -26,11 +26,13 @@ type HeroOrderCardProps = {
   className?: string
   /** Présélectionne le profil (ex. page /professionnels). */
   defaultAudience?: OrderAudience
+  googleMapsUrl?: string
 }
 
 export function HeroOrderCard({
   className,
   defaultAudience = "particulier",
+  googleMapsUrl,
 }: HeroOrderCardProps) {
   const { draft, patchDraft, openOrder } = useVitrineOrder()
   const sessionAudience = useOrderAudienceSession()
@@ -200,6 +202,7 @@ export function HeroOrderCard({
             compact
             embedded
             className="min-h-0 min-w-0 shrink justify-center"
+            mapsUrl={googleMapsUrl}
           />
           <span
             className="hero-order-card__trust-sep h-3 w-px shrink-0 bg-brand-navy/10"
@@ -245,7 +248,7 @@ export function HeroOrderCard({
         ) : (
           <>
             <div className="flex justify-center lg:hidden">
-              <GoogleRatingBadge variant="card" compact />
+              <GoogleRatingBadge variant="card" compact mapsUrl={googleMapsUrl} />
             </div>
             <p className="hidden lg:block">
               {minTtcLabel
