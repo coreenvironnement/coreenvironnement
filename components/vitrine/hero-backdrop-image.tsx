@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image"
+import ReactDOM from "react-dom"
 
 import { SITE_IMAGES } from "@/lib/media/site-images"
 import { cn } from "@/lib/utils"
@@ -9,6 +10,9 @@ const HERO_MOBILE_HEIGHT = 1000
 const HERO_DESKTOP_WIDTH = 1920
 const HERO_DESKTOP_HEIGHT = 1080
 
+const HERO_MOBILE_SIZES = "(max-width: 767px) 100vw, 1px"
+const HERO_DESKTOP_SIZES = "(min-width: 768px) 100vw"
+
 type HeroBackdropImageProps = {
   alt: string
   isParticulier: boolean
@@ -16,20 +20,18 @@ type HeroBackdropImageProps = {
 
 /**
  * Fond hero : art direction via <picture> (Next 15).
- * Pas de `priority` (évite doubles preloads) - `fetchPriority` + `loading="eager"` sur l’img.
+ * Pas de `priority` (évite doubles preloads) - preload manuel avec `media`.
  */
 export function HeroBackdropImage({ alt, isParticulier }: HeroBackdropImageProps) {
-  const quality = 75
-
   const {
-    props: { srcSet: desktopSrcSet },
+    props: { srcSet: desktopSrcSet, src: desktopSrc },
   } = getImageProps({
     alt: "",
     src: SITE_IMAGES.hero.desktop,
     width: HERO_DESKTOP_WIDTH,
     height: HERO_DESKTOP_HEIGHT,
-    sizes: "(min-width: 768px) 100vw",
-    quality,
+    sizes: HERO_DESKTOP_SIZES,
+    quality: 75,
   })
 
   const { props: mobileImgProps } = getImageProps({
@@ -37,13 +39,28 @@ export function HeroBackdropImage({ alt, isParticulier }: HeroBackdropImageProps
     src: SITE_IMAGES.hero.mobile,
     width: HERO_MOBILE_WIDTH,
     height: HERO_MOBILE_HEIGHT,
-    sizes: "(max-width: 767px) 100vw, 1px",
-    quality,
+    sizes: HERO_MOBILE_SIZES,
+    quality: 60,
+  })
+
+  ReactDOM.preload(mobileImgProps.src, {
+    as: "image",
+    imageSrcSet: mobileImgProps.srcSet,
+    imageSizes: HERO_MOBILE_SIZES,
+    fetchPriority: "high",
+    media: "(max-width: 767px)",
+  })
+  ReactDOM.preload(desktopSrc, {
+    as: "image",
+    imageSrcSet: desktopSrcSet,
+    imageSizes: HERO_DESKTOP_SIZES,
+    fetchPriority: "high",
+    media: "(min-width: 768px)",
   })
 
   return (
     <picture className="absolute inset-0 z-0 block h-full w-full">
-      <source media="(min-width: 768px)" srcSet={desktopSrcSet} />
+      <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes={HERO_DESKTOP_SIZES} />
       <img
         {...mobileImgProps}
         alt={alt}

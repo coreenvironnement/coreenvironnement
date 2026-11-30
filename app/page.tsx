@@ -7,14 +7,15 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata"
+import { DEFAULT_VARIANT } from "@/lib/seo/landing-variants"
 import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
+import { particulierEntryPriceLabel } from "@/lib/seo/pricing-snapshot"
 import { getSiteUrl } from "@/lib/seo/site-url"
 
 /** Métadonnées document homepage uniquement (H1 / contenu visuel inchangés). */
-const HOME_PAGE_TITLE_BASE = "Location de benne en Île-de-France"
+const HOME_PAGE_TITLE_BASE = `Location de benne Île-de-France ${particulierEntryPriceLabel()}`
 const HOME_PAGE_DOCUMENT_TITLE = withBrandTitle(HOME_PAGE_TITLE_BASE)
-const HOME_PAGE_META_DESCRIPTION =
-  "Des travaux ou un débarras ? Choisissez une benne adaptée à vos déchets, consultez le tarif selon votre adresse et réservez la livraison en ligne."
+const HOME_PAGE_META_DESCRIPTION = DEFAULT_VARIANT.description
 
 type PageProps = {
   searchParams: Promise<{

@@ -25,7 +25,7 @@ if (!meaux) {
 const checks: Array<[string, boolean]> = [
   [
     "title meaux",
-    buildLocalTitle(meaux) === "Location de benne à Meaux (77) · tarif en ligne",
+    buildLocalTitle(meaux) === "Location benne Meaux (77) dès 396 € TTC · 24 h",
   ],
   [
     "h1 meaux",
@@ -34,7 +34,7 @@ const checks: Array<[string, boolean]> = [
   [
     "desc meaux",
     buildLocalDescription(meaux) ===
-      "Location de bennes à Meaux et la Seine-et-Marne. Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes, livraison rapide sous 24 h.",
+      "Benne livrée sous 24 h à Meaux. Tout compris dès 396 € TTC (livraison, enlèvement, traitement), 4,9/5 Google. Tarif immédiat en ligne.",
   ],
   ["intro homepage", DEFAULT_VARIANT.intro.length > 0],
 ]
@@ -42,7 +42,7 @@ const checks: Array<[string, boolean]> = [
 const paris = getLocalPageBySlug("75-paris")
 if (
   !paris ||
-  buildLocalTitle(paris) !== "Location de benne à Paris dès 330 € HT · livraison 24 h"
+  buildLocalTitle(paris) !== "Location benne Paris (75) dès 396 € TTC · 24 h"
 ) {
   checks.push(["title paris dept", false])
 }
@@ -50,7 +50,7 @@ if (
 const longtail = getLocalPageBySlug("enlevement-gravats-meaux")
 if (
   !longtail ||
-  buildLongtailTitle(longtail) !== "Enlèvement gravats Meaux · benne et tarif en ligne"
+  buildLongtailTitle(longtail) !== "Enlèvement gravats Meaux · dès 396 € TTC"
 ) {
   checks.push(["longtail meaux title", false])
 }

@@ -14,7 +14,7 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata"
-import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
+import { SEO_BRAND_NAME } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 
 type PageProps = {
@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const siteUrl = getSiteUrl()
   const variant = buildProLocalSeoVariant(page)
   const canonical = `${siteUrl}${variant.canonicalPath ?? `/professionnels/location-benne/${slug}`}`
-  const pageTitle = withBrandTitle(buildProLocalTitle(page))
+  const pageTitle = buildProLocalTitle(page)
   const description = buildProLocalDescription(page)
 
   return {

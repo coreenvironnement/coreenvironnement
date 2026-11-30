@@ -6,13 +6,12 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata"
-import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
+import { SEO_BRAND_NAME, SEO_RATING_LABEL, withBrandTitle } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
-import { SITE_ORG_NAME } from "@/lib/site"
+import { particulierEntryPriceLabel } from "@/lib/seo/pricing-snapshot"
 
-const HUB_TITLE =
-  "Location de benne Île-de-France, Oise et Eure-et-Loir · communes desservies"
-const HUB_DESCRIPTION = `Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes. Île-de-France, Oise (60) et Eure-et-Loir (28) : commande en ligne ${SITE_ORG_NAME}.`
+const HUB_TITLE = "Location de benne : toutes les communes desservies"
+const HUB_DESCRIPTION = `Île-de-France, Oise et Eure-et-Loir : trouvez votre ville et réservez une benne livrée sous 24 h. Tout compris ${particulierEntryPriceLabel()}, ${SEO_RATING_LABEL}.`
 
 export const metadata: Metadata = {
   title: { absolute: withBrandTitle(HUB_TITLE) },

@@ -64,7 +64,7 @@ export function HeroOrderCard({
     patchDraft,
   ])
 
-  const showAudienceToggle = !sessionAudience.loading && !sessionAudience.locked
+  const showAudienceToggle = !sessionAudience.locked
   const [addressError, setAddressError] = useState<string | null>(null)
 
   const audience = draft.audience ?? defaultAudience
@@ -136,7 +136,7 @@ export function HeroOrderCard({
             onChange={handleAudience}
             hrefForAudience={heroAudienceHrefs}
           />
-        ) : sessionAudience.loading ? null : (
+        ) : (
           <p className="rounded-xl bg-white/60 px-3 py-2 text-center text-[13px] font-medium text-brand-navy">
             {isPro ? "Demande professionnelle" : "Commande particulier"}
           </p>
@@ -219,7 +219,7 @@ export function HeroOrderCard({
 
       <button
         type="button"
-        className="hero-order-card__cta group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand-green px-4 py-3 text-[15px] font-semibold leading-snug text-white shadow-[0_8px_24px_-8px_rgb(14_32_16/0.45)] transition-colors hover:bg-brand-green-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 sm:text-base"
+        className="hero-order-card__cta group flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2b7f2e] px-4 py-3 text-[15px] font-semibold leading-snug text-white shadow-[0_8px_24px_-8px_rgb(14_32_16/0.45)] transition-colors hover:bg-brand-green-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 sm:text-base"
         onClick={continueToModal}
       >
         <span className="min-w-0 flex-1">

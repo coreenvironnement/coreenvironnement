@@ -783,12 +783,12 @@
 
   /* CTA principal — vert action */
   .vitrine-root .btn-accent {
-    @apply bg-brand-green text-white shadow-[var(--shadow-vitrine-soft)] hover:bg-brand-green-dark active:scale-[0.99];
+    @apply bg-[#2b7f2e] text-white shadow-[var(--shadow-vitrine-soft)] hover:bg-brand-green-dark active:scale-[0.99];
   }
 
   /* Secondaire structure — vert profond */
   .vitrine-root .btn-primary {
-    @apply bg-brand-green text-white shadow-[var(--shadow-vitrine-soft)] hover:bg-brand-green-dark active:scale-[0.99];
+    @apply bg-[#2b7f2e] text-white shadow-[var(--shadow-vitrine-soft)] hover:bg-brand-green-dark active:scale-[0.99];
   }
 
   .vitrine-root .btn-light {
@@ -1090,11 +1090,11 @@
   }
 
   .vitrine-root .vitrine-footer__credit {
-    @apply text-xs text-white/45 sm:text-[12.5px];
+    @apply text-xs text-white/70 sm:text-[12.5px];
   }
 
   .vitrine-root .vitrine-footer__credit-link {
-    @apply font-medium text-brand-green transition duration-200 hover:text-white/75;
+    @apply font-medium text-white underline underline-offset-2 transition duration-200 hover:text-white/75;
   }
 
   .vitrine-root .vitrine-footer__social {

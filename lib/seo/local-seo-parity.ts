@@ -11,6 +11,7 @@ import {
   getLocalPageCount,
   localPageToSeoVariant,
 } from "@/lib/seo/local-pages"
+import { particulierEntryPriceLabel } from "@/lib/seo/pricing-snapshot"
 
 const LOCKED_HOME_FIELDS = ["intro", "h1Line2"] as const
 
@@ -68,8 +69,11 @@ export function assertLocalSeoParity() {
       errors.push(`${slug}: h1 left homepage template`)
     }
 
-    if (!variant.description.includes("commande en 2 minutes")) {
-      errors.push(`${slug}: description left homepage template`)
+    if (
+      !variant.description.includes("24 h") ||
+      !variant.description.includes(particulierEntryPriceLabel())
+    ) {
+      errors.push(`${slug}: description sans 24 h ou prix TTC`)
     }
 
     const commercialKeys = Object.keys(page).filter((key) =>

@@ -1,3 +1,6 @@
+import { SEO_RATING_LABEL } from "@/lib/seo/page-title"
+import { particulierEntryPriceLabel, proEntryPriceLabel } from "@/lib/seo/pricing-snapshot"
+
 export type SeoIntent = "default"
 
 export type SeoLink = {
@@ -22,8 +25,7 @@ export type SeoVariant = {
 export const DEFAULT_VARIANT: SeoVariant = {
   intent: "default",
   title: "Location de benne en Île-de-France",
-  description:
-    "Location de bennes en Île-de-France. Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes, livraison rapide sous 24 h.",
+  description: `Benne livrée sous 24 h en Île-de-France. Forfait tout compris ${particulierEntryPriceLabel()}, ${SEO_RATING_LABEL}. Tarif selon votre adresse, réservation en 2 min.`,
   h1Line1: "Louez votre benne en Île-de-France",
   h1Line2: "",
   intro:
@@ -49,9 +51,8 @@ export function getDefaultSeoVariant(): SeoVariant {
 /** Hero page /professionnels (H1 distinct de l’accueil particulier). */
 export const PROFESSIONNELS_HERO_VARIANT: SeoVariant = {
   intent: "default",
-  title: "Location de benne pour professionnels en Île-de-France",
-  description:
-    "Location de benne pour vos chantiers en Île-de-France : tarifs HT en ligne, demande professionnelle et accompagnement pour la livraison et l’enlèvement.",
+  title: `Location de benne pro Île-de-France ${proEntryPriceLabel()}`,
+  description: `Bennes pour chantiers en Île-de-France ${proEntryPriceLabel()} : tarifs en ligne, livraison sous 24 h, BSD et factures dans votre espace pro.`,
   h1Line1: "Location de benne pour vos chantiers en Île-de-France",
   h1Line2: "",
   intro:

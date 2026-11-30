@@ -24,14 +24,30 @@ export function HeroFormulaireLivraisonLottie() {
       ) => number
       cancelIdleCallback?: (id: number) => void
     }
-    if (typeof win.requestIdleCallback === "function") {
-      const id = win.requestIdleCallback(() => setDeferLottie(true), {
-        timeout: 1800,
-      })
-      return () => win.cancelIdleCallback?.(id)
+    let idleId: number | undefined
+    let timeoutId: number | undefined
+
+    const scheduleIdle = () => {
+      if (typeof win.requestIdleCallback === "function") {
+        idleId = win.requestIdleCallback(() => setDeferLottie(true), {
+          timeout: 4000,
+        })
+      } else {
+        timeoutId = window.setTimeout(() => setDeferLottie(true), 1500)
+      }
     }
-    const t = window.setTimeout(() => setDeferLottie(true), 400)
-    return () => window.clearTimeout(t)
+
+    if (document.readyState === "complete") {
+      scheduleIdle()
+    } else {
+      window.addEventListener("load", scheduleIdle, { once: true })
+    }
+
+    return () => {
+      window.removeEventListener("load", scheduleIdle)
+      if (idleId !== undefined) win.cancelIdleCallback?.(idleId)
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+    }
   }, [])
 
   return (

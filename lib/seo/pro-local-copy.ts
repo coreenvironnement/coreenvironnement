@@ -10,7 +10,8 @@ import {
   PROFESSIONNELS_HERO_VARIANT,
   type SeoVariant,
 } from "@/lib/seo/landing-variants"
-import { formatPriceLabel, getEntryPriceHt } from "@/lib/seo/pricing-snapshot"
+import { SEO_TITLE_MAX } from "@/lib/seo/page-title"
+import { proEntryPriceLabel } from "@/lib/seo/pricing-snapshot"
 import { getAllLocalPageSlugs, getLocalPageBySlug } from "@/lib/seo/local-pages"
 
 export function getProGeoLocalSlugs(): string[] {
@@ -21,27 +22,25 @@ export function getProGeoLocalSlugs(): string[] {
 }
 
 export function buildProLocalTitle(page: LocalPage): string {
-  const price = formatPriceLabel(getEntryPriceHt(), { prefix: "dès", ht: true })
-  if (isCityScoped(page) && page.city) {
-    return `Location de benne pro à ${page.city} (${page.departementCode}) ${price}`
-  }
-  if (page.departementCode === "75") {
-    return `Location de benne pro Paris ${price}`
-  }
-  return `Location de benne pro en ${page.departementNom} ${price}`
+  const geo = isCityScoped(page) && page.city
+    ? `${page.city} (${page.departementCode})`
+    : `${page.departementNom} (${page.departementCode})`
+  const price = proEntryPriceLabel()
+  const candidates = [
+    `Location benne pro ${geo} ${price}`,
+    `Benne pro ${geo} ${price}`,
+    `Location benne pro ${geo}`,
+  ]
+  return candidates.find((title) => title.length <= SEO_TITLE_MAX) ?? candidates[candidates.length - 1]
 }
 
 export function buildProLocalDescription(page: LocalPage): string {
-  const geo = isCityScoped(page)
-    ? `à ${geoCoverageLabel(page)}`
+  const geo = isCityScoped(page) && page.city
+    ? `à ${page.city}`
     : page.departementCode === "75"
       ? "à Paris"
       : `en ${page.departementNom}`
-  return (
-    PROFESSIONNELS_HERO_VARIANT.description
-      .replace(HOME_GEO_PHRASE, geo)
-      .replace("en Île-de-France", geo) + " Tarifs HT, demande pro et BSD en ligne."
-  )
+  return `Bennes pour chantiers ${geo} : tarifs HT en ligne, livraison sous 24 h, BSD et factures dans votre espace pro. Rotations sur demande.`
 }
 
 export function buildProLocalH1(page: LocalPage): string {

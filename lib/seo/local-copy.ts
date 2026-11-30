@@ -8,7 +8,8 @@ import {
   buildLongtailDescription,
   buildLongtailTitle,
 } from "@/lib/seo/longtail-seo"
-import { formatPriceLabel, getEntryPriceHt } from "@/lib/seo/pricing-snapshot"
+import { SEO_RATING_LABEL, SEO_TITLE_MAX } from "@/lib/seo/page-title"
+import { particulierEntryPriceLabel } from "@/lib/seo/pricing-snapshot"
 
 export type LocalPageType = "departement" | "ville" | "longtail"
 
@@ -116,32 +117,35 @@ export function buildParticulierFaqSectionTitle(
   return `${PARTICULIER_FAQ_TITLE_BASE} dans ${labeled}`
 }
 
+/** Title particulier : mot-clé + géo + prix TTC, avec repli plus court si > 60 caractères. */
 export function buildLocalTitle(page: LocalPage): string {
   if (page.type === "longtail") {
     return buildLongtailTitle(page)
   }
-  if (page.departementCode === "75" && !isCityScoped(page)) {
-    return `Location de benne à Paris ${formatPriceLabel(getEntryPriceHt(), { prefix: "dès", ht: true })} · livraison 24 h`
-  }
-  if (isCityScoped(page) && page.city) {
-    if (page.departementCode === "75" && page.city === "Paris") {
-      return "Location de benne à Paris (75) · tarif en ligne"
-    }
-    return `Location de benne à ${page.city} (${page.departementCode}) · tarif en ligne`
-  }
-  return `Location de benne en ${page.departementNom} ${formatPriceLabel(getEntryPriceHt(), { prefix: "dès", ht: true })} · livraison 24 h`
+  const geo = isCityScoped(page) && page.city
+    ? `${page.city} (${page.departementCode})`
+    : `${page.departementNom} (${page.departementCode})`
+  const price = particulierEntryPriceLabel()
+  const candidates = [
+    `Location benne ${geo} ${price} · 24 h`,
+    `Location benne ${geo} ${price}`,
+    `Location benne ${geo} · ${price.replace(" TTC", "")}`,
+    `Location benne ${geo}`,
+  ]
+  return candidates.find((title) => title.length <= SEO_TITLE_MAX) ?? candidates[candidates.length - 1]
 }
 
 export function buildLocalDescription(page: LocalPage): string {
   if (page.type === "longtail") {
     return buildLongtailDescription(page)
   }
-  const replacement = isCityScoped(page)
-    ? `à ${geoCoverageLabel(page)}`
-    : page.departementCode === "75"
-      ? "à Paris"
-      : `en ${page.departementNom}`
-  return DEFAULT_VARIANT.description.replace(HOME_GEO_PHRASE, replacement)
+  const price = particulierEntryPriceLabel()
+  if (isCityScoped(page) && page.city) {
+    return `Benne livrée sous 24 h à ${page.city}. Tout compris ${price} (livraison, enlèvement, traitement), ${SEO_RATING_LABEL}. Tarif immédiat en ligne.`
+  }
+  const villes = page.villesPrincipales?.slice(0, 3).join(", ")
+  const zone = page.departementCode === "75" ? "à Paris" : `en ${page.departementNom}`
+  return `Benne livrée sous 24 h ${zone}${villes ? ` (${villes}…)` : ""}. Tout compris ${price}, ${SEO_RATING_LABEL}. Réservez en ligne.`
 }
 
 export function buildLocalH1(page: LocalPage): string {

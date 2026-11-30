@@ -8,6 +8,7 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata";
+import { DEFAULT_VARIANT } from "@/lib/seo/landing-variants";
 import { SEO_BRAND_NAME, SEO_TITLE_TEMPLATE } from "@/lib/seo/page-title";
 import { getSiteUrl } from "@/lib/seo/site-url";
 
@@ -20,6 +21,7 @@ const manrope = Manrope({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -28,8 +30,7 @@ export const metadata: Metadata = {
     default: "Location de benne en Île-de-France",
     template: SEO_TITLE_TEMPLATE,
   },
-  description:
-    "Location de bennes en Île-de-France. Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes, livraison rapide sous 24 h.",
+  description: DEFAULT_VARIANT.description,
   keywords: [
     "location benne",
     "benne Île-de-France",

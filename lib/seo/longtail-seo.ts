@@ -1,4 +1,6 @@
 import type { LocalPage } from "@/lib/seo/local-copy"
+import { SEO_RATING_LABEL, SEO_TITLE_MAX } from "@/lib/seo/page-title"
+import { particulierEntryPriceLabel } from "@/lib/seo/pricing-snapshot"
 
 const PREFIX_LABELS: Record<string, string> = {
   gravats: "Benne gravats",
@@ -70,18 +72,29 @@ export function buildLongtailIntroParagraph(page: LocalPage): string {
   return `Service ${geo}. ${lead}`
 }
 
+const LONGTAIL_META_LEAD_BY_PREFIX: Record<string, string> = {
+  gravats: "Benne gravats",
+  dib: "Benne DIB (bois, cartons)",
+  encombrants: "Benne encombrants",
+  chantier: "Benne de chantier",
+  "benne-8m3": "Location de benne 8 m³",
+  "livraison-24h": "Location de benne express",
+  "enlevement-gravats": "Enlèvement de gravats en benne",
+}
+
 export function buildLongtailTitle(page: LocalPage): string {
   const prefix = longtailPrefix(page.slug)
   const label = prefix ? PREFIX_LABELS[prefix] : "Location de benne"
-  if (page.city) {
-    return `${label} ${page.city} · benne et tarif en ligne`
-  }
-  return `${label} ${page.departementNom} · tarif en ligne`
+  const geo = page.city ?? `${page.departementNom} (${page.departementCode})`
+  const full = `${label} ${geo} · ${particulierEntryPriceLabel()}`
+  return full.length <= SEO_TITLE_MAX ? full : `${label} ${geo}`
 }
 
 export function buildLongtailDescription(page: LocalPage): string {
+  const prefix = longtailPrefix(page.slug)
+  const lead = (prefix && LONGTAIL_META_LEAD_BY_PREFIX[prefix]) ?? "Location de benne"
   const geo = page.city
     ? `à ${page.city} (${page.departementCode})`
     : `en ${page.departementNom} (${page.departementCode})`
-  return `Service ${geo}. Dès 330 € HT, tarif selon adresse et déchet, commande en 2 minutes, livraison rapide sous 24 h.`
+  return `${lead} ${geo} livrée sous 24 h. Tout compris ${particulierEntryPriceLabel()}, ${SEO_RATING_LABEL}. Tarif immédiat, réservez en ligne.`
 }

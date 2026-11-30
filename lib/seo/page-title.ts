@@ -1,7 +1,13 @@
-import { SITE_ORG_NAME } from "@/lib/site"
+import { SITE_GOOGLE_RATING, SITE_ORG_NAME } from "@/lib/site"
+
+/** « 4,9/5 Google » pour les metas. */
+export const SEO_RATING_LABEL = `${String(SITE_GOOGLE_RATING).replace(".", ",")}/5 Google`
 
 /** Marque officielle (SEO, Open Graph, JSON-LD) — alignée sur SITE_ORG_NAME. */
 export const SEO_BRAND_NAME = SITE_ORG_NAME
+
+/** Largeur au-delà de laquelle Google tronque généralement le title. */
+export const SEO_TITLE_MAX = 60
 
 const BRAND_SUFFIX = ` | ${SEO_BRAND_NAME}`
 

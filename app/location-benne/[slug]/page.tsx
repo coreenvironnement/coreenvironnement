@@ -11,7 +11,7 @@ import {
   getShareOpenGraphImages,
   getShareTwitterImages,
 } from "@/lib/seo/share-metadata"
-import { SEO_BRAND_NAME, withBrandTitle } from "@/lib/seo/page-title"
+import { SEO_BRAND_NAME } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 
 type PageProps = {
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const guideMeta = getDepartmentGuideMeta(page)
   const title = guideMeta?.title ?? buildLocalTitle(page)
   const description = guideMeta?.description ?? buildLocalDescription(page)
-  const pageTitle = withBrandTitle(title)
+  const pageTitle = title
 
   return {
     title: { absolute: pageTitle },

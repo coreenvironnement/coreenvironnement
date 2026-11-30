@@ -334,6 +334,30 @@ url,family,type,slug,decision_proposal,destination_if_fusion,rationale,priority,
 /location-benne/montmagny,ville,ville,montmagny,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
 /location-benne/l-isle-adam,ville,ville,l-isle-adam,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
 /location-benne/neuville-sur-oise,ville,ville,neuville-sur-oise,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/28-eure-et-loir,dept,departement,28-eure-et-loir,conserver,,"8 pages piliers département — garder, enrichir contenu unique",P1,statut GSC à importer
+/location-benne/chartres,ville,ville,chartres,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/dreux,ville,ville,dreux,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/luce,ville,ville,luce,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/vernouillet,ville,ville,vernouillet,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/mainvilliers,ville,ville,mainvilliers,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/chateaudun,ville,ville,chateaudun,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/nogent-le-roi,ville,ville,nogent-le-roi,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/leves,ville,ville,leves,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/epernon,ville,ville,epernon,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/illiers-combray,ville,ville,illiers-combray,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/bailleau-l-eveque,ville,ville,bailleau-l-eveque,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/60-oise,dept,departement,60-oise,conserver,,"8 pages piliers département — garder, enrichir contenu unique",P1,statut GSC à importer
+/location-benne/beauvais,ville,ville,beauvais,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/compiegne,ville,ville,compiegne,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/creil,ville,ville,creil,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/senlis,ville,ville,senlis,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/chantilly,ville,ville,chantilly,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/chambly,ville,ville,chambly,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/nogent-sur-oise,ville,ville,nogent-sur-oise,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/montataire,ville,ville,montataire,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/noyon,ville,ville,noyon,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/clermont,ville,ville,clermont,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
+/location-benne/liancourt,ville,ville,liancourt,améliorer,,Template ville — risque thin duplicate ; enrichir guides locaux,P2,statut GSC à importer
 /location-benne/gravats-paris,longtail,longtail,gravats-paris,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
 /location-benne/gravats-nanterre,longtail,longtail,gravats-nanterre,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
 /location-benne/gravats-boulogne-billancourt,longtail,longtail,gravats-boulogne-billancourt,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
@@ -490,3 +514,99 @@ url,family,type,slug,decision_proposal,destination_if_fusion,rationale,priority,
 /location-benne/enlevement-gravats-meaux,longtail,longtail,enlevement-gravats-meaux,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
 /location-benne/enlevement-gravats-argenteuil,longtail,longtail,enlevement-gravats-argenteuil,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
 /location-benne/enlevement-gravats-paris,longtail,longtail,enlevement-gravats-paris,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-chartres,longtail,longtail,gravats-chartres,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-dreux,longtail,longtail,gravats-dreux,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-luce,longtail,longtail,gravats-luce,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-vernouillet,longtail,longtail,gravats-vernouillet,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-mainvilliers,longtail,longtail,gravats-mainvilliers,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-chateaudun,longtail,longtail,gravats-chateaudun,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-nogent-le-roi,longtail,longtail,gravats-nogent-le-roi,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-leves,longtail,longtail,gravats-leves,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-epernon,longtail,longtail,gravats-epernon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-illiers-combray,longtail,longtail,gravats-illiers-combray,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-bailleau-l-eveque,longtail,longtail,gravats-bailleau-l-eveque,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-beauvais,longtail,longtail,gravats-beauvais,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-compiegne,longtail,longtail,gravats-compiegne,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-creil,longtail,longtail,gravats-creil,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-senlis,longtail,longtail,gravats-senlis,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-chantilly,longtail,longtail,gravats-chantilly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-chambly,longtail,longtail,gravats-chambly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-nogent-sur-oise,longtail,longtail,gravats-nogent-sur-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-montataire,longtail,longtail,gravats-montataire,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-noyon,longtail,longtail,gravats-noyon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-clermont,longtail,longtail,gravats-clermont,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-liancourt,longtail,longtail,gravats-liancourt,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-28-eure-et-loir,longtail,longtail,gravats-28-eure-et-loir,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/gravats-60-oise,longtail,longtail,gravats-60-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-chartres,longtail,longtail,dib-chartres,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-dreux,longtail,longtail,dib-dreux,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-luce,longtail,longtail,dib-luce,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-vernouillet,longtail,longtail,dib-vernouillet,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-mainvilliers,longtail,longtail,dib-mainvilliers,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-chateaudun,longtail,longtail,dib-chateaudun,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-nogent-le-roi,longtail,longtail,dib-nogent-le-roi,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-leves,longtail,longtail,dib-leves,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-epernon,longtail,longtail,dib-epernon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-illiers-combray,longtail,longtail,dib-illiers-combray,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-bailleau-l-eveque,longtail,longtail,dib-bailleau-l-eveque,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-beauvais,longtail,longtail,dib-beauvais,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-compiegne,longtail,longtail,dib-compiegne,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-creil,longtail,longtail,dib-creil,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-senlis,longtail,longtail,dib-senlis,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-chantilly,longtail,longtail,dib-chantilly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-chambly,longtail,longtail,dib-chambly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-nogent-sur-oise,longtail,longtail,dib-nogent-sur-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-montataire,longtail,longtail,dib-montataire,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-noyon,longtail,longtail,dib-noyon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-clermont,longtail,longtail,dib-clermont,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-liancourt,longtail,longtail,dib-liancourt,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-28-eure-et-loir,longtail,longtail,dib-28-eure-et-loir,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/dib-60-oise,longtail,longtail,dib-60-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-chartres,longtail,longtail,enlevement-gravats-chartres,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-dreux,longtail,longtail,enlevement-gravats-dreux,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-luce,longtail,longtail,enlevement-gravats-luce,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-vernouillet,longtail,longtail,enlevement-gravats-vernouillet,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-mainvilliers,longtail,longtail,enlevement-gravats-mainvilliers,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-chateaudun,longtail,longtail,enlevement-gravats-chateaudun,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-nogent-le-roi,longtail,longtail,enlevement-gravats-nogent-le-roi,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-leves,longtail,longtail,enlevement-gravats-leves,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-epernon,longtail,longtail,enlevement-gravats-epernon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-illiers-combray,longtail,longtail,enlevement-gravats-illiers-combray,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-bailleau-l-eveque,longtail,longtail,enlevement-gravats-bailleau-l-eveque,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-beauvais,longtail,longtail,enlevement-gravats-beauvais,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-compiegne,longtail,longtail,enlevement-gravats-compiegne,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-creil,longtail,longtail,enlevement-gravats-creil,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-senlis,longtail,longtail,enlevement-gravats-senlis,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-chantilly,longtail,longtail,enlevement-gravats-chantilly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-chambly,longtail,longtail,enlevement-gravats-chambly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-nogent-sur-oise,longtail,longtail,enlevement-gravats-nogent-sur-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-montataire,longtail,longtail,enlevement-gravats-montataire,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-noyon,longtail,longtail,enlevement-gravats-noyon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-clermont,longtail,longtail,enlevement-gravats-clermont,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-liancourt,longtail,longtail,enlevement-gravats-liancourt,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-28-eure-et-loir,longtail,longtail,enlevement-gravats-28-eure-et-loir,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/enlevement-gravats-60-oise,longtail,longtail,enlevement-gravats-60-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-chartres,longtail,longtail,chantier-chartres,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-dreux,longtail,longtail,chantier-dreux,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-luce,longtail,longtail,chantier-luce,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-vernouillet,longtail,longtail,chantier-vernouillet,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-mainvilliers,longtail,longtail,chantier-mainvilliers,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-chateaudun,longtail,longtail,chantier-chateaudun,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-nogent-le-roi,longtail,longtail,chantier-nogent-le-roi,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-leves,longtail,longtail,chantier-leves,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-epernon,longtail,longtail,chantier-epernon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-illiers-combray,longtail,longtail,chantier-illiers-combray,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-bailleau-l-eveque,longtail,longtail,chantier-bailleau-l-eveque,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-beauvais,longtail,longtail,chantier-beauvais,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-compiegne,longtail,longtail,chantier-compiegne,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-creil,longtail,longtail,chantier-creil,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-senlis,longtail,longtail,chantier-senlis,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-chantilly,longtail,longtail,chantier-chantilly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-chambly,longtail,longtail,chantier-chambly,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-nogent-sur-oise,longtail,longtail,chantier-nogent-sur-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-montataire,longtail,longtail,chantier-montataire,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-noyon,longtail,longtail,chantier-noyon,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-clermont,longtail,longtail,chantier-clermont,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-liancourt,longtail,longtail,chantier-liancourt,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-28-eure-et-loir,longtail,longtail,chantier-28-eure-et-loir,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer
+/location-benne/chantier-60-oise,longtail,longtail,chantier-60-oise,améliorer,,Intent niche — fusionner seulement si cannibalisation GSC,P2,statut GSC à importer

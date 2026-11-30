@@ -4,6 +4,7 @@ import { resolve } from "node:path"
 import {
   DEPARTMENT_GUIDE_SLUGS,
   getDepartmentGuideCopy,
+  getDepartmentGuideMeta,
 } from "../lib/seo/department-guides"
 import { getDepartementPages, getLocalPageBySlug, getLocalPageCount } from "../lib/seo/local-pages"
 
@@ -35,16 +36,21 @@ for (const slug of DEPARTMENT_GUIDE_SLUGS) {
     errors.push(`${slug}: copie du guide absente.`)
     continue
   }
+  const meta = getDepartmentGuideMeta(page)
+  if (!meta) {
+    errors.push(`${slug}: meta du guide absente.`)
+    continue
+  }
   const blob =
-    `${copy.title} ${copy.description} ${copy.lead} ${copy.tarif} ${copy.particuliers} ${copy.professionnels} ${copy.pose}`.toLowerCase()
-  if (!copy.title.includes("dès 330 €") || /\bHT\b/.test(copy.title)) {
-    errors.push(`${slug}: le titre doit afficher 330 € sans la mention HT.`)
+    `${meta.title} ${meta.description} ${copy.lead} ${copy.tarif} ${copy.particuliers} ${copy.professionnels} ${copy.pose}`.toLowerCase()
+  if (!meta.title.includes(page.departementNom) || !meta.title.includes("dès 396 € TTC")) {
+    errors.push(`${slug}: le titre doit citer le département et le prix TTC.`)
   }
-  if (!blob.includes("396")) {
-    errors.push(`${slug}: le montant TTC payé doit rester indiqué.`)
+  if (/\bHT\b/.test(meta.title) || /\bHT\b/.test(meta.description)) {
+    errors.push(`${slug}: pas de prix HT dans les metas particulier.`)
   }
-  if (!copy.description.toLowerCase().includes("330")) {
-    errors.push(`${slug}: la description doit mentionner le prix d'entrée.`)
+  if (!meta.description.includes("396")) {
+    errors.push(`${slug}: la description doit mentionner le prix d'entrée TTC.`)
   }
   if (!blob.includes("ttc")) {
     errors.push(`${slug}: le montant TTC n’est pas indiqué.`)

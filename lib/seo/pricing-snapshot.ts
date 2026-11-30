@@ -26,6 +26,16 @@ export function getEntryPriceTtcParticulier(): number {
   return priceBreakdownFromHt(getEntryPriceHt()).ttc
 }
 
+/** « dès 396 € TTC » : prix d’appel des pages particulier (B2C, toujours TTC). */
+export function particulierEntryPriceLabel(): string {
+  return `dès ${Math.round(getEntryPriceTtcParticulier())} € TTC`
+}
+
+/** « dès 330 € HT » : prix d’appel des pages professionnels. */
+export function proEntryPriceLabel(): string {
+  return formatPriceLabel(getEntryPriceHt(), { prefix: "dès", ht: true })
+}
+
 /** Lignes courtes pour blocs SEO (prix HT catalogue, zone standard). */
 export function getCatalogPricingRows(): Array<{
   label: string
