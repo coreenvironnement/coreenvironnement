@@ -2,7 +2,7 @@
  * Règles d’affichage validation debounce (téléphone / e-mail).
  * Usage : npx tsx scripts/test-debounced-field-validation.ts
  */
-import { isValidContactEmailInput } from "../lib/forms/contact-email-field"
+import { isValidContactEmailInput } from "../lib/forms/contact-email-validation"
 import { shouldShowFieldValidationError } from "../lib/forms/use-debounced-invalid-field"
 import { isValidContactPhone } from "../lib/phone/phone-value"
 

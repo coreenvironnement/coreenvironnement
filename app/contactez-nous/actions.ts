@@ -2,7 +2,7 @@
 
 import { normalizeSignupEmail } from "@/lib/auth/signup-validation"
 import { notifyContactInquiry } from "@/lib/email/contact-inquiry-notify"
-import { isValidContactEmailInput } from "@/lib/forms/contact-email-field"
+import { isValidContactEmailInput } from "@/lib/forms/contact-email-validation"
 import { CONTACT_PHONE_INVALID_MESSAGE } from "@/lib/phone/contact-phone-messages"
 import { isValidContactPhone } from "@/lib/phone/phone-value"
 
