@@ -1,16 +1,20 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import {
-  Lottie,
-  LottieHandle,
-  LottieInteractions,
-  LottieSubscription,
-  lottieInView,
-} from "lottie-react"
+import dynamic from "next/dynamic"
 import { useReducedMotion } from "framer-motion"
 
-const PARCOURS_LOTTIE_LOOP_COUNT = 3
+const LottiePlaceholder = () => (
+  <div
+    className="size-full min-h-[128px] animate-pulse rounded-xl bg-[#dfe9e3]/60 sm:min-h-[150px]"
+    aria-hidden
+  />
+)
+
+const ParcoursLottiePlayer = dynamic(
+  () => import("./parcours-lottie-player").then((m) => m.ParcoursLottiePlayer),
+  { ssr: false, loading: LottiePlaceholder }
+)
 
 type ParcoursLottieStepCardProps = {
   num: string
@@ -27,7 +31,6 @@ export function ParcoursLottieStepCard({
 }: ParcoursLottieStepCardProps) {
   const reduceMotion = useReducedMotion()
   const rootRef = useRef<HTMLLIElement>(null)
-  const lottieRef = useRef<LottieHandle>(null)
   const [inView, setInView] = useState(false)
 
   useEffect(() => {
@@ -46,19 +49,6 @@ export function ParcoursLottieStepCard({
     return () => observer.disconnect()
   }, [])
 
-  const holdLastFrame = () => {
-    lottieRef.current?.seek({ percent: 100 })
-  }
-
-  const interactions = reduceMotion
-    ? []
-    : [
-        lottieInView({
-          amount: 0.15,
-          margin: "0px 0px -6% 0px",
-        }),
-      ]
-
   return (
     <li
       ref={rootRef}
@@ -69,28 +59,12 @@ export function ParcoursLottieStepCard({
         aria-hidden
       >
         {inView ? (
-          <LottieInteractions interactions={interactions}>
-            <Lottie
-              src={animationSrc}
-              autoplay={false}
-              loop={reduceMotion ? false : PARCOURS_LOTTIE_LOOP_COUNT}
-              lottieRef={lottieRef}
-              className="h-full w-full max-h-[min(240px,52vw)] max-w-[min(100%,420px)]"
-              subscriptions={{
-                [LottieSubscription.ready]: () => {
-                  if (reduceMotion) holdLastFrame()
-                },
-                [LottieSubscription.complete]: () => {
-                  if (!reduceMotion) holdLastFrame()
-                },
-              }}
-            />
-          </LottieInteractions>
-        ) : (
-          <div
-            className="size-full min-h-[128px] animate-pulse rounded-xl bg-[#dfe9e3]/60 sm:min-h-[150px]"
-            aria-hidden
+          <ParcoursLottiePlayer
+            animationSrc={animationSrc}
+            reduceMotion={Boolean(reduceMotion)}
           />
+        ) : (
+          <LottiePlaceholder />
         )}
       </div>
       <div

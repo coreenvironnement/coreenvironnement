@@ -37,6 +37,9 @@ function proGeoPath(page: LocalPage) {
   return `/professionnels/location-benne/${slug}`
 }
 
+/** Variantes trop proches de la page ville : non indexées, canonique vers la ville ou le département. */
+const LOW_INTENT_PREFIXES = new Set(["pas-cher", "urgence", "benne-10m3", "deblais"])
+
 /**
  * Règles anti-cannibalisation sur le tree particulier `/location-benne/*`.
  */
@@ -48,6 +51,15 @@ export function resolveParticulierLocalIndexing(page: LocalPage): LocalIndexing 
   }
 
   const prefix = getLongtailSlugPrefix(page.slug)
+
+  if (prefix && LOW_INTENT_PREFIXES.has(prefix)) {
+    const ville = villeSlugForPage(page)
+    return {
+      canonicalPath: ville ? `/location-benne/${ville}` : deptPath(page),
+      index: false,
+      follow: true,
+    }
+  }
 
   if (prefix === "particulier") {
     const ville = villeSlugForPage(page)

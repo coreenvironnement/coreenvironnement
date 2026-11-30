@@ -71,6 +71,7 @@ export default async function ProfessionnelsLocationBennePage({ params }: PagePr
     <>
       <VitrineJsonLd
         localPage={page}
+        pagePath={`/professionnels/location-benne/${page.slug}`}
         faqSource="professionnels"
         description={buildProLocalDescription(page)}
         includeAggregateRating={false}

@@ -11,7 +11,6 @@ import {
 } from "react"
 
 import { SITE_IMAGES, TRACKDECHETS_LOGO_ALT } from "@/lib/media/site-images"
-import { SITE_ORG_NAME } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 export type ReceiptPrinterStage = "processing" | "printing" | "complete"
@@ -121,21 +120,29 @@ function ReceiptPrinterMachine({
   className,
   ...props
 }: ComponentPropsWithoutRef<"div">) {
-  const { embedded } = useReceiptPrinter("ReceiptPrinter.Machine")
+  const { embedded, stage } = useReceiptPrinter("ReceiptPrinter.Machine")
+  const isComplete = stage === "complete"
+  const ticketFeeding = stage === "printing" || isComplete
   return (
     <div
       className={cn(
-        "relative isolate w-full overflow-hidden rounded-2xl border border-brand-green/18 bg-gradient-to-b from-[#f4f9f4] to-brand-warm-field p-3 pb-7 shadow-[0_12px_32px_-16px_rgb(14_32_16/0.18)]",
-        embedded && "rounded-xl",
+        "relative isolate flex w-full max-w-full flex-col items-center",
+        embedded
+          ? "rounded-xl p-0 shadow-none"
+          : "rounded-2xl border border-brand-green/18 bg-gradient-to-b from-[#f4f9f4] to-brand-warm-field p-3 shadow-[0_12px_32px_-16px_rgb(14_32_16/0.18)]",
+        ticketFeeding ? "overflow-visible" : "overflow-hidden",
+        embedded ? (isComplete ? "pb-0" : ticketFeeding ? "pb-2" : "pb-4") : isComplete ? "pb-3" : "pb-7",
         className
       )}
       {...props}
     >
       {children}
-      <div
-        aria-hidden
-        className="absolute inset-x-5 bottom-3 z-40 h-1.5 rounded-sm border border-brand-navy/25 bg-brand-navy/90 shadow-inner"
-      />
+      {!embedded ? (
+        <div
+          aria-hidden
+          className="absolute inset-x-5 bottom-3 z-40 h-1.5 rounded-sm border border-brand-navy/25 bg-brand-navy/90 shadow-inner"
+        />
+      ) : null}
     </div>
   )
 }
@@ -148,12 +155,16 @@ function ReceiptPrinterScreen({
   return (
     <div
       className={cn(
-        "relative z-10 overflow-hidden rounded-xl border border-brand-navy/30 bg-brand-navy p-3.5 text-white shadow-[inset_0_0_20px_rgb(0_0_0/0.35)]",
+        "relative z-30 w-full max-w-full overflow-hidden rounded-xl border border-brand-navy/30 bg-brand-navy p-3.5 text-white shadow-[inset_0_0_20px_rgb(0_0_0/0.35)]",
         className
       )}
       {...props}
     >
       {children}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-2 bottom-0 z-50 h-2 translate-y-1/2 rounded-sm bg-brand-navy shadow-[0_5px_10px_rgb(0_0_0/0.4)] ring-1 ring-black/25"
+      />
     </div>
   )
 }
@@ -208,7 +219,7 @@ export type ReceiptPrinterStatusProps = Omit<ComponentPropsWithoutRef<"div">, "c
 function ReceiptPrinterStatus({ children, className, ...props }: ReceiptPrinterStatusProps) {
   const { animate, shouldMove, stage } = useReceiptPrinter("ReceiptPrinter.Status")
   return (
-    <div className={cn("flex min-w-0 items-center gap-2", className)} {...props}>
+    <div className={cn("flex min-w-0 items-center justify-center gap-2", className)} {...props}>
       <StatusIndicator animate={animate} move={shouldMove} stage={stage} />
       <div aria-live="polite" className="grid min-w-0 flex-1 items-center" role="status">
         <AnimatePresence initial={false} mode="sync">
@@ -240,21 +251,31 @@ function ReceiptPrinterOutput({
     "ReceiptPrinter.Output"
   )
   const isReceiptVisible = stage !== "processing"
+  const isComplete = stage === "complete"
+  const isPrinting = stage === "printing"
   const shouldUseSteppedFeed =
     feedMotion === "stepped" && stage === "printing" && shouldMove
+
+  const feedViewportHeight = embedded
+    ? "h-[min(52dvh,17.5rem)]"
+    : "h-[min(58dvh,20rem)] sm:h-[22rem]"
 
   return (
     <div
       className={cn(
-        "relative z-50 -mt-3 w-[calc(100%-1.5rem)] max-w-full overflow-hidden px-2",
-        embedded ? "h-[min(52dvh,17.5rem)]" : "h-[min(58dvh,20rem)] sm:h-[22rem]"
+        "relative z-20 -mt-4 mx-auto w-[calc(100%-1.5rem)] max-w-full px-2",
+        isPrinting
+          ? cn("overflow-hidden", feedViewportHeight)
+          : isComplete
+            ? "h-auto overflow-visible"
+            : cn("overflow-hidden", feedViewportHeight)
       )}
       {...props}
     >
       {isReceiptVisible ? (
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-2 -top-0.5 z-20 h-1.5 bg-brand-navy/60 blur-[5px]"
+          className="pointer-events-none absolute inset-x-2 top-0 z-30 h-2.5 bg-gradient-to-b from-brand-navy/75 to-transparent"
         />
       ) : null}
       <motion.div
@@ -295,7 +316,7 @@ export function ReceiptPrinterPaper({
   return (
     <article
       className={cn(
-        "relative z-10 min-h-64 bg-[#fafcf8] px-5 pt-6 pb-7 text-brand-navy shadow-[0_10px_28px_-12px_rgb(14_32_16/0.22)]",
+        "relative z-10 mx-auto min-h-64 w-full max-w-[18.5rem] bg-[#fafcf8] px-5 pt-5 pb-7 text-center text-brand-navy shadow-[0_10px_28px_-12px_rgb(14_32_16/0.22)]",
         className
       )}
       style={{ clipPath: receiptClipPath }}
@@ -308,7 +329,12 @@ export function ReceiptPrinterPaper({
 
 export function ReceiptTicketHeader({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-2.5 border-b border-dashed border-brand-border/80 pb-3", className)}>
+    <div
+      className={cn(
+        "flex flex-col items-center gap-2 border-b border-dashed border-brand-border/80 pb-3",
+        className
+      )}
+    >
       <Image
         src={SITE_IMAGES.logo.headerBrand}
         alt=""
@@ -316,12 +342,7 @@ export function ReceiptTicketHeader({ className }: { className?: string }) {
         height={40}
         className="h-7 w-auto object-contain"
       />
-      <div className="min-w-0 flex-1 text-right">
-        <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-brand-muted">
-          {SITE_ORG_NAME}
-        </p>
-        <p className="text-[10px] text-brand-muted">Récapitulatif commande</p>
-      </div>
+      <p className="text-[10px] text-brand-muted">Récapitulatif commande</p>
     </div>
   )
 }
@@ -345,13 +366,13 @@ export function ReceiptTicketBody({
       <p className="mt-1 text-center font-mono text-[12px] font-semibold tracking-wide text-brand-navy">
         {reference}
       </p>
-      <dl className="mt-4 space-y-2 border-t border-dashed border-brand-border/70 pt-3 text-[11px] leading-snug">
+      <dl className="mt-4 space-y-2.5 border-t border-dashed border-brand-border/70 pt-3 text-[11px] leading-snug">
         {lines.map((row) => (
-          <div key={row.label} className="flex items-start justify-between gap-3">
-            <dt className="shrink-0 text-brand-muted">{row.label}</dt>
+          <div key={row.label} className="space-y-0.5">
+            <dt className="text-brand-muted">{row.label}</dt>
             <dd
               className={cn(
-                "min-w-0 text-right text-brand-navy",
+                "text-brand-navy",
                 row.emphasize && "text-[13px] font-semibold tabular-nums text-primary"
               )}
             >

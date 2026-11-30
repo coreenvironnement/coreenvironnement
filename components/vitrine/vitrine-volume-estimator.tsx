@@ -1,8 +1,8 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import dynamic from "next/dynamic"
 
-import { ParticulierVolumeStep } from "@/components/order/particulier-volume-step"
 import { ParticulierWastePicker } from "@/components/order/particulier-waste-picker"
 import { OrderTunnelContinueButton } from "@/components/order/order-tunnel-continue-button"
 import {
@@ -13,6 +13,14 @@ import type { BenneFamily } from "@/lib/prestations"
 import { cn } from "@/lib/utils"
 
 import { useVitrineOrder } from "./order-context"
+
+const ParticulierVolumeStep = dynamic(
+  () =>
+    import("@/components/order/particulier-volume-step").then(
+      (m) => m.ParticulierVolumeStep
+    ),
+  { ssr: false }
+)
 
 export function VitrineVolumeEstimator({
   compactTop = false,

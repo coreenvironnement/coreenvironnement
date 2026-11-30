@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import dynamic from "next/dynamic"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -14,10 +15,21 @@ import { HOME_VOLUME_ESTIMATOR_HASH } from "@/lib/seo/early-local-links"
 import { SITE_PHONE_HREF } from "@/lib/site"
 
 import { VITRINE_SCROLL_MARGIN_CLASS } from "./header-layout"
-import { CpAccesEncartLottie } from "./cp-acces-encart-lottie"
-import { PreparationLottieArt } from "./preparation-lottie-art"
 import { useVitrineOrder } from "./order-context"
-import { VitrineVolumeEstimator } from "./vitrine-volume-estimator"
+
+const VitrineVolumeEstimator = dynamic(
+  () => import("./vitrine-volume-estimator").then((m) => m.VitrineVolumeEstimator),
+  { ssr: false }
+)
+
+const CpAccesEncartLottie = dynamic(
+  () => import("./cp-acces-encart-lottie").then((m) => m.CpAccesEncartLottie),
+  { ssr: false }
+)
+const PreparationLottieArt = dynamic(
+  () => import("./preparation-lottie-art").then((m) => m.PreparationLottieArt),
+  { ssr: false }
+)
 
 function ChevronIcon() {
   return (

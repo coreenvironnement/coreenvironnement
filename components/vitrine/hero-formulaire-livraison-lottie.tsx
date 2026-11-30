@@ -1,20 +1,19 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import {
-  Lottie,
-  LottieHandle,
-  LottieInteractions,
-  LottieSubscription,
-  lottieInView,
-} from "lottie-react"
+import { useEffect, useState } from "react"
+import dynamic from "next/dynamic"
 import { useReducedMotion } from "framer-motion"
 
-const HERO_FORMULAIRE_LIVRAISON_LOTTIE_SRC = "/core-formulaire-livraison.json"
+const HeroFormulaireLivraisonPlayer = dynamic(
+  () =>
+    import("./hero-formulaire-livraison-player").then(
+      (m) => m.HeroFormulaireLivraisonPlayer
+    ),
+  { ssr: false }
+)
 
 export function HeroFormulaireLivraisonLottie() {
   const reduceMotion = useReducedMotion()
-  const lottieRef = useRef<LottieHandle>(null)
   const [deferLottie, setDeferLottie] = useState(false)
 
   useEffect(() => {
@@ -35,41 +34,11 @@ export function HeroFormulaireLivraisonLottie() {
     return () => window.clearTimeout(t)
   }, [])
 
-  const holdLastFrame = () => {
-    lottieRef.current?.seek({ percent: 100 })
-  }
-
-  const interactions = reduceMotion
-    ? []
-    : [
-        lottieInView({
-          once: true,
-          amount: 0.01,
-        }),
-      ]
-
-  if (!deferLottie) {
-    return (
-      <div className="hero-order-card__lottie-banner" aria-hidden />
-    )
-  }
-
   return (
     <div className="hero-order-card__lottie-banner" aria-hidden>
-      <LottieInteractions interactions={interactions}>
-        <Lottie
-          src={HERO_FORMULAIRE_LIVRAISON_LOTTIE_SRC}
-          autoplay={false}
-          loop={!reduceMotion}
-          lottieRef={lottieRef}
-          className="hero-order-card__lottie"
-          subscriptions={{
-            [LottieSubscription.ready]: () => {
-              if (reduceMotion) holdLastFrame()
-            },
-          }}
-        />
-      </LottieInteractions>
+      {deferLottie ? (
+        <HeroFormulaireLivraisonPlayer reduceMotion={Boolean(reduceMotion)} />
+      ) : null}
     </div>
   )
 }

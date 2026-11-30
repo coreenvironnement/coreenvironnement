@@ -33,6 +33,23 @@ export function VitrineParticulierIdfCommunes() {
             </li>
           ))}
         </ul>
+        <p className="mt-6 text-sm text-brand-muted">
+          Basés à{" "}
+          <Link
+            href="/location-benne/villepinte"
+            className="font-medium text-brand-navy underline-offset-2 hover:text-brand-green hover:underline"
+          >
+            Villepinte
+          </Link>{" "}
+          en{" "}
+          <Link
+            href="/location-benne/93-seine-saint-denis"
+            className="font-medium text-brand-navy underline-offset-2 hover:text-brand-green hover:underline"
+          >
+            Seine-Saint-Denis
+          </Link>
+          , nous intervenons dans toute l&apos;Île-de-France, l&apos;Oise et l&apos;Eure-et-Loir.
+        </p>
       </nav>
     </section>
   )

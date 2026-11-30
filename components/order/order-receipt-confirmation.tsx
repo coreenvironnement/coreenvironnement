@@ -140,14 +140,18 @@ export function OrderReceiptConfirmation({
   return (
     <div
       className={cn(
-        "order-tunnel-card flex flex-col items-center overflow-x-clip px-3 py-4 sm:px-4",
-        embedded && "border-0 bg-transparent shadow-none"
+        "flex flex-col items-center overflow-x-clip overflow-y-visible",
+        embedded
+          ? "px-0 py-2"
+          : "order-tunnel-card overflow-x-clip px-3 py-4 sm:px-4"
       )}
     >
       <h3 className="sr-only">{title}</h3>
-      <p className="mb-3 text-center text-[15px] font-semibold text-brand-navy" aria-hidden>
-        {title}
-      </p>
+      {!embedded ? (
+        <p className="mb-3 text-center text-[15px] font-semibold text-brand-navy" aria-hidden>
+          {title}
+        </p>
+      ) : null}
 
       <ReceiptPrinter.Root stage={stage} embedded={embedded} className="w-full">
         <ReceiptPrinter.Machine>

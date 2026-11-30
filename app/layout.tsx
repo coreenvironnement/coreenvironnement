@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Manrope } from "next/font/google";
 
-import "./globals.css";
-import "./vitrine.css";
+import "./site.css";
 
 import { LayoutChrome } from "@/components/layout-chrome";
 import {

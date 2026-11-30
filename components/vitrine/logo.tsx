@@ -48,7 +48,8 @@ export function VitrineLogo({
           alt={LOGO_ALT}
           width={HEADER_LOGO_BRAND.width}
           height={HEADER_LOGO_BRAND.height}
-          sizes="148px"
+          sizes="(min-width: 1024px) 141px, 135px"
+          quality={70}
           priority={priority}
           className="absolute inset-0 h-full w-full origin-center object-contain object-center lg:origin-left lg:object-left"
         />
@@ -76,6 +77,7 @@ export function VitrineLogo({
         width={variant === "footer" ? footerLogo.width : HEADER_LOGO_BRAND.width}
         height={variant === "footer" ? footerLogo.height : HEADER_LOGO_BRAND.height}
         sizes={variant === "footer" ? "200px" : "220px"}
+        quality={70}
         priority={priority}
         className={cn(
           "h-full w-full object-contain",

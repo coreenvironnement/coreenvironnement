@@ -4,6 +4,7 @@ import {
   professionnelsFaqModalitesPaiement,
 } from "@/lib/cdc/contenu-vitrine"
 import { buildLocalBreadcrumbs } from "@/lib/seo/breadcrumbs"
+import { resolveGoogleMapsUrl } from "@/lib/seo/department-google-maps"
 import { DEFAULT_VARIANT } from "@/lib/seo/landing-variants"
 import { buildLocalDescription } from "@/lib/seo/local-copy"
 import type { LocalPage } from "@/lib/seo/local-pages"
@@ -17,6 +18,9 @@ import {
   SITE_GOOGLE_SAMPLE_REVIEW_BODY,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_HREF,
+  SITE_SOCIAL_FACEBOOK_URL,
+  SITE_SOCIAL_INSTAGRAM_URL,
+  SITE_SOCIAL_LINKEDIN_URL,
 } from "@/lib/site"
 
 const PROFESSIONNELS_PAYMENT_QUESTION = "Quelles sont les modalités de paiement ?"
@@ -117,29 +121,41 @@ function buildBreadcrumbListSchema(siteUrl: string, localPage?: LocalPage) {
   }
 }
 
+const REGION_BY_DEPT_CODE: Record<string, string> = {
+  "28": "Centre-Val de Loire",
+  "60": "Hauts-de-France",
+}
+
+function regionName(departementCode: string): string {
+  return REGION_BY_DEPT_CODE[departementCode] ?? "Île-de-France"
+}
+
 function buildLocalBusinessSchema(
   siteUrl: string,
   options: {
     localPage?: LocalPage
+    pagePath?: string
     description?: string
     includeAggregateRating: boolean
   },
 ) {
-  const { localPage, description, includeAggregateRating } = options
-  const pageUrl = localPage
-    ? `${siteUrl}/location-benne/${localPage.slug}`
-    : siteUrl
+  const { localPage, pagePath, description, includeAggregateRating } = options
+  const pageUrl = pagePath
+    ? `${siteUrl}${pagePath}`
+    : localPage
+      ? `${siteUrl}/location-benne/${localPage.slug}`
+      : siteUrl
+
+  const region = localPage ? regionName(localPage.departementCode) : "Île-de-France"
 
   const areaServed = localPage
     ? [
-        { "@type": "AdministrativeArea", name: "Île-de-France" },
+        { "@type": "AdministrativeArea", name: region },
         {
           "@type": "AdministrativeArea",
           name: `${localPage.departementNom} (${localPage.departementCode})`,
         },
-        ...(localPage.type === "ville"
-          ? [{ "@type": "City", name: localPage.nom }]
-          : [{ "@type": "City", name: localPage.nom }]),
+        ...(localPage.city ? [{ "@type": "City", name: localPage.city }] : []),
       ]
     : [
         { "@type": "AdministrativeArea", name: "Île-de-France" },
@@ -154,12 +170,30 @@ function buildLocalBusinessSchema(
 
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": "LocalBusiness",
+    "@type": ["LocalBusiness", "WasteManagementService"],
     "@id": `${pageUrl}#organization`,
     name: SEO_BRAND_NAME,
     url: pageUrl,
     telephone: SITE_PHONE_HREF.replace("tel:", ""),
     description: businessDescription,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Villepinte",
+      postalCode: "93420",
+      addressRegion: "Île-de-France",
+      addressCountry: "FR",
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 48.962,
+      longitude: 2.533,
+    },
+    hasMap: resolveGoogleMapsUrl(localPage),
+    sameAs: [
+      SITE_SOCIAL_LINKEDIN_URL,
+      SITE_SOCIAL_INSTAGRAM_URL,
+      SITE_SOCIAL_FACEBOOK_URL,
+    ],
     areaServed,
     serviceArea: {
       "@type": "GeoCircle",
@@ -186,11 +220,8 @@ function buildLocalBusinessSchema(
       itemOffered: {
         "@type": "Service",
         name: "Location de benne 8 m³ gravats propres",
-        description:
-          "Location de bennes pour gravats et déchets de chantier en Île-de-France.",
-        areaServed: localPage
-          ? `${localPage.nom}, Île-de-France`
-          : "Île-de-France",
+        description: `Location de bennes pour gravats et déchets de chantier en ${region}.`,
+        areaServed: localPage ? `${localPage.nom}, ${region}` : "Île-de-France",
       },
     },
   }
@@ -240,12 +271,15 @@ const DEFAULT_WEBSITE_NAME = SEO_BRAND_NAME
 
 export function VitrineJsonLd({
   localPage,
+  pagePath,
   faqSource = "general",
   websiteName = DEFAULT_WEBSITE_NAME,
   description,
   includeAggregateRating = true,
 }: {
   localPage?: LocalPage
+  /** Chemin canonique de la page si différent de /location-benne/{slug} (ex. pages pro). */
+  pagePath?: string
   faqSource?: VitrineFaqSource
   websiteName?: string
   /** Aligne LocalBusiness / WebSite sur la meta description de la page. */
@@ -262,6 +296,7 @@ export function VitrineJsonLd({
     buildWebSiteSchema(siteUrl, websiteName, resolvedDescription),
     buildLocalBusinessSchema(siteUrl, {
       localPage,
+      pagePath,
       description: resolvedDescription,
       includeAggregateRating,
     }),

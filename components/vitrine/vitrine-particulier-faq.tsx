@@ -1,15 +1,20 @@
 "use client"
 
 import { useCallback, useId, useState } from "react"
+import dynamic from "next/dynamic"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons"
 
 import { particulierAccueil, particulierFaq } from "@/lib/cdc/contenu-vitrine"
 import { cn } from "@/lib/utils"
 
-import { CoreFaqLottie } from "./core-faq-lottie"
 import { VITRINE_ICON_STROKE } from "./icons"
 import { VitrineSectionHeader } from "./vitrine-section-header"
+
+const CoreFaqLottie = dynamic(
+  () => import("./core-faq-lottie").then((m) => m.CoreFaqLottie),
+  { ssr: false }
+)
 
 export function VitrineParticulierFaq({ faqTitle }: { faqTitle?: string }) {
   const baseId = useId()

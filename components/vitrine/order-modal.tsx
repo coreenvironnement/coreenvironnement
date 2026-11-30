@@ -1,11 +1,23 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import dynamic from "next/dynamic"
 import { HugeiconsIcon } from "@hugeicons/react"
 import { Cancel01Icon } from "@hugeicons/core-free-icons"
 
-import { OrderWidget } from "@/components/order-widget"
+import { LoaderCore } from "@/components/ui/loader-core"
 import { cn } from "@/lib/utils"
+
+import { loadOrderWidget, preloadOrderWidget } from "./order-widget-loader"
+
+const OrderWidget = dynamic(loadOrderWidget, {
+  ssr: false,
+  loading: () => (
+    <div className="flex min-h-[240px] items-center justify-center">
+      <LoaderCore caption="Chargement…" />
+    </div>
+  ),
+})
 
 import { VITRINE_ICON_STROKE } from "./icons"
 import { getOrderTunnelSteps } from "@/lib/order/tunnel-steps"
@@ -68,10 +80,24 @@ export function VitrineOrderModal() {
   )
   const [volumeIntentChoiceActive, setVolumeIntentChoiceActive] = useState(false)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const [hasOpened, setHasOpened] = useState(open)
 
   useEffect(() => {
-    if (!open) setPostPaymentUi(false)
+    if (open) setHasOpened(true)
+    else setPostPaymentUi(false)
   }, [open])
+
+  useEffect(() => {
+    if (hasOpened) return
+    const onIntent = () => preloadOrderWidget()
+    const opts = { once: true, passive: true, capture: true } as const
+    window.addEventListener("pointerdown", onIntent, opts)
+    window.addEventListener("focusin", onIntent, opts)
+    return () => {
+      window.removeEventListener("pointerdown", onIntent, opts)
+      window.removeEventListener("focusin", onIntent, opts)
+    }
+  }, [hasOpened])
 
   const hideTunnelHeader = isPostPaymentDemo(orderDemo) || postPaymentUi
   const dialogAriaLabel =
@@ -114,6 +140,7 @@ export function VitrineOrderModal() {
         open ? "" : "pointer-events-none"
       )}
       aria-hidden={!open}
+      inert={!open}
     >
       <div
         onClick={closeOrder}
@@ -183,16 +210,18 @@ export function VitrineOrderModal() {
               hideTunnelHeader ? "pt-3.5 sm:pt-4" : "pt-1 sm:pt-1.5"
             )}
           >
-            <OrderWidget
-              variant="embedded"
-              open={open}
-              onStepIndexChange={setStepIndex}
-              onAudienceChange={setAudience}
-              onClose={closeOrder}
-              scrollContainerRef={scrollContainerRef}
-              onVolumeIntentChoiceActive={setVolumeIntentChoiceActive}
-              onPostPaymentUiChange={setPostPaymentUi}
-            />
+            {hasOpened ? (
+              <OrderWidget
+                variant="embedded"
+                open={open}
+                onStepIndexChange={setStepIndex}
+                onAudienceChange={setAudience}
+                onClose={closeOrder}
+                scrollContainerRef={scrollContainerRef}
+                onVolumeIntentChoiceActive={setVolumeIntentChoiceActive}
+                onPostPaymentUiChange={setPostPaymentUi}
+              />
+            ) : null}
           </div>
         </div>
       </div>

@@ -3,13 +3,12 @@ import type { LocalPage } from "@/lib/seo/local-copy"
 import { getLocalPageBySlug } from "@/lib/seo/local-pages"
 import { LONGTAIL_PAGES } from "@/lib/seo/longtail-pages"
 
-/** Maillage prestations géo — gravats, DIB, enlèvement, chantier, déblais. */
+/** Maillage prestations géo — gravats, DIB, enlèvement, chantier (déblais : noindex, non maillé). */
 export const PRESTATION_MESH_PREFIXES = [
   "gravats",
   "dib",
   "enlevement-gravats",
   "chantier",
-  "deblais",
 ] as const
 
 export type PrestationMeshPrefix = (typeof PRESTATION_MESH_PREFIXES)[number]
@@ -46,10 +45,6 @@ function labelForPrefix(
       return geo.kind === "ville"
         ? `Benne chantier à ${geo.name}`
         : `Benne chantier en ${geo.nom} (${geo.code})`
-    case "deblais":
-      return geo.kind === "ville"
-        ? `Benne déblais à ${geo.name}`
-        : `Benne déblais en ${geo.nom} (${geo.code})`
     default:
       return ""
   }

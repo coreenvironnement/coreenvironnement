@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 
+import { seoContentLastModified } from "@/lib/seo/content-revision"
 import { filterParticulierSitemapSlugs } from "@/lib/seo/local-canonical"
 import { getAllLocalPageSlugs, getLocalPageBySlug } from "@/lib/seo/local-pages"
 import { getProGeoLocalSlugs } from "@/lib/seo/pro-local-copy"
@@ -11,6 +12,7 @@ import { getSiteUrl } from "@/lib/seo/site-url"
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl()
+  const contentRevision = seoContentLastModified()
 
   const staticPages: MetadataRoute.Sitemap = [
     {
@@ -25,23 +27,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${base}/location-benne/volume`,
+      lastModified: contentRevision,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${base}/location-benne/dechets-acceptes`,
+      lastModified: contentRevision,
       changeFrequency: "monthly",
       priority: 0.85,
     },
     {
       url: `${base}/blog`,
+      lastModified: contentRevision,
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${base}/blog/prix-location-benne`,
+      lastModified: contentRevision,
       changeFrequency: "monthly",
       priority: 0.75,
+    },
+    {
+      url: `${base}/qui-sommes-nous`,
+      lastModified: contentRevision,
+      changeFrequency: "yearly",
+      priority: 0.6,
     },
     // /pro : parcours compte / onboarding - retiré du sitemap (toujours crawlable, pas de noindex).
     {

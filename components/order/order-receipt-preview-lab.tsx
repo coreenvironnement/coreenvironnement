@@ -77,8 +77,8 @@ export function OrderReceiptPreviewLab() {
 
       <div
         className={cn(
-          "mx-auto rounded-2xl border border-brand-green/14 bg-brand-warm-field/80 p-3 shadow-sm",
-          embedded ? "max-w-[min(100%,380px)]" : "max-w-lg"
+          "mx-auto",
+          embedded ? "max-w-[min(100%,380px)]" : "max-w-lg rounded-2xl border border-brand-green/14 bg-brand-warm-field/80 p-3 shadow-sm"
         )}
       >
         <OrderReceiptConfirmation
@@ -90,9 +90,6 @@ export function OrderReceiptPreviewLab() {
           soundsEnabled={soundsOn}
           onClose={() => undefined}
         />
-        <p className="mt-2 text-center text-[11px] text-brand-muted">
-          Données démo (même jeu que <code className="text-[10px]">?demo=order-success</code>)
-        </p>
       </div>
     </div>
   )

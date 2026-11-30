@@ -8,7 +8,8 @@ import {
   useElements,
   useStripe,
 } from "@stripe/react-stripe-js"
-import { loadStripe, type StripeExpressCheckoutElementReadyEvent } from "@stripe/stripe-js"
+import type { Stripe, StripeExpressCheckoutElementReadyEvent } from "@stripe/stripe-js"
+import { loadStripe } from "@stripe/stripe-js/pure"
 
 import { getCommandePaymentStatus } from "@/app/order/commande-status"
 import { initOrderEmbeddedPayment } from "@/app/order/embedded-payment"
@@ -24,9 +25,14 @@ import { OrderReceiptConfirmation } from "@/components/order/order-receipt-confi
 import { cn } from "@/lib/utils"
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? ""
-const stripePromise = publishableKey.startsWith("pk_")
-  ? loadStripe(publishableKey)
-  : null
+let stripePromiseCache: Promise<Stripe | null> | null = null
+
+/** Charge stripe.js uniquement à l’étape paiement (pas sur les pages vitrine). */
+function getStripePromise(): Promise<Stripe | null> | null {
+  if (!publishableKey.startsWith("pk_")) return null
+  stripePromiseCache ??= loadStripe(publishableKey)
+  return stripePromiseCache
+}
 
 function fmtTtcFromCents(cents: number) {
   return new Intl.NumberFormat("fr-FR", {
@@ -47,6 +53,7 @@ type EmbeddedCheckoutProps = {
 }
 
 export function EmbeddedCheckout(props: EmbeddedCheckoutProps) {
+  const [stripePromise] = useState(getStripePromise)
   const [clientSecret, setClientSecret] = useState<string | null>(null)
   const [commandeId, setCommandeId] = useState(props.existingCommandeId ?? "")
   const [amountTtcCents, setAmountTtcCents] = useState(0)

@@ -1,0 +1,21 @@
+# CORE Environnement
+
+> Location de bennes et gestion des déchets de chantier en Île-de-France, Eure-et-Loir (28) et Oise (60). Tarif affiché en ligne selon l'adresse, le type de déchet et le volume, commande en quelques minutes, livraison sous 24 h selon disponibilité.
+
+Téléphone : 06 31 13 86 56
+
+## Particuliers
+
+- [Accueil - louer une benne](https://core-environnement.fr/): tarif en ligne et commande
+- [Toutes les zones desservies](https://core-environnement.fr/location-benne): départements et communes
+- [Choisir le volume de benne](https://core-environnement.fr/location-benne/volume)
+- [Prix d'une location de benne](https://core-environnement.fr/blog/prix-location-benne)
+
+## Professionnels
+
+- [Offre professionnels](https://core-environnement.fr/professionnels): tarifs HT, BSD Trackdéchets, rotations de chantier
+
+## Entreprise
+
+- [Qui sommes-nous](https://core-environnement.fr/qui-sommes-nous)
+- [Contact](https://core-environnement.fr/contactez-nous)

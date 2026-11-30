@@ -532,14 +532,27 @@ export function getCityPagesForDepartement(departementSlug: string): LocalPage[]
   )
 }
 
+function toCityLink(city: LocalPage) {
+  return { href: `/location-benne/${city.slug}`, label: city.nom }
+}
+
+/** Villes listées à côté de la page dans son département (ordre de la liste, approx. proximité). */
+function getNeighborCityPages(page: LocalPage, count = 6): LocalPage[] {
+  const cities = getCityPagesForDepartement(page.departementSlug)
+  const index = cities.findIndex((city) => city.slug === page.slug)
+  if (index === -1) return cities.slice(0, count)
+  const others = cities.filter((city) => city.slug !== page.slug)
+  const start = Math.max(0, Math.min(index - Math.floor(count / 2), others.length - count))
+  return others.slice(start, start + count)
+}
+
 export function localPageToSeoVariant(page: LocalPage): SeoVariant {
   const relatedCityLinks =
     page.type === "departement"
-      ? getCityPagesForDepartement(page.slug).map((city) => ({
-          href: `/location-benne/${city.slug}`,
-          label: city.nom,
-        }))
-      : undefined
+      ? getCityPagesForDepartement(page.slug).map(toCityLink)
+      : page.type === "ville"
+        ? getNeighborCityPages(page).map(toCityLink)
+        : undefined
 
   return buildLocalSeoVariant(page, {
     relatedCityLinks,

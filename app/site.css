@@ -1,0 +1,3 @@
+/* Point d'entrée CSS unique : un seul passage Tailwind (base + utilitaires) pour tout le site. */
+@import "./globals.css";
+@import "./vitrine.css";

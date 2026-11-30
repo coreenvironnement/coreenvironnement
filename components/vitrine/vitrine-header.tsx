@@ -376,6 +376,7 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
       <div
         className={cn("fixed inset-0 z-[45] lg:hidden", menuOpen ? "" : "pointer-events-none")}
         aria-hidden={!menuOpen}
+        inert={!menuOpen}
       >
         <div
           onClick={closeMenu}
