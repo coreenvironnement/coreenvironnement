@@ -10,19 +10,12 @@ import {
   Menu01Icon,
 } from "@hugeicons/core-free-icons"
 
-import {
-  VitrineAccountLinks,
-  VitrineHeaderMonEspaceLink,
-} from "@/components/client-account-links"
+import { VitrineAccountLinks } from "@/components/client-account-links"
 import { cn } from "@/lib/utils"
-
-import { particulierAccueil } from "@/lib/cdc/contenu-vitrine"
 
 import { VITRINE_ICON_STROKE } from "./icons"
 import { VitrineLogo } from "./logo"
 import { useVitrineOrder } from "./order-context"
-
-const VITRINE_HEADER_ESPACE_LABEL = "Mon espace" as const
 
 export const VITRINE_SCROLL_SOLID_THRESHOLD = 16
 
@@ -88,18 +81,6 @@ const MOBILE_HEADER_TOUCH_CLASS =
   "inline-flex h-[calc(2.75rem*0.95)] min-h-[calc(2.75rem*0.95)] items-center justify-center rounded-[var(--radius-btn)] border transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
 
 const MOBILE_HEADER_TOUCH_WIDTH_CLASS = "w-[calc(2.75rem*0.95)] shrink-0"
-
-/** Libellé compact (44 px) - équilibre avec le bouton menu ; le libellé complet reste en aria-label. */
-function AudienceMobileHeaderLabel() {
-  const lineClass =
-    "w-full text-center text-[8px] font-semibold leading-[1.05] tracking-tight"
-  return (
-    <span className="flex w-full flex-col items-center justify-center gap-px text-center leading-none">
-      <span className={lineClass}>Mon</span>
-      <span className={lineClass}>espace</span>
-    </span>
-  )
-}
 
 /** Voile sombre prolongé sous la barre pour éviter une couture nette sur le hero. */
 const HEADER_HERO_FADE_CLASS =
@@ -201,27 +182,6 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
     openOrder()
   }
 
-  const audienceLink = isProPage
-    ? {
-        label: VITRINE_HEADER_ESPACE_LABEL,
-        href: particulierAccueil.switchParticulier.href,
-      }
-  : {
-      label: VITRINE_HEADER_ESPACE_LABEL,
-      href: particulierAccueil.switchPro.href,
-    }
-
-  const audienceUnderLogoClass = cn(
-    "min-w-fit w-max max-w-[15rem] whitespace-nowrap rounded-full px-2.5 py-0.5 text-center text-[11px] font-semibold leading-tight transition-colors",
-    isProPage
-      ? solid
-        ? "border border-brand-border bg-white text-brand-navy hover:border-brand-green/40"
-        : "border border-white/35 bg-white/10 text-white hover:bg-white/15"
-      : solid
-        ? "bg-brand-green text-white hover:bg-brand-green-dark"
-        : "border border-white/35 bg-white/10 text-white hover:bg-white/15"
-  )
-
   return (
     <>
       <header
@@ -274,15 +234,6 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
                   onClick={closeMenu}
                 >
                   <VitrineLogo priority variant="header" transparent={!solid} />
-                </Link>
-                <Link
-                  href={audienceLink.href}
-                  onClick={closeMenu}
-                  aria-label={audienceLink.label}
-                  title={audienceLink.label}
-                  className={audienceUnderLogoClass}
-                >
-                  {audienceLink.label}
                 </Link>
               </div>
             </div>
@@ -348,26 +299,9 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
             </div>
 
             <div
-              className={cn(
-                "relative z-[2] flex shrink-0 items-center justify-end lg:hidden",
-                MOBILE_HEADER_TOUCH_WIDTH_CLASS
-              )}
-            >
-              <VitrineHeaderMonEspaceLink
-                onClick={closeMenu}
-                ariaLabel={VITRINE_HEADER_ESPACE_LABEL}
-                className={cn(
-                  MOBILE_HEADER_TOUCH_CLASS,
-                  MOBILE_HEADER_TOUCH_WIDTH_CLASS,
-                  "flex-col gap-0 px-1 text-center",
-                  solid
-                    ? "border-brand-green/35 bg-transparent text-brand-green-dark hover:border-brand-green hover:bg-brand-warm-field/90"
-                    : "border-white/30 bg-white/10 text-white backdrop-blur-md hover:bg-white/15"
-                )}
-              >
-                <AudienceMobileHeaderLabel />
-              </VitrineHeaderMonEspaceLink>
-            </div>
+              aria-hidden
+              className={cn("shrink-0 lg:hidden", MOBILE_HEADER_TOUCH_WIDTH_CLASS)}
+            />
           </div>
         </div>
       </header>
