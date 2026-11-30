@@ -1,5 +1,4 @@
 import { getImageProps } from "next/image"
-import ReactDOM from "react-dom"
 
 import { SITE_IMAGES } from "@/lib/media/site-images"
 import { cn } from "@/lib/utils"
@@ -20,7 +19,7 @@ type HeroBackdropImageProps = {
 
 /**
  * Fond hero : art direction via <picture> (Next 15).
- * Pas de `priority` (évite doubles preloads) - preload manuel avec `media`.
+ * Preload LCP via <link> (évite ReactDOM.preload en RSC, source de crash prod).
  */
 export function HeroBackdropImage({ alt, isParticulier }: HeroBackdropImageProps) {
   const {
@@ -43,37 +42,42 @@ export function HeroBackdropImage({ alt, isParticulier }: HeroBackdropImageProps
     quality: 60,
   })
 
-  ReactDOM.preload(mobileImgProps.src, {
-    as: "image",
-    imageSrcSet: mobileImgProps.srcSet,
-    imageSizes: HERO_MOBILE_SIZES,
-    fetchPriority: "high",
-    media: "(max-width: 767px)",
-  })
-  ReactDOM.preload(desktopSrc, {
-    as: "image",
-    imageSrcSet: desktopSrcSet,
-    imageSizes: HERO_DESKTOP_SIZES,
-    fetchPriority: "high",
-    media: "(min-width: 768px)",
-  })
-
   return (
-    <picture className="absolute inset-0 z-0 block h-full w-full">
-      <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes={HERO_DESKTOP_SIZES} />
-      <img
-        {...mobileImgProps}
-        alt={alt}
-        loading="eager"
+    <>
+      <link
+        rel="preload"
+        as="image"
+        href={mobileImgProps.src}
+        imageSrcSet={mobileImgProps.srcSet}
+        imageSizes={HERO_MOBILE_SIZES}
         fetchPriority="high"
-        decoding="async"
-        className={cn(
-          "h-full w-full object-cover",
-          isParticulier
-            ? "object-center md:object-[62%_center]"
-            : "object-center md:object-[55%_center]"
-        )}
+        media="(max-width: 767px)"
       />
-    </picture>
+      <link
+        rel="preload"
+        as="image"
+        href={desktopSrc}
+        imageSrcSet={desktopSrcSet}
+        imageSizes={HERO_DESKTOP_SIZES}
+        fetchPriority="high"
+        media="(min-width: 768px)"
+      />
+      <picture className="absolute inset-0 z-0 block h-full w-full">
+        <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes={HERO_DESKTOP_SIZES} />
+        <img
+          {...mobileImgProps}
+          alt={alt}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className={cn(
+            "h-full w-full object-cover",
+            isParticulier
+              ? "object-center md:object-[62%_center]"
+              : "object-center md:object-[55%_center]"
+          )}
+        />
+      </picture>
+    </>
   )
 }

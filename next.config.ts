@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     imageSizes: [16, 32, 48, 64, 96, 128, 160, 256, 300, 384],
+    qualities: [60, 70, 75],
   },
   async redirects() {
     return [
