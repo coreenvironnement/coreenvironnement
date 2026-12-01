@@ -79,20 +79,7 @@ export function OrderModalStepper({
                       />
                     )}
                   </span>
-                  <p
-                    className={cn(
-                      "order-tunnel-stepper__label mt-1 max-w-[4.5rem] text-center text-[9px] leading-tight sm:max-w-[5.25rem] sm:text-[10px] md:mt-1.5 md:max-w-[5.75rem] md:text-[11px]",
-                      "whitespace-nowrap",
-                      "max-md:sr-only",
-                      active
-                        ? "font-semibold text-brand-navy"
-                        : done
-                          ? "font-medium text-brand-navy/62"
-                          : "font-medium text-brand-navy/42"
-                    )}
-                  >
-                    {step.label}
-                  </p>
+                  <p className="sr-only">{step.label}</p>
                 </div>
               </Fragment>
             )
@@ -100,7 +87,7 @@ export function OrderModalStepper({
         </div>
       </div>
 
-      <p className="order-tunnel-stepper__eyebrow mt-2 text-center text-[12px] font-medium leading-snug text-brand-navy md:sr-only">
+      <p className="order-tunnel-stepper__eyebrow mt-2 text-center text-[12px] font-medium leading-snug text-brand-navy sm:text-[13px]">
         Étape {stepIndex + 1} sur {steps.length} · {current?.label}
       </p>
     </div>

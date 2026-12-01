@@ -3184,6 +3184,13 @@
 }
 
 /* Tunnel commande — stepper (toutes largeurs) */
+.order-tunnel-shell .order-tunnel-forfait-list {
+  width: 100%;
+  max-width: 36rem;
+  margin-inline: auto;
+  overflow: visible;
+}
+
 .order-tunnel-stepper-wrap {
   overflow: visible;
 }
@@ -3535,26 +3542,6 @@
     padding-top: 0.375rem;
   }
 
-  .order-tunnel-stepper .order-tunnel-stepper__tile {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: 0.5rem;
-  }
-
-  .order-tunnel-stepper .order-tunnel-stepper__icon {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  .order-tunnel-stepper .order-tunnel-stepper__label {
-    margin-top: 0.25rem;
-    font-size: 0.625rem;
-  }
-
-  .order-tunnel-stepper .order-tunnel-stepper__connector {
-    margin-top: 1.25rem;
-  }
-
   .order-tunnel-scroll {
     display: flex;
     flex-direction: column;
@@ -3691,12 +3678,15 @@
   .order-tunnel-forfait-list {
     flex: 1 1 auto;
     align-content: start;
-    gap: clamp(0.375rem, min(1.1cqh, 0.95vmin), 0.625rem);
+    gap: clamp(0.5rem, min(1.1cqh, 0.95vmin), 0.75rem);
     min-height: 0;
-    overflow: hidden;
+    overflow: visible;
+    width: 100%;
+    max-width: 36rem;
+    margin-inline: auto;
   }
 
-  .order-tunnel-prestation-card {
+  .order-tunnel-prestation-card:not(.order-tunnel-prestation-card--centered) {
     align-items: stretch;
     min-height: 0;
     padding: clamp(0.45rem, min(1.1cqh, 0.95vmin), 0.625rem);

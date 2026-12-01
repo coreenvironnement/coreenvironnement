@@ -1646,7 +1646,7 @@ export function OrderWidget({
                 )}
               >
               {!forfaitVolumeHelp ? (
-              embedded && audience === "particulier" && volumeHintM3 ? (
+              audience === "particulier" && volumeHintM3 ? (
                 <p className="mx-auto max-w-md text-center text-[12px] leading-snug text-brand-muted">
                   Volume suggéré :{" "}
                   <span className="font-semibold tabular-nums text-brand-navy">
@@ -1655,7 +1655,7 @@ export function OrderWidget({
                   {" · "}
                   Vous pouvez sélectionner une autre benne.
                 </p>
-              ) : embedded && audience === "particulier" ? null : (
+              ) : audience === "particulier" ? null : (
               <div
                 className={cn(
                   "min-w-0",
@@ -1760,7 +1760,7 @@ export function OrderWidget({
                 />
               ) : (
                 <>
-                  {embedded && audience === "particulier" ? (
+                  {audience === "particulier" ? (
                     <button
                       type="button"
                       onClick={() => setForfaitVolumeHelp(true)}
@@ -1816,7 +1816,7 @@ export function OrderWidget({
                         t={t}
                         showTtc={audience === "particulier"}
                         warmSurface={embedded}
-                        hidePricing={embedded && audience === "particulier"}
+                        hidePricing={audience === "particulier"}
                       />
                     ))}
                   </div>
@@ -1830,7 +1830,7 @@ export function OrderWidget({
                   embedded && ORDER_TUNNEL_STEP_NAV
                 )}
               >
-                {embedded ? (
+                {audience === "particulier" ? (
                   <p className="text-center text-[11px] leading-snug text-brand-muted sm:text-[12px]">
                     Besoin d&apos;aide&nbsp;?{" "}
                     <a
