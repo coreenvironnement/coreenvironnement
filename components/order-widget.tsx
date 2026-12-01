@@ -1174,7 +1174,12 @@ export function OrderWidget({
         ) : embedded && orderDemo === "order-confirming" ? (
           <OrderConfirmingState phase="confirming" onClose={onClose} />
         ) : step === "payment" && prestation && selectedAddress ? (
-          <div className="space-y-4">
+          <div
+            className={cn(
+              "space-y-4",
+              embedded && "mx-auto w-full max-w-md"
+            )}
+          >
               {audience === "professionnel" ? (
                 proCompteLoading ? (
                   <div className="order-tunnel-card flex min-h-[140px] flex-col items-center justify-center px-4 py-6 text-center">
@@ -1265,12 +1270,12 @@ export function OrderWidget({
                     </div>
                   )
                 ) : (
-                <div className="space-y-4">
-                  <div className="order-tunnel-card bg-gradient-to-br from-brand-warm-field via-brand-warm-field to-brand-warm px-4 py-4">
+                <div className="space-y-4 text-center">
+                  <div className="order-tunnel-card bg-gradient-to-br from-brand-warm-field via-brand-warm-field to-brand-warm px-4 py-4 text-center">
                     <p className="text-[15px] font-semibold text-brand-navy">
                       Compte pro et suivi en ligne
                     </p>
-                    <p className="mt-2 text-[13px] leading-relaxed text-brand-navy/80">
+                    <p className="mx-auto mt-2 max-w-sm text-balance text-[13px] leading-relaxed text-brand-navy/80">
                       Pour le suivi digital de vos chantiers, ouvrez un compte sur{" "}
                       <a href="/pro" className="font-medium text-brand-green underline-offset-2 hover:underline">
                         /pro
@@ -1284,7 +1289,10 @@ export function OrderWidget({
                       {addressError}
                     </p>
                   ) : null}
-                  <CheckoutReassuranceBanner variant="professionnel" />
+                  <CheckoutReassuranceBanner
+                    variant="professionnel"
+                    centered={embedded}
+                  />
                 <div className={orderTunnelStepNavClass(embedded)}>
                   <OrderTunnelHelpPhone />
                     <Button
@@ -2290,8 +2298,15 @@ export function OrderWidget({
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: prefersReducedMotion ? 0 : -20 }}
               transition={t}
-              className="space-y-4"
+              className={cn(
+                "space-y-4",
+                embedded && "mx-auto w-full max-w-md"
+              )}
             >
+              {(() => {
+                const recapCentered = audience === "particulier" || embedded
+                return (
+                  <>
               {audience === "particulier" ? (
                 <div className="mx-auto max-w-md space-y-2 pb-0.5 text-center">
                   <p className="text-[16px] font-semibold leading-snug text-brand-navy sm:text-[17px]">
@@ -2303,44 +2318,56 @@ export function OrderWidget({
                   </p>
                 </div>
               ) : (
-                <p className={ORDER_SECTION_LABEL}>Vérifiez votre demande</p>
+                <p
+                  className={cn(
+                    ORDER_SECTION_LABEL,
+                    recapCentered && "text-center"
+                  )}
+                >
+                  Vérifiez votre demande
+                </p>
               )}
 
               {audience === "professionnel" ? (
                 <section
-        className={cn(
-                    embedded ? ORDER_TUNNEL_CARD : "rounded-2xl border border-primary/10 bg-white/95",
-                    "px-4 py-3"
+                  className={cn(
+                    ORDER_RECAP_SECTION(embedded),
+                    recapCentered && "text-center"
                   )}
                 >
-                  <div className="mb-1.5 flex items-center justify-between gap-2">
-                    <h3 className={ORDER_RECAP_CARD_TITLE}>Entreprise</h3>
-                    <button
-                      type="button"
-                      className="text-[11px] font-medium text-primary/70 hover:text-primary hover:underline"
-                      onClick={() => setStep(recapContactStep(audience))}
-                    >
-                      Modifier
-                    </button>
-                  </div>
-                  <ul className="space-y-1.5 text-sm">
-                    <li>
-                      <span className="text-muted-foreground">Société : </span>
-                      <span className="font-medium text-brand-navy">{companyName.trim()}</span>
-                    </li>
-                    <li>
-                      <span className="text-muted-foreground">Contact : </span>
-                      <span className="font-medium text-brand-navy">{proContactName.trim()}</span>
-                    </li>
-                    <li className="text-brand-navy">
-                      {formatContactPhoneDisplay(contactPhone)}
-                    </li>
-                    <li className="text-brand-navy">{contactEmail.trim()}</li>
+                  <OrderRecapCardHead
+                    centered={recapCentered}
+                    title="Entreprise"
+                    actionLabel="Modifier"
+                    onAction={() => setStep(recapContactStep(audience))}
+                  />
+                  <ul className={cn("space-y-3.5", recapCentered && "mx-auto w-full max-w-sm")}>
+                    <OrderRecapField
+                      centered={recapCentered}
+                      label="Société"
+                      value={companyName.trim()}
+                    />
+                    <OrderRecapField
+                      centered={recapCentered}
+                      label="Contact"
+                      value={proContactName.trim()}
+                    />
+                    <OrderRecapField
+                      centered={recapCentered}
+                      label="Téléphone"
+                      value={formatContactPhoneDisplay(contactPhone)}
+                    />
+                    <OrderRecapField
+                      centered={recapCentered}
+                      label="E-mail"
+                      value={contactEmail.trim()}
+                    />
                     {siret.replace(/\s/g, "") ? (
-                      <li>
-                        <span className="text-muted-foreground">SIRET : </span>
-                        <span className="font-medium text-brand-navy">{siret.trim()}</span>
-                      </li>
+                      <OrderRecapField
+                        centered={recapCentered}
+                        label="SIRET"
+                        value={siret.trim()}
+                      />
                     ) : null}
                   </ul>
                 </section>
@@ -2348,7 +2375,7 @@ export function OrderWidget({
 
               <section className={ORDER_RECAP_SECTION(embedded)}>
                 <OrderRecapCardHead
-                  centered={audience === "particulier"}
+                  centered={recapCentered}
                   title={audience === "professionnel" ? "Demande" : "La benne choisie"}
                   actionLabel={audience === "particulier" ? "Modifier la benne" : "Modifier"}
                   onAction={() => setStep("forfait")}
@@ -2356,7 +2383,7 @@ export function OrderWidget({
                 <div
           className={cn(
                     "flex gap-3.5",
-                    audience === "particulier"
+                    recapCentered
                       ? "flex-col items-center text-center"
                       : "items-center"
                   )}
@@ -2370,7 +2397,12 @@ export function OrderWidget({
                       sizes="64px"
                     />
                   </div>
-                  <div className="min-w-0 flex-1">
+                  <div
+                    className={cn(
+                      "min-w-0",
+                      recapCentered ? "w-full max-w-sm" : "flex-1"
+                    )}
+                  >
                     <p className="text-[15px] font-medium leading-snug text-brand-navy">
                       {prestation.label}
                     </p>
@@ -2385,7 +2417,7 @@ export function OrderWidget({
 
               <section className={ORDER_RECAP_SECTION(embedded)}>
                 <OrderRecapCardHead
-                  centered={audience === "particulier"}
+                  centered={recapCentered}
                   title={
                     audience === "particulier" ? "Livraison et enlèvement" : "Livraison"
                   }
@@ -2427,52 +2459,48 @@ export function OrderWidget({
                     ) : null}
                   </ul>
                 ) : (
-                  <ul className="space-y-1.5 text-sm">
-                    <li>
-                      <span className="text-muted-foreground">Adresse : </span>
-                      <span className="font-medium text-brand-navy">{selectedAddress.label}</span>
-                    </li>
+                  <ul
+                    className={cn(
+                      "space-y-3.5",
+                      recapCentered && "mx-auto w-full max-w-sm"
+                    )}
+                  >
+                    <OrderRecapField
+                      centered={recapCentered}
+                      label="Adresse"
+                      value={selectedAddress.label}
+                    />
                     {family ? (
-                      <li>
-                        <span className="text-muted-foreground">Déchets : </span>
-                        <span className="font-medium text-brand-navy">
-                          {FAMILY_LABELS[family].title}
-                        </span>
-                      </li>
+                      <OrderRecapField
+                        centered={recapCentered}
+                        label="Déchets"
+                        value={FAMILY_LABELS[family].title}
+                      />
                     ) : null}
-                    <li>
-                      <span className="text-muted-foreground">Livraison : </span>
-                      <span className="font-medium text-brand-navy">
-                        {formatOrderDatePicker(deliveryDate)}
-                      </span>
-                    </li>
+                    <OrderRecapField
+                      centered={recapCentered}
+                      label="Livraison"
+                      value={formatOrderDatePicker(deliveryDate)}
+                    />
                     {pickupDate ? (
-                      <li>
-                        <span className="text-muted-foreground">Enlèvement : </span>
-                        <span className="font-medium text-brand-navy">
-                          {formatOrderDatePicker(pickupDate)}
-                        </span>
-                      </li>
+                      <OrderRecapField
+                        centered={recapCentered}
+                        label="Enlèvement"
+                        value={formatOrderDatePicker(pickupDate)}
+                      />
                     ) : null}
                   </ul>
                 )}
-                {audience === "particulier" ? (
-                  <button
-                    type="button"
-                    className={cn("mx-auto mt-3 block", ORDER_RECAP_MODIFY_BTN)}
-                    onClick={() => setStep(recapDatesStep(audience))}
-                  >
-                    Modifier les dates
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    className="mt-1.5 text-[12px] font-medium text-primary underline-offset-2 hover:text-primary hover:underline"
-                    onClick={() => setStep(recapDatesStep(audience))}
-                  >
-                    Modifier les dates
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className={cn(
+                    recapCentered ? "mx-auto mt-3 block" : "mt-1.5",
+                    ORDER_RECAP_MODIFY_BTN
+                  )}
+                  onClick={() => setStep(recapDatesStep(audience))}
+                >
+                  Modifier les dates
+                </button>
               </section>
 
               {audience === "particulier" ? (
@@ -2603,6 +2631,9 @@ export function OrderWidget({
                   </div>
                 </div>
               )}
+                  </>
+                )
+              })()}
             </motion.div>
           )}
         </AnimatePresence>

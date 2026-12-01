@@ -17,6 +17,8 @@ export type CheckoutReassuranceVariant = "particulier" | "professionnel"
 type CheckoutReassuranceBannerProps = {
   variant: CheckoutReassuranceVariant
   className?: string
+  /** Tunnel modale : icône et titres centrés. */
+  centered?: boolean
 }
 
 const ICON_STROKE = 1.75
@@ -38,12 +40,19 @@ function TruckBadge({ className }: { className?: string }) {
 function MiddleItem({
   icon,
   children,
+  centered,
 }: {
   icon: ReactNode
   children: ReactNode
+  centered?: boolean
 }) {
   return (
-    <span className="inline-flex min-w-0 max-w-full items-center gap-2 text-[13px] font-semibold leading-snug text-[#1a2e22] sm:text-[14px]">
+    <span
+      className={cn(
+        "inline-flex min-w-0 max-w-full gap-2 text-[13px] font-semibold leading-snug text-[#1a2e22] sm:text-[14px]",
+        centered ? "flex-col items-center text-center" : "items-center"
+      )}
+    >
       <span className="shrink-0 text-[#35A238]">{icon}</span>
       <span className="min-w-0 text-pretty">{children}</span>
     </span>
@@ -75,6 +84,7 @@ function PhoneRow({ className }: { className?: string }) {
 export function CheckoutReassuranceBanner({
   variant,
   className,
+  centered = false,
 }: CheckoutReassuranceBannerProps) {
   const isParticulier = variant === "particulier"
 
@@ -82,13 +92,19 @@ export function CheckoutReassuranceBanner({
     <aside
       className={cn(
         "w-full overflow-hidden rounded-2xl border border-[#c5cfc9] bg-white font-sans shadow-[0_1px_2px_rgb(14_32_16/0.04)]",
+        centered && "text-center",
         className
       )}
       aria-label="Réassurance CORE Environnement"
     >
-      <div className="flex items-start gap-3 bg-[#E9F1EC] px-3 py-3 sm:gap-3.5 sm:px-4 sm:py-3.5">
-        <TruckBadge />
-        <div className="min-w-0 flex-1 pt-0.5">
+      <div
+        className={cn(
+          "flex gap-3 bg-[#E9F1EC] px-3 py-3 sm:gap-3.5 sm:px-4 sm:py-3.5",
+          centered ? "flex-col items-center text-center" : "items-start"
+        )}
+      >
+        <TruckBadge className={centered ? "mx-auto" : undefined} />
+        <div className={cn("min-w-0 pt-0.5", centered ? "w-full max-w-sm" : "flex-1")}>
           <p className="text-[15px] font-bold leading-snug text-[#142018] sm:text-[16px]">
             {isParticulier
               ? "Livraison et enlèvement inclus"
@@ -102,30 +118,53 @@ export function CheckoutReassuranceBanner({
         </div>
       </div>
 
-      <div className="flex flex-col items-stretch gap-2.5 bg-white px-3 py-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-3 sm:gap-y-2 sm:px-4 sm:py-3">
+      <div
+        className={cn(
+          "flex flex-col gap-2.5 bg-white px-3 py-2.5 sm:px-4 sm:py-3",
+          centered
+            ? "items-center justify-center"
+            : "items-stretch sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-x-3 sm:gap-y-2"
+        )}
+      >
         {isParticulier ? (
           <>
-            <MiddleItem icon={<Receipt className="size-[18px]" strokeWidth={ICON_STROKE} />}>
+            <MiddleItem
+              centered={centered}
+              icon={<Receipt className="size-[18px]" strokeWidth={ICON_STROKE} />}
+            >
               Montant TTC affiché
             </MiddleItem>
-            <span
-              className="hidden h-4 w-px shrink-0 bg-[#c5cfc9] sm:inline"
-              aria-hidden
-            />
-            <MiddleItem icon={<Mail className="size-[18px]" strokeWidth={ICON_STROKE} />}>
+            {!centered ? (
+              <span
+                className="hidden h-4 w-px shrink-0 bg-[#c5cfc9] sm:inline"
+                aria-hidden
+              />
+            ) : null}
+            <MiddleItem
+              centered={centered}
+              icon={<Mail className="size-[18px]" strokeWidth={ICON_STROKE} />}
+            >
               Confirmation par e-mail
             </MiddleItem>
           </>
         ) : (
           <>
-            <MiddleItem icon={<MapPin className="size-[18px]" strokeWidth={ICON_STROKE} />}>
+            <MiddleItem
+              centered={centered}
+              icon={<MapPin className="size-[18px]" strokeWidth={ICON_STROKE} />}
+            >
               Livraison sur place
             </MiddleItem>
-            <span
-              className="hidden h-4 w-px shrink-0 bg-[#c5cfc9] sm:inline"
-              aria-hidden
-            />
-            <MiddleItem icon={<Recycle className="size-[18px]" strokeWidth={ICON_STROKE} />}>
+            {!centered ? (
+              <span
+                className="hidden h-4 w-px shrink-0 bg-[#c5cfc9] sm:inline"
+                aria-hidden
+              />
+            ) : null}
+            <MiddleItem
+              centered={centered}
+              icon={<Recycle className="size-[18px]" strokeWidth={ICON_STROKE} />}
+            >
               Traitement en centre agréé
             </MiddleItem>
           </>

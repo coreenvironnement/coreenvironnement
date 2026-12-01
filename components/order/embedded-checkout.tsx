@@ -518,7 +518,7 @@ function CheckoutFields({
       ) : null}
 
       {reassuranceVariant === "professionnel" ? (
-        <CheckoutReassuranceBanner variant="professionnel" />
+        <CheckoutReassuranceBanner variant="professionnel" centered />
       ) : null}
 
       <div

@@ -81,7 +81,10 @@ export function resolvePhoneNationalFieldInput(
 
   return {
     dial: currentDial,
-    national: trimmed,
+    national:
+      currentDial === "33"
+        ? formatNationalForDisplay(currentDial, trimmed)
+        : trimmed,
   }
 }
 
@@ -125,19 +128,41 @@ export function parseContactPhone(value: string): ParsedContactPhone {
     }
   }
 
+  const intlGuess = parseDialFromDigits(digits)
+  if (intlGuess && digits.length > intlGuess.dial.length + 5) {
+    const national = nationalDigitsForStorage(intlGuess.dial, intlGuess.national)
+    return {
+      dial: intlGuess.dial,
+      national: formatNationalForDisplay(intlGuess.dial, national),
+    }
+  }
+
   return {
     dial: DEFAULT_CALLING_DIAL,
-    national: digits,
+    national: formatNationalForDisplay(DEFAULT_CALLING_DIAL, digits),
   }
 }
 
-export function formatNationalForDisplay(dial: string, nationalDigits: string): string {
-  if (dial === "33" && nationalDigits.length > 0 && !nationalDigits.startsWith("0")) {
-    if (nationalDigits.length <= 9) {
-      return `0${nationalDigits}`
-    }
+/** Affichage national FR : toujours un 0 initial + paires (ex. 06 12 34 56 78). */
+function formatFrenchNationalSpaced(digitsWithLeadingZero: string): string {
+  const d = phoneDigitsOnly(digitsWithLeadingZero).slice(0, 10)
+  if (!d.length) return ""
+  if (d.length <= 2) return d
+  const parts = [d.slice(0, 2)]
+  for (let i = 2; i < d.length; i += 2) {
+    parts.push(d.slice(i, i + 2))
   }
-  return nationalDigits
+  return parts.join(" ")
+}
+
+export function formatNationalForDisplay(dial: string, nationalInput: string): string {
+  if (dial !== "33") return nationalInput
+
+  const d = phoneDigitsOnly(nationalInput)
+  if (!d.length) return ""
+
+  const withLeadingZero = d.startsWith("0") ? d.slice(0, 10) : `0${d}`.slice(0, 10)
+  return formatFrenchNationalSpaced(withLeadingZero)
 }
 
 export function isValidContactPhone(value: string): boolean {

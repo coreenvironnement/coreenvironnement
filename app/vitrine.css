@@ -101,6 +101,21 @@
   }
 
   /* Accueil particulier — desktop : contenu lisible centré (hors hero plein écran) */
+  @media (min-width: 1280px) {
+    .vitrine-root.vitrine--particulier-home-desktop-centered #temoignages .container-x {
+      @apply max-w-7xl;
+    }
+
+    .vitrine-root .particulier-testimonials-grid article blockquote {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .vitrine-root .particulier-testimonials-grid article footer p:last-child {
+      font-size: 0.6875rem;
+    }
+  }
+
   @media (min-width: 1024px) {
     .vitrine-root.vitrine--particulier-home-desktop-centered .vitrine-particulier-idf-communes .container-x {
       @apply mx-auto max-w-5xl text-center;
@@ -133,6 +148,14 @@
 
     .vitrine-root.vitrine--particulier-home-desktop-centered #temoignages .container-x {
       @apply max-w-5xl;
+    }
+
+    .vitrine-root.vitrine--particulier-home-desktop-centered #temoignages .particulier-testimonials-grid {
+      align-items: stretch;
+    }
+
+    .vitrine-root.vitrine--particulier-home-desktop-centered #temoignages .particulier-testimonials-grid article {
+      height: 100%;
     }
 
     .vitrine-root.vitrine--particulier-home-desktop-centered #conseils .cp-acces-encart__details {

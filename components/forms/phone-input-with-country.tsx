@@ -11,6 +11,7 @@ import {
 } from "@/lib/phone/calling-codes"
 import {
   buildInternationalPhone,
+  formatNationalForDisplay,
   inputLooksLikeInternational,
   parseContactPhone,
   resolvePhoneNationalFieldInput,
@@ -107,7 +108,11 @@ export function PhoneInputWithCountry({
     const internationalPaste = inputLooksLikeInternational(next, dial)
     const resolved = resolvePhoneNationalFieldInput(next, dial)
     setDial(resolved.dial)
-    setNational(resolved.national)
+    setNational(
+      resolved.dial === "33"
+        ? formatNationalForDisplay(resolved.dial, resolved.national)
+        : resolved.national
+    )
     const built = buildInternationalPhone(resolved.dial, resolved.national)
     emit(resolved.dial, resolved.national)
     if (internationalPaste && onInternationalInput) {

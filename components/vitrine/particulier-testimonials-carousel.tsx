@@ -41,7 +41,7 @@ export function TestimonialCardParticulierVitrine({
     <article
       className={cn(
         "flex flex-col items-center rounded-2xl border border-brand-green/14 bg-brand-warm-field p-4 text-center shadow-[var(--shadow-vitrine-soft)] sm:p-5",
-        mobileCarousel ? "h-auto w-full" : "w-full sm:min-w-0"
+        mobileCarousel ? "h-auto w-full" : "h-full w-full sm:min-w-0"
       )}
       style={{ animationDelay: `${i * 40}ms` }}
     >
@@ -188,7 +188,7 @@ export function ParticulierTestimonialsCarousel({ items }: Props) {
         ) : null}
       </div>
 
-      <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3">
+      <div className="particulier-testimonials-grid hidden gap-4 sm:grid sm:grid-cols-2 sm:items-stretch lg:grid-cols-3 xl:grid-cols-6 xl:gap-3">
         {items.map((t, i) => (
           <TestimonialCardParticulierVitrine key={t.id} t={t} i={i} />
         ))}

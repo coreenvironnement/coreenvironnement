@@ -38,7 +38,10 @@ for (const c of cases) {
 }
 
 const frPaste = resolvePhoneNationalFieldInput("+33612345678", "33")
-assert(frPaste.dial === "33" && frPaste.national === "0612345678", "resolve +33 autofill FR")
+assert(
+  frPaste.dial === "33" && frPaste.national === "06 12 34 56 78",
+  "resolve +33 autofill FR"
+)
 
 const frPasteDup = resolvePhoneNationalFieldInput("33612345678", "33")
 assert(
@@ -50,7 +53,10 @@ const beSwitch = resolvePhoneNationalFieldInput("+32470123456", "33")
 assert(beSwitch.dial === "32", "resolve bascule BE")
 
 const partial = resolvePhoneNationalFieldInput("612", "33")
-assert(partial.dial === "33" && partial.national === "612", "saisie partielle inchangée")
+assert(
+  partial.dial === "33" && partial.national === "06 12",
+  "saisie partielle avec 0 affiché"
+)
 
 assert(
   normalizeContactPhoneForStorage("+33 6 12 34 56 78") === "+33612345678",
@@ -69,6 +75,13 @@ for (const prefix of frPrefixes) {
 
 const fr07mid = resolvePhoneNationalFieldInput("07", "33")
 assert(fr07mid.dial === "33" && fr07mid.national === "07", "saisie 07 nationale")
+
+const frPasteE164Display = parseContactPhone("+336504752114")
+assert(
+  frPasteE164Display.national.startsWith("06") &&
+    frPasteE164Display.national.includes(" "),
+  "E.164 → affichage 06 … espacé"
+)
 
 const frDisplayPartial = parseContactPhone("+337")
 assert(frDisplayPartial.dial === "33" && frDisplayPartial.national === "07", "affichage 07 partiel")
