@@ -83,7 +83,7 @@ function resolvePhase(
 ): "location" | "waste" | "volume" {
   if (intentStart === "estimator") {
     if (!draft.selectedAddress) return "location"
-    return draft.particulierWasteId ? "volume" : "waste"
+    return "waste"
   }
   if (intentStart === "waste") return "waste"
   if (intentStart === "location") return "location"

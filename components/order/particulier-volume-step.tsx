@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import Image from "next/image"
-import { ArrowLeft, ChevronRight, Info, Pencil } from "lucide-react"
+import { ArrowLeft, Info, Pencil } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { OrderTunnelContinueButton } from "@/components/order/order-tunnel-continue-button"
@@ -29,7 +29,6 @@ import { LoaderCore } from "@/components/ui/loader-core"
 import { VolumeEstimatorMeasureLottie } from "@/components/order/volume-estimator-measure-lottie"
 
 type View =
-  | "choice"
   | "known"
   | "estimator-mode"
   | "estimator-form"
@@ -37,16 +36,6 @@ type View =
   | "result"
 
 type EstimatorMode = "regular" | "irregular" | "bags"
-
-const VOLUME_INTENT_KNOWN = {
-  src: SITE_IMAGES.tunnel.benneGravatsVue,
-  alt: "Benne de location verte - choisir directement la capacité en m³",
-} as const
-
-const VOLUME_INTENT_GUIDE = {
-  src: SITE_IMAGES.tunnel.ampouleVolume,
-  alt: "Illustration pour l’estimation guidée du volume de benne",
-} as const
 
 const VOLUME_RESULT_PHONE = {
   src: SITE_IMAGES.tunnel.telephoneVolume,
@@ -262,47 +251,6 @@ function VolumeDisclaimer({ className }: { className?: string }) {
   )
 }
 
-function VolumeIntentChoiceCard({
-  title,
-  description,
-  imageSrc,
-  imageAlt,
-  onClick,
-}: {
-  title: string
-  description: string
-  imageSrc: string
-  imageAlt: string
-  onClick: () => void
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="order-tunnel-volume-intent-card"
-    >
-      <span className="order-tunnel-volume-intent-card__icon">
-        <Image
-          src={imageSrc}
-          alt={imageAlt}
-          width={56}
-          height={56}
-          className="size-full object-contain"
-        />
-      </span>
-      <span className="order-tunnel-volume-intent-card__body">
-        <span className="order-tunnel-volume-intent-card__title">{title}</span>
-        <span className="order-tunnel-volume-intent-card__desc">{description}</span>
-      </span>
-      <ChevronRight
-        className="order-tunnel-volume-intent-card__arrow shrink-0 text-brand-green"
-        strokeWidth={2.25}
-        aria-hidden
-      />
-    </button>
-  )
-}
-
 function DimField({
   label,
   value,
@@ -385,7 +333,7 @@ export function ParticulierVolumeStep({
 }: ParticulierVolumeStepProps) {
   const isPro = audience === "professionnel"
   const volumes = useMemo(() => availableVolumesForFamily(family), [family])
-  const [view, setView] = useState<View>(estimateOnly ? "estimator-mode" : "choice")
+  const [view, setView] = useState<View>(estimateOnly ? "estimator-mode" : "known")
   const [estimatorMode, setEstimatorMode] = useState<EstimatorMode>("regular")
   const [length, setLength] = useState("")
   const [width, setWidth] = useState("")
@@ -451,12 +399,8 @@ export function ParticulierVolumeStep({
   }, [result])
 
   const headerBack = () => {
-    if (view === "choice") {
-      onBackToWaste()
-      return
-    }
     if (view === "known") {
-      setView("choice")
+      onBackToWaste()
       setKnownPick(null)
       return
     }
@@ -471,12 +415,12 @@ export function ParticulierVolumeStep({
         return
       }
       resetEstimatorInputs()
-      setView("choice")
+      setView("known")
       return
     }
     if (view === "result") {
       resetEstimatorInputs()
-      setView(estimateOnly ? "estimator-mode" : "choice")
+      setView(estimateOnly ? "estimator-mode" : "known")
       return
     }
     if (view === "estimator-form") {
@@ -490,21 +434,18 @@ export function ParticulierVolumeStep({
   }
 
   const title =
-    view === "choice"
-      ? "Quelle benne vous faut-il ?"
-      : view === "known"
-        ? "Choisissez votre volume"
-        : view === "estimator-mode"
-          ? "À quoi ressemblent vos déchets ?"
-          : view === "estimator-form"
-            ? estimatorMode === "bags"
-              ? "Combien de sacs ?"
-              : "Vos mesures (en mètres)"
-            : view === "result"
-              ? "Votre volume"
-              : ""
+    view === "known"
+      ? "Choisissez votre volume"
+      : view === "estimator-mode"
+        ? "À quoi ressemblent vos déchets ?"
+        : view === "estimator-form"
+          ? estimatorMode === "bags"
+            ? "Combien de sacs ?"
+            : "Vos mesures (en mètres)"
+          : view === "result"
+            ? "Votre volume"
+            : ""
 
-  const isVolumeIntentChoice = view === "choice" && !estimateOnly
   const stepEnter = embedded ? { opacity: 0 } : { opacity: 0, y: 8 }
   const stepExit = embedded ? { opacity: 0 } : { opacity: 0, y: -6 }
 
@@ -519,10 +460,7 @@ export function ParticulierVolumeStep({
         className={cn(
           embedded
             ? "order-tunnel-step__stack flex min-h-0 flex-1 flex-col gap-4"
-            : "space-y-4",
-          embedded &&
-            isVolumeIntentChoice &&
-            "order-tunnel-volume-intent-choice order-tunnel-volume-intent-choice--embedded"
+            : "space-y-4"
         )}
       >
       <div className="flex items-start gap-2.5">
@@ -538,11 +476,6 @@ export function ParticulierVolumeStep({
           <h3 className="text-[17px] font-bold leading-snug text-brand-navy sm:text-[18px]">
             {title}
           </h3>
-          {isVolumeIntentChoice ? (
-            <p className="mt-1 text-[12px] leading-snug text-brand-muted sm:text-[13px]">
-              Choisissez directement ou laissez-vous guider.
-            </p>
-          ) : null}
         </div>
       </div>
 
@@ -550,33 +483,6 @@ export function ParticulierVolumeStep({
       {view === "result" ? <VolumeDisclaimer /> : null}
 
       <AnimatePresence mode={embedded ? "sync" : "wait"}>
-        {view === "choice" ? (
-          <div
-            key="choice"
-            className="order-tunnel-volume-intent-choice__cards"
-            role="group"
-            aria-label="Comment choisir votre benne"
-          >
-            <VolumeIntentChoiceCard
-              title="Je choisis ma benne"
-              description="Je connais déjà la taille dont j’ai besoin."
-              imageSrc={VOLUME_INTENT_KNOWN.src}
-              imageAlt={VOLUME_INTENT_KNOWN.alt}
-              onClick={() => setView("known")}
-            />
-            <VolumeIntentChoiceCard
-              title="Aidez-moi à choisir"
-              description="On vous aide à estimer le volume adapté."
-              imageSrc={VOLUME_INTENT_GUIDE.src}
-              imageAlt={VOLUME_INTENT_GUIDE.alt}
-              onClick={() => {
-                resetEstimatorInputs()
-                setView("estimator-mode")
-              }}
-            />
-          </div>
-        ) : null}
-
         {view === "known" ? (
           <motion.div
             key="known"
@@ -605,6 +511,18 @@ export function ParticulierVolumeStep({
                 />
               ))}
             </div>
+            {!estimateOnly ? (
+              <button
+                type="button"
+                className="text-left text-[13px] font-medium text-brand-green underline-offset-2 hover:text-[#19752B] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/40 focus-visible:ring-offset-2"
+                onClick={() => {
+                  resetEstimatorInputs()
+                  setView("estimator-mode")
+                }}
+              >
+                Je ne connais pas la taille — aidez-moi à estimer
+              </button>
+            ) : null}
           </motion.div>
         ) : null}
 
@@ -819,18 +737,6 @@ export function ParticulierVolumeStep({
                 : "Continuer vers le choix de benne"}
           </OrderTunnelContinueButton>
         </div>
-      ) : null}
-
-      {isVolumeIntentChoice ? (
-        <p className="order-tunnel-volume-intent-choice__footer text-center text-[13px] leading-snug text-brand-muted">
-          Une question ? Appelez-nous au{" "}
-          <a
-            href={SITE_PHONE_HREF}
-            className="font-semibold text-brand-green hover:text-[#19752B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35A238]/45 focus-visible:ring-offset-2"
-          >
-            {SITE_PHONE_DISPLAY}
-          </a>
-        </p>
       ) : null}
       </div>
     </div>

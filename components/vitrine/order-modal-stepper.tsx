@@ -1,4 +1,6 @@
-import { Fragment } from "react"
+"use client"
+
+import { Fragment, useEffect, useRef } from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -12,44 +14,34 @@ import {
 type OrderModalStepperProps = {
   stepIndex: number
   audience?: "particulier" | "professionnel"
-  /** Étape « Quelle benne » : barre de progression compacte (sans 5 tuiles). */
-  compact?: boolean
 }
 
 export function OrderModalStepper({
   stepIndex,
   audience = "particulier",
-  compact = false,
 }: OrderModalStepperProps) {
   const steps = getOrderTunnelSteps(audience)
   const current = steps[stepIndex]
-  const progress = ((stepIndex + 1) / steps.length) * 100
+  const activeCellRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    activeCellRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "nearest",
+      inline: "center",
+    })
+  }, [stepIndex])
 
   return (
     <div
       className="order-tunnel-stepper min-w-0"
       aria-label={`Étape ${stepIndex + 1} sur ${steps.length} : ${current?.label}`}
     >
-      <div className={cn(compact ? "block" : "md:hidden")}>
-        <p className="text-center text-[12px] font-medium leading-snug text-brand-navy">
-          Étape {stepIndex + 1} sur {steps.length} · {current?.label}
-        </p>
-        <div
-          className="mx-auto mt-2 h-1.5 w-full max-w-xs overflow-hidden rounded-full bg-brand-green/12"
-          role="progressbar"
-          aria-valuenow={stepIndex + 1}
-          aria-valuemin={1}
-          aria-valuemax={steps.length}
-          aria-label={`Étape ${stepIndex + 1} sur ${steps.length}`}
-        >
-          <div
-            className="h-full rounded-full bg-brand-green transition-[width] duration-300 ease-out"
-            style={{ width: `${progress}%` }}
-          />
-        </div>
-      </div>
+      <p className="order-tunnel-stepper__eyebrow text-center text-[12px] font-medium leading-snug text-brand-navy md:sr-only">
+        Étape {stepIndex + 1} sur {steps.length} · {current?.label}
+      </p>
 
-      <div className={cn(compact ? "hidden" : "hidden md:block")}>
+      <div className="order-tunnel-stepper__scroll mt-2 min-w-0 md:mt-2.5">
         <div className="order-tunnel-stepper__track flex w-full min-w-0 items-start">
           {steps.map((step, index) => {
             const active = index === stepIndex
@@ -68,8 +60,9 @@ export function OrderModalStepper({
                   />
                 ) : null}
                 <div
+                  ref={active ? activeCellRef : undefined}
                   className={cn(
-                    "order-tunnel-stepper__cell flex shrink-0 flex-col items-center",
+                    "order-tunnel-stepper__cell flex min-w-0 flex-1 flex-col items-center",
                     active && "order-tunnel-stepper__cell--active"
                   )}
                 >
@@ -92,8 +85,9 @@ export function OrderModalStepper({
                   </span>
                   <p
                     className={cn(
-                      "order-tunnel-stepper__label mt-1.5 max-w-[5.75rem] text-center text-[10px] leading-tight sm:max-w-[6.25rem] sm:text-[11px]",
+                      "order-tunnel-stepper__label mt-1 max-w-[4.5rem] text-center text-[9px] leading-tight sm:max-w-[5.25rem] sm:text-[10px] md:mt-1.5 md:max-w-[5.75rem] md:text-[11px]",
                       "whitespace-nowrap",
+                      "max-md:sr-only",
                       active
                         ? "font-semibold text-brand-navy"
                         : done

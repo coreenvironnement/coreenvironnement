@@ -294,13 +294,13 @@ export function VitrineHeader({ forceSolid = false }: { forceSolid?: boolean }) 
               </Link>
             </nav>
 
-            <div className="hidden items-center gap-2 lg:flex">
+            <div className="relative z-[2] hidden shrink-0 items-center md:flex">
               <VitrineAccountLinks solid={solid} variant="desktop" />
             </div>
 
             <div
               aria-hidden
-              className={cn("shrink-0 lg:hidden", MOBILE_HEADER_TOUCH_WIDTH_CLASS)}
+              className={cn("shrink-0 md:hidden", MOBILE_HEADER_TOUCH_WIDTH_CLASS)}
             />
           </div>
         </div>

@@ -38,7 +38,9 @@ function resolveMonCompteHref(ctx: VitrineNavContext): string {
   return "/espace/commandes"
 }
 
-const DESKTOP_MON_COMPTE_BTN_CLASS = "btn btn-sm min-h-11"
+/** Icône seule (tablette + desktop) : même gabarit que le burger, cercle discret. */
+const HEADER_ACCOUNT_ICON_CLASS =
+  "inline-flex size-[calc(2.75rem*0.95)] shrink-0 items-center justify-center rounded-full border transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 focus-visible:ring-offset-transparent"
 
 type VitrineAccountLinksProps = {
   solid: boolean
@@ -137,18 +139,23 @@ export function VitrineAccountLinks({
   }
 
   const monCompteHref = navCtx ? resolveMonCompteHref(navCtx) : LOGIN_HREF
+  const accountLabel =
+    navCtx?.isAdmin ? "Administration" : navCtx?.isLoggedIn ? "Mon espace" : "Connexion"
 
   return (
     <Link
       href={monCompteHref}
       prefetch={false}
+      aria-label={accountLabel}
+      title={accountLabel}
       className={cn(
-        DESKTOP_MON_COMPTE_BTN_CLASS,
-        solid ? "btn-ghost-dark" : "btn-ghost-light"
+        HEADER_ACCOUNT_ICON_CLASS,
+        solid
+          ? "border-brand-navy/12 bg-transparent text-brand-navy/70 hover:border-brand-navy/22 hover:bg-brand-navy/[0.04] hover:text-brand-navy"
+          : "border-white/20 bg-white/[0.06] text-white/90 backdrop-blur-md hover:border-white/35 hover:bg-white/[0.12] hover:text-white"
       )}
     >
-      <HugeiconsIcon icon={UserIcon} size={16} strokeWidth={VITRINE_ICON_STROKE} />
-      Mon compte
+      <HugeiconsIcon icon={UserIcon} size={18} strokeWidth={VITRINE_ICON_STROKE} />
     </Link>
   )
 }

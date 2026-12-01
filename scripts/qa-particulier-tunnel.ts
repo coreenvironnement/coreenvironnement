@@ -2,7 +2,10 @@ import {
   getOrderTunnelSteps,
   type OrderTunnelStepId,
 } from "../lib/order/tunnel-steps"
-import { isValidDeliveryDate, minDeliveryDateISO } from "../lib/order/delivery-dates"
+import {
+  isValidDeliveryDate,
+  minSelectableDeliveryDateISO,
+} from "../lib/order/delivery-dates"
 import { PRESTATIONS, prestationById } from "../lib/prestations"
 import { isInvoiceAvailable } from "../lib/invoice/commande-invoice"
 import { buildDevisPdfBytes } from "../lib/documents/devis-pdf"
@@ -26,9 +29,9 @@ for (const id of expected) {
   }
 }
 
-const minDate = minDeliveryDateISO()
+const minDate = minSelectableDeliveryDateISO()
 if (!isValidDeliveryDate(minDate)) {
-  console.error("minDeliveryDateISO invalid")
+  console.error("minSelectableDeliveryDateISO invalid")
   ok = false
 }
 

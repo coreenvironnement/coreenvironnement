@@ -51,12 +51,13 @@ import {
   OrderConfirmingState,
   OrderSuccessScreen,
 } from "@/components/order/order-success-screen"
+import { ParticulierVolumeStep } from "@/components/order/particulier-volume-step"
 import { getOrderDemoSuccessScreenProps } from "@/lib/order/dev-order-demo"
+import { SITE_IMAGES } from "@/lib/media/site-images"
 import { OrderDateField } from "@/components/order/order-date-field"
 import { OrderTunnelDateBlock } from "@/components/order/order-tunnel-date-block"
 import { GravatsPropres8WasteDialog } from "@/components/order/gravats-propres-8-waste-dialog"
 import { OrderTunnelContinueButton } from "@/components/order/order-tunnel-continue-button"
-import { ParticulierVolumeStep } from "@/components/order/particulier-volume-step"
 import { ParticulierWastePicker } from "@/components/order/particulier-waste-picker"
 import {
   benneImageForVolume,
@@ -108,7 +109,7 @@ import {
   DELIVERY_DATE_INVALID_MESSAGE,
   isValidDeliveryDate,
   isValidPickupDate,
-  minDeliveryDateISO,
+  minSelectableDeliveryDateISO,
 } from "@/lib/order/delivery-dates"
 import {
   BENNE_VISUAL_BY_VOLUME,
@@ -283,8 +284,6 @@ type OrderWidgetProps = {
   onAudienceChange?: (audience: Audience) => void
   onClose?: () => void
   scrollContainerRef?: React.RefObject<HTMLElement | null>
-  onVolumeIntentChoiceActive?: (active: boolean) => void
-  onVolumeEstimatorAppearanceActive?: (active: boolean) => void
   onPostPaymentUiChange?: (active: boolean) => void
 }
 
@@ -298,8 +297,6 @@ export function OrderWidget({
   onAudienceChange,
   onClose,
   scrollContainerRef,
-  onVolumeIntentChoiceActive,
-  onVolumeEstimatorAppearanceActive,
   onPostPaymentUiChange,
 }: OrderWidgetProps) {
   const embedded = variant === "embedded"
@@ -358,7 +355,7 @@ export function OrderWidget({
   const [volumeHintOrigin, setVolumeHintOrigin] = useState<
     "estimated" | "chosen" | "unknown"
   >("unknown")
-  const [volumeStepView, setVolumeStepView] = useState<string>("choice")
+  const [forfaitVolumeHelp, setForfaitVolumeHelp] = useState(false)
   const [deliveryDate, setDeliveryDate] = useState("")
   const [pickupDate, setPickupDate] = useState("")
   const [selectedPrestationId, setSelectedPrestationId] = useState<
@@ -555,7 +552,7 @@ export function OrderWidget({
         : null,
     })
     setStep("recap")
-    setIntentPhase("volume")
+    setIntentPhase("waste")
     setAddressError(null)
     scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
   }
@@ -614,35 +611,14 @@ export function OrderWidget({
     setAfterLocationTarget("waste")
 
     if (resume === "forfait" && canLeaveIntentWaste) {
-      setStep("forfait")
-      scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
+      goToForfait()
       return
     }
     if (canLeaveIntentWaste) {
-      setIntentPhase("volume")
-      scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
+      goToForfait()
       return
     }
     setIntentPhase("waste")
-    scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
-  }
-
-  const goToIntentVolume = () => {
-    setAddressError(null)
-    if (audience === "particulier") {
-      if (!particulierWasteId) {
-        setAddressError("Choisissez ce que vous souhaitez jeter.")
-        return
-      }
-    } else if (!family) {
-      setAddressError("Choisissez un type de déchet dans la liste.")
-      return
-    }
-    if (family && isHazardousBenneFamily(family)) {
-      return
-    }
-    syncDraftFromWidget()
-    setIntentPhase("volume")
     scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
   }
 
@@ -679,6 +655,28 @@ export function OrderWidget({
       return
     }
     syncDraftFromWidget()
+
+    const resolvedPrestationId =
+      preselectVolumeM3 != null && family
+        ? (prestationIdForFamilyVolume(family, preselectVolumeM3) ??
+          selectedPrestationId)
+        : selectedPrestationId
+    const skipForfaitList =
+      audience === "particulier" &&
+      embedded &&
+      family &&
+      resolvedPrestationId &&
+      prestationById(resolvedPrestationId)?.family === family
+
+    if (skipForfaitList) {
+      if (resolvedPrestationId !== selectedPrestationId) {
+        setSelectedPrestationId(resolvedPrestationId)
+      }
+      setStep("infos-dates")
+      scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
+      return
+    }
+
     setStep("forfait")
     scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
   }
@@ -900,29 +898,9 @@ export function OrderWidget({
     onStepIndexChange?.(currentStepIdx)
   }, [currentStepIdx, onStepIndexChange, open])
 
-  const volumeIntentChoiceActive =
-    embedded &&
-    open &&
-    step === "intent" &&
-    intentPhase === "volume" &&
-    audience === "particulier" &&
-    volumeStepView === "choice"
-
-  const volumeEstimatorAppearanceActive =
-    embedded &&
-    open &&
-    step === "intent" &&
-    intentPhase === "volume" &&
-    audience === "particulier" &&
-    volumeStepView === "estimator-mode"
-
   useEffect(() => {
-    onVolumeIntentChoiceActive?.(volumeIntentChoiceActive)
-  }, [volumeIntentChoiceActive, onVolumeIntentChoiceActive])
-
-  useEffect(() => {
-    onVolumeEstimatorAppearanceActive?.(volumeEstimatorAppearanceActive)
-  }, [volumeEstimatorAppearanceActive, onVolumeEstimatorAppearanceActive])
+    if (step !== "forfait") setForfaitVolumeHelp(false)
+  }, [step])
 
   useEffect(() => {
     onAudienceChange?.(audience)
@@ -1095,8 +1073,14 @@ export function OrderWidget({
         draft.particulierWasteId
       ) {
         if (draft.selectedAddress) {
-          setStep("forfait")
-          setIntentPhase("volume")
+          const mapped = particulierWasteOptionById(draft.particulierWasteId)
+          const fam = mapped?.family ?? draft.family
+          const pid =
+            fam && draft.volumeHintM3 != null
+              ? prestationIdForFamilyVolume(fam, draft.volumeHintM3)
+              : null
+          setStep(pid ? "infos-dates" : "forfait")
+          setIntentPhase("waste")
         } else {
           setStep("intent")
           setAfterLocationTarget("forfait")
@@ -1105,7 +1089,7 @@ export function OrderWidget({
       } else {
         setStep("intent")
         const phase = resolveIntentPhase()
-        setIntentPhase(phase === "volume" ? "volume" : phase)
+        setIntentPhase(phase === "volume" ? "waste" : phase)
       }
     }
     modalWasOpen.current = open
@@ -1128,13 +1112,19 @@ export function OrderWidget({
 
     scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
 
-    const minDate = minDeliveryDateISO()
-    setDeliveryDate((current) => (current.length && current < minDate ? "" : current))
+    setDeliveryDate((current) =>
+      current.length && !isValidDeliveryDate(current) ? "" : current
+    )
     setPickupDate((current) => {
       if (!current.length) return current
       const deliveryMin =
-        deliveryDate.length && deliveryDate >= minDate ? deliveryDate : minDate
-      return current < deliveryMin ? "" : current
+        deliveryDate.length && isValidDeliveryDate(deliveryDate)
+          ? deliveryDate
+          : minSelectableDeliveryDateISO()
+      if (current < deliveryMin || !isValidPickupDate(deliveryDate || deliveryMin, current)) {
+        return ""
+      }
+      return current
     })
 
     const active = document.activeElement
@@ -1619,7 +1609,7 @@ export function OrderWidget({
                 {!embedded ? (
                   <div>
                     <OrderTunnelContinueButton
-                      onClick={goToIntentVolume}
+                      onClick={() => goToForfait()}
                       disabled={!canLeaveIntentWaste}
                     />
               </div>
@@ -1628,48 +1618,13 @@ export function OrderWidget({
               {embedded ? (
                 <div className={ORDER_TUNNEL_STEP_NAV}>
                   <OrderTunnelContinueButton
-                    onClick={goToIntentVolume}
+                    onClick={() => goToForfait()}
                     disabled={!canLeaveIntentWaste}
                   />
                 </div>
               ) : null}
             </motion.div>
           )}
-
-          {step === "intent" &&
-            intentPhase === "volume" &&
-            family &&
-            !isHazardousBenneFamily(family) &&
-            (audience === "particulier" ? particulierWasteId : true) ? (
-            <motion.div
-              key="intent-volume"
-              initial={{ opacity: 0, x: prefersReducedMotion ? 0 : 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: prefersReducedMotion ? 0 : -20 }}
-              transition={t}
-              className={cn(
-                embedded && "order-tunnel-step--fill"
-              )}
-            >
-              <ParticulierVolumeStep
-                embedded={embedded}
-                audience={audience}
-                family={family}
-                wasteId={
-                  audience === "particulier" ? particulierWasteId : null
-                }
-                addressPending={!zoneOk}
-                onViewChange={setVolumeStepView}
-                onBackToWaste={() => {
-                  setAddressError(null)
-                  setIntentPhase("waste")
-                }}
-                onContinue={(volumeM3, volumeOrigin) =>
-                  goToForfait(volumeM3, volumeOrigin)
-                }
-              />
-            </motion.div>
-          ) : null}
 
           {step === "forfait" && family && !isHazardousBenneFamily(family) && (
             <motion.div
@@ -1690,6 +1645,17 @@ export function OrderWidget({
                     : "min-w-0 space-y-3.5"
                 )}
               >
+              {!forfaitVolumeHelp ? (
+              embedded && audience === "particulier" && volumeHintM3 ? (
+                <p className="mx-auto max-w-md text-center text-[12px] leading-snug text-brand-muted">
+                  Volume suggéré :{" "}
+                  <span className="font-semibold tabular-nums text-brand-navy">
+                    {volumeHintM3} m³
+                  </span>
+                  {" · "}
+                  Vous pouvez sélectionner une autre benne.
+                </p>
+              ) : embedded && audience === "particulier" ? null : (
               <div
                 className={cn(
                   "min-w-0",
@@ -1706,40 +1672,28 @@ export function OrderWidget({
                     ? "Choisissez votre benne"
                     : "Choisissez votre forfait"}
                 </p>
-                {audience === "particulier" ? (
-                  <div
+                {audience === "particulier" && !embedded ? (
+                  <p
                     className={cn(
-                      "mt-2 rounded-xl border border-primary/12 bg-brand-warm-field/80 px-3 py-2 text-center",
-                      embedded && "mx-auto max-w-md"
+                      "mt-1.5 text-[11px] leading-snug text-muted-foreground",
+                      "mx-auto max-w-md text-center"
                     )}
                   >
-                    <p className="text-[12px] font-semibold leading-snug text-brand-navy">
-                      {particulierWasteId && family ? (
-                        tunnelForfaitIntroPhrase(family, particulierWasteId)
-                      ) : (
-                        "Comparez les offres"
-                      )}
-                      {volumeHintM3 ? (
-                        <>
-                          {" "}
-                          ·{" "}
-                          <span className="tabular-nums font-bold">
-                            {volumeHintM3} m³
-                          </span>{" "}
-                          {volumeHintOrigin === "estimated"
-                            ? "estimés"
-                            : volumeHintOrigin === "chosen"
-                              ? "choisis"
-                              : "indiqués"}
-                        </>
-                      ) : null}
-                    </p>
-                    <p className="mt-1 text-[11px] leading-snug text-brand-muted">
-                      Tarifs TTC et poids inclus par benne. Ne dépassez pas le
-                      bord - supplément à la tonne sur chaque offre.
-                </p>
-              </div>
-                ) : (
+                    {particulierWasteId && family
+                      ? tunnelForfaitIntroPhrase(family, particulierWasteId)
+                      : "Comparez les capacités disponibles pour votre déchet."}
+                    {volumeHintM3 ? (
+                      <>
+                        {" "}
+                        Volume indicatif :{" "}
+                        <strong className="tabular-nums text-brand-navy">
+                          {volumeHintM3} m³
+                        </strong>
+                        .
+                      </>
+                    ) : null}
+                  </p>
+                ) : audience === "professionnel" ? (
                   <p
                     className={cn(
                       "mt-1.5 text-[11px] leading-snug text-muted-foreground",
@@ -1758,8 +1712,10 @@ export function OrderWidget({
                       </>
                     ) : null}
                   </p>
-                )}
+                ) : null}
               </div>
+              )
+              ) : null}
 
               {addressError && (
                 <p className="text-center text-xs font-medium text-amber-800">
@@ -1767,41 +1723,124 @@ export function OrderWidget({
                 </p>
               )}
 
-              <div
-                className={cn(
-                  "grid min-w-0 gap-3 py-0.5",
+              {forfaitVolumeHelp &&
+              audience === "particulier" &&
+              family &&
+              particulierWasteId ? (
+                <ParticulierVolumeStep
                   embedded
-                    ? "order-tunnel-forfait-list"
-                    : "max-h-[min(60vh,420px)] overflow-y-auto pr-1 sm:max-h-[min(70vh,520px)]"
-                )}
-              >
-                {filteredPrestations.map((p, i) => (
-                  <PrestationCard
-                    key={p.id}
-                    prestation={p}
-                    family={family}
-                    particulierWasteId={
-                      audience === "particulier" ? particulierWasteId : null
+                  family={family}
+                  wasteId={particulierWasteId}
+                  addressPending={!zoneOk}
+                  estimateOnly
+                  onBackToWaste={() => setForfaitVolumeHelp(false)}
+                  onContinue={(volumeM3, volumeOrigin) => {
+                    if (volumeM3 != null && family) {
+                      setVolumeHintM3(volumeM3)
+                      setVolumeHintOrigin(volumeOrigin)
+                      const pid = prestationIdForFamilyVolume(family, volumeM3)
+                      if (pid) {
+                        setSelectedPrestationId(pid)
+                        setForfaitVolumeHelp(false)
+                        setAddressError(null)
+                        setStep("infos-dates")
+                        scrollContainerRef?.current?.scrollTo({
+                          top: 0,
+                          behavior: "auto",
+                        })
+                        return
+                      }
                     }
-                    selected={selectedPrestationId === p.id}
-                    recommended={
-                      volumeHintIsSuggestion && p.volumeM3 === volumeHintM3
-                    }
-                    onSelect={() => setSelectedPrestationId(p.id)}
-                    delay={prefersReducedMotion ? 0 : i * 0.04}
-                    t={t}
-                    showTtc={audience === "particulier"}
-                    warmSurface={embedded}
-                  />
-                ))}
-              </div>
+                    setForfaitVolumeHelp(false)
+                    scrollContainerRef?.current?.scrollTo({
+                      top: 0,
+                      behavior: "auto",
+                    })
+                  }}
+                />
+              ) : (
+                <>
+                  {embedded && audience === "particulier" ? (
+                    <button
+                      type="button"
+                      onClick={() => setForfaitVolumeHelp(true)}
+                      className="group mx-auto flex w-fit max-w-full items-center gap-2.5 rounded-xl border border-brand-border/70 bg-brand-warm-field/60 px-3 py-2 text-left shadow-sm transition-colors hover:border-brand-green/30 hover:bg-brand-warm-field focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green/35 focus-visible:ring-offset-2"
+                    >
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/90">
+                        <Image
+                          src={SITE_IMAGES.tunnel.ampouleVolume}
+                          alt=""
+                          width={28}
+                          height={28}
+                          className="size-7 object-contain"
+                          aria-hidden
+                        />
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[13px] font-semibold text-brand-navy group-hover:text-brand-green">
+                          Aidez-moi à choisir
+                        </span>
+                        <span className="block text-[11px] leading-snug text-brand-muted">
+                          Estimer le volume en quelques questions
+                        </span>
+                      </span>
+                      <ChevronRight
+                        className="size-4 shrink-0 text-brand-green/80 transition-transform group-hover:translate-x-0.5"
+                        strokeWidth={2.25}
+                        aria-hidden
+                      />
+                    </button>
+                  ) : null}
+                  <div
+                    className={cn(
+                      "grid min-w-0 gap-3 py-0.5",
+                      embedded
+                        ? "order-tunnel-forfait-list"
+                        : "max-h-[min(60vh,420px)] overflow-y-auto pr-1 sm:max-h-[min(70vh,520px)]"
+                    )}
+                  >
+                    {filteredPrestations.map((p, i) => (
+                      <PrestationCard
+                        key={p.id}
+                        prestation={p}
+                        family={family}
+                        particulierWasteId={
+                          audience === "particulier" ? particulierWasteId : null
+                        }
+                        selected={selectedPrestationId === p.id}
+                        recommended={
+                          volumeHintIsSuggestion && p.volumeM3 === volumeHintM3
+                        }
+                        onSelect={() => setSelectedPrestationId(p.id)}
+                        delay={prefersReducedMotion ? 0 : i * 0.04}
+                        t={t}
+                        showTtc={audience === "particulier"}
+                        warmSurface={embedded}
+                        hidePricing={embedded && audience === "particulier"}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
 
+              {!forfaitVolumeHelp ? (
               <div
                 className={cn(
-                  "space-y-2 pt-0.5",
+                  "mt-auto space-y-2 pt-1",
                   embedded && ORDER_TUNNEL_STEP_NAV
                 )}
               >
+                {embedded ? (
+                  <p className="text-center text-[11px] leading-snug text-brand-muted sm:text-[12px]">
+                    Besoin d&apos;aide&nbsp;?{" "}
+                    <a
+                      href={SITE_PHONE_HREF}
+                      className="font-semibold text-brand-green hover:text-[#19752B] hover:underline"
+                    >
+                      {SITE_PHONE_DISPLAY}
+                    </a>
+                  </p>
+                ) : null}
                 <div className={ORDER_TUNNEL_STEP_ACTIONS}>
                 <Button
                   variant="outline"
@@ -1815,7 +1854,7 @@ export function OrderWidget({
                   onClick={() => {
                     setAddressError(null)
                     setStep("intent")
-                      setIntentPhase("volume")
+                      setIntentPhase("waste")
                   }}
                 >
                   <ArrowLeft className="mr-2 size-4" />
@@ -1835,6 +1874,7 @@ export function OrderWidget({
                 </Button>
                 </div>
               </div>
+              ) : null}
               </div>
             </motion.div>
           )}
@@ -1872,7 +1912,7 @@ export function OrderWidget({
                     <OrderDateField
                       ref={deliveryDateRef}
                       id="order-delivery-date"
-                      min={minDeliveryDateISO()}
+                      min={minSelectableDeliveryDateISO()}
                       value={deliveryDate}
                       invalid={deliveryDateError !== null}
                       warmSurface={embedded}
@@ -1901,7 +1941,7 @@ export function OrderWidget({
                     <p className={cn(ORDER_HELP_TEXT, "justify-center text-center")}>
                       <Info className="mt-0.5 size-3.5 shrink-0 opacity-55" aria-hidden />
                       <span>
-                        Disponibilités à partir de demain.
+                        À partir de demain, du lundi au vendredi.
                       </span>
                     </p>
                     {deliveryDateError ? (
@@ -1921,7 +1961,7 @@ export function OrderWidget({
                       min={
                         deliveryDate.length && isValidDeliveryDate(deliveryDate)
                           ? deliveryDate
-                          : minDeliveryDateISO()
+                          : minSelectableDeliveryDateISO()
                       }
                       value={pickupDate}
                       warmSurface={embedded}
@@ -1932,7 +1972,7 @@ export function OrderWidget({
                         const pickupMin =
                           deliveryDate.length && isValidDeliveryDate(deliveryDate)
                             ? deliveryDate
-                            : minDeliveryDateISO()
+                            : minSelectableDeliveryDateISO()
                         if (next.length && next < pickupMin) {
                           setAddressError(
                             deliveryDate.length && isValidDeliveryDate(deliveryDate)
@@ -1940,6 +1980,16 @@ export function OrderWidget({
                               : DELIVERY_DATE_INVALID_MESSAGE
                           )
                           return
+                        }
+                        if (next.length) {
+                          const deliveryRef =
+                            deliveryDate.length && isValidDeliveryDate(deliveryDate)
+                              ? deliveryDate
+                              : pickupMin
+                          if (!isValidPickupDate(deliveryRef, next)) {
+                            setAddressError(DELIVERY_DATE_INVALID_MESSAGE)
+                            return
+                          }
                         }
                         setPickupDate(next)
                         setAddressError(null)
@@ -2176,31 +2226,6 @@ export function OrderWidget({
                     </span>
                   </p>
                   </div>
-                {audience === "particulier" && step === "infos-contact" && prestation && selectedAddress ? (
-                  <DevisEmailCard
-                    embedded={embedded}
-                    email={contactEmail}
-                    existingCommandeId={draftCommandeId ?? undefined}
-                    onDraftCommandeId={setDraftCommandeId}
-                    canSend={
-                      contactFirstName.trim().length > 0 &&
-                      contactLastName.trim().length > 0 &&
-                      isValidContactPhone(contactPhone) &&
-                      deliveryDate.length > 0
-                    }
-                    payload={{
-                      prestationId: prestation.id,
-                      address: selectedAddress.label,
-                      selectedAddress,
-                      particulierWasteId,
-                      deliveryDate,
-                      pickupDate: pickupDate || undefined,
-                      contactFirstName,
-                      contactLastName,
-                      contactPhone,
-                    }}
-                  />
-                ) : null}
                   </div>
               )}
 
@@ -2219,10 +2244,15 @@ export function OrderWidget({
                     className={cn(orderOutlineBtn(embedded), ORDER_TUNNEL_BTN_BACK)}
                   onClick={() => {
                     setAddressError(null)
-                      if (audience === "particulier" && step === "infos-contact") {
-                        setStep("infos-dates")
-                        return
-                      }
+                    if (audience === "particulier" && step === "infos-contact") {
+                      setStep("infos-dates")
+                      return
+                    }
+                    if (audience === "particulier" && step === "infos-dates") {
+                      setStep("intent")
+                      setIntentPhase("waste")
+                      return
+                    }
                     setStep("forfait")
                   }}
                 >
@@ -2516,6 +2546,33 @@ export function OrderWidget({
               ) : null}
 
               {audience === "particulier" ? (
+                <DevisEmailCard
+                  embedded={embedded}
+                  email={contactEmail}
+                  existingCommandeId={draftCommandeId ?? undefined}
+                  onDraftCommandeId={setDraftCommandeId}
+                  canSend={
+                    contactFirstName.trim().length > 0 &&
+                    contactLastName.trim().length > 0 &&
+                    isValidContactPhone(contactPhone) &&
+                    isValidContactEmailInput(contactEmail) &&
+                    isValidDeliveryDate(deliveryDate)
+                  }
+                  payload={{
+                    prestationId: prestation.id,
+                    address: selectedAddress.label,
+                    selectedAddress,
+                    particulierWasteId,
+                    deliveryDate,
+                    pickupDate: pickupDate || undefined,
+                    contactFirstName,
+                    contactLastName,
+                    contactPhone,
+                  }}
+                />
+              ) : null}
+
+              {audience === "particulier" ? (
                 <div
                   className={cn("space-y-2 pt-0.5", embedded && ORDER_TUNNEL_STEP_NAV)}
                 >
@@ -2615,6 +2672,7 @@ function PrestationCard({
   t,
   showTtc,
   warmSurface,
+  hidePricing = false,
 }: {
   prestation: Prestation
   family: BenneFamily
@@ -2626,6 +2684,7 @@ function PrestationCard({
   t: { duration: number; ease?: readonly [number, number, number, number] }
   showTtc: boolean
   warmSurface?: boolean
+  hidePricing?: boolean
 }) {
   const visualSrc = BENNE_VISUAL_BY_VOLUME[prestation.volumeM3]
   const price = priceBreakdownFromHt(prestation.priceHt)
@@ -2633,6 +2692,14 @@ function PrestationCard({
   const wasteSubtitle = particulierWasteId
     ? tunnelFluxCardSubtitle(family, particulierWasteId)
     : subtitleFromPrestationLabel(prestation.label)
+
+  const centeredForfait = showTtc && hidePricing
+  const wasteTriggerClass = cn(
+    "mt-1 h-auto min-h-7 py-0.5 text-xs font-medium text-brand-navy underline-offset-2 hover:underline",
+    centeredForfait
+      ? "w-full justify-center px-2 text-center"
+      : "px-0 text-left"
+  )
 
   const wastesDialog =
     prestation.id === "gp-ch-8" ? (
@@ -2645,7 +2712,7 @@ function PrestationCard({
                 type="button"
                 variant="ghost"
                 size="xs"
-              className="mt-1.5 h-auto min-h-7 px-0 py-0.5 text-left text-xs font-medium text-brand-navy underline-offset-2 hover:underline"
+                className={wasteTriggerClass}
                 onClick={(e: React.MouseEvent) => e.stopPropagation()}
               onKeyDown={(e: React.KeyboardEvent) => e.stopPropagation()}
             />
@@ -2687,7 +2754,7 @@ function PrestationCard({
 
   const selectionIndicator = (
     <span
-      className="shrink-0 pt-0.5"
+      className={cn("shrink-0", centeredForfait ? "" : "pt-0.5")}
       aria-hidden={!selected}
       title={selected ? "Benne sélectionnée" : undefined}
     >
@@ -2715,7 +2782,10 @@ function PrestationCard({
         }
       }}
       className={cn(
-        "order-tunnel-prestation-card flex w-full min-w-0 cursor-pointer gap-2.5 overflow-hidden rounded-2xl border-2 p-3 text-left shadow-sm outline-none transition-[border-color,box-shadow,background-color] sm:gap-3 sm:p-3.5",
+        "order-tunnel-prestation-card flex w-full min-w-0 cursor-pointer overflow-hidden rounded-2xl border-2 shadow-sm outline-none transition-[border-color,box-shadow,background-color]",
+        centeredForfait
+          ? "relative flex-col items-center gap-2.5 p-3.5 text-center sm:gap-3 sm:p-4 order-tunnel-prestation-card--centered"
+          : "gap-2.5 p-3 text-left sm:gap-3 sm:p-3.5",
         "focus-visible:border-brand-green focus-visible:ring-2 focus-visible:ring-brand-green/25",
         selected
           ? warmSurface
@@ -2726,7 +2796,20 @@ function PrestationCard({
             : "border-border/80 bg-card/90 hover:border-brand-green/35"
       )}
     >
-      <div className="order-tunnel-prestation-card__visual flex h-[52px] w-[56px] shrink-0 items-center justify-center overflow-hidden sm:h-[68px] sm:w-[80px]">
+      {centeredForfait ? (
+        <div className="absolute right-2.5 top-2.5 sm:right-3 sm:top-3">
+          {selectionIndicator}
+        </div>
+      ) : null}
+
+      <div
+        className={cn(
+          "order-tunnel-prestation-card__visual flex shrink-0 items-center justify-center overflow-hidden",
+          centeredForfait
+            ? "h-[4.25rem] w-[5.5rem] sm:h-[5rem] sm:w-[6.25rem]"
+            : "h-[52px] w-[56px] sm:h-[68px] sm:w-[80px]"
+        )}
+      >
         {visualSrc ? (
           <Image
             src={visualSrc}
@@ -2734,17 +2817,50 @@ function PrestationCard({
             width={368}
             height={207}
             className="h-full w-full object-contain object-center"
-            sizes="(max-width: 640px) 56px, 80px"
+            sizes={
+              centeredForfait
+                ? "(max-width: 640px) 88px, 100px"
+                : "(max-width: 640px) 56px, 80px"
+            }
           />
         ) : null}
       </div>
 
       {showTtc ? (
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="flex items-start gap-2">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                <p className="text-[15px] font-bold leading-snug text-brand-navy sm:text-base">
+        <div
+          className={cn(
+            "flex min-w-0 flex-col gap-2",
+            centeredForfait ? "w-full items-center" : "flex-1"
+          )}
+        >
+          <div
+            className={cn(
+              "flex gap-2",
+              centeredForfait
+                ? "w-full flex-col items-center"
+                : "items-start"
+            )}
+          >
+            <div
+              className={cn(
+                "min-w-0",
+                centeredForfait ? "w-full space-y-1 px-0.5" : "flex-1"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex flex-wrap gap-x-2 gap-y-1",
+                  centeredForfait ? "items-center justify-center" : "items-center"
+                )}
+              >
+                <p
+                  className={cn(
+                    "font-bold leading-snug text-brand-navy",
+                    centeredForfait
+                      ? "text-[16px] sm:text-[17px]"
+                      : "text-[15px] sm:text-base"
+                  )}
+                >
                   Benne de {prestation.volumeM3} m³
                 </p>
                 {recommended ? (
@@ -2754,37 +2870,60 @@ function PrestationCard({
                 ) : null}
               </div>
               {wasteSubtitle ? (
-                <p className="mt-0.5 text-[13px] font-medium leading-snug text-brand-navy/85">
+                <p
+                  className={cn(
+                    "font-medium leading-snug text-brand-navy/85",
+                    centeredForfait
+                      ? "text-[13px] sm:text-[14px]"
+                      : "mt-0.5 text-[13px]"
+                  )}
+                >
                   {wasteSubtitle}
                 </p>
               ) : null}
-              <p className="mt-0.5 text-[11px] text-muted-foreground">
+              <p
+                className={cn(
+                  "text-muted-foreground",
+                  centeredForfait
+                    ? "text-[11px] sm:text-xs"
+                    : "mt-0.5 text-[11px]"
+                )}
+              >
                 {benneSystemSecondary(prestation.system)}
               </p>
             </div>
-            {selectionIndicator}
+            {!centeredForfait ? selectionIndicator : null}
           </div>
 
-          <div className="flex flex-col gap-2 border-t border-primary/8 pt-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
-            <div className="min-w-0 space-y-0.5 text-[11px] leading-snug text-muted-foreground sm:text-xs">
-              <p>
-                Jusqu&apos;à {prestation.tonnageMax} tonnes au tarif affiché.
-              </p>
-              <p>
-                Au-delà : {fmtHt(surcharge.ttc)} par tonne supplémentaire.
-              </p>
+          {hidePricing ? null : (
+            <div className="flex flex-col gap-2 border-t border-primary/8 pt-2 sm:flex-row sm:items-end sm:justify-between sm:gap-3">
+              <div className="min-w-0 space-y-0.5 text-[11px] leading-snug text-muted-foreground sm:text-xs">
+                <p>
+                  Jusqu&apos;à {prestation.tonnageMax} tonnes au tarif affiché.
+                </p>
+                <p>
+                  Au-delà : {fmtHt(surcharge.ttc)} par tonne supplémentaire.
+                </p>
+              </div>
+              <div className="flex w-full shrink-0 items-baseline justify-between gap-2 sm:w-auto sm:flex-col sm:items-end sm:justify-center sm:text-right">
+                <span className="text-[18px] font-bold tabular-nums text-primary sm:text-xl">
+                  {fmtHt(price.ttc)}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
+                  TTC
+                </span>
+              </div>
             </div>
-            <div className="flex w-full shrink-0 items-baseline justify-between gap-2 sm:w-auto sm:flex-col sm:items-end sm:justify-center sm:text-right">
-              <span className="text-[18px] font-bold tabular-nums text-primary sm:text-xl">
-                {fmtHt(price.ttc)}
-              </span>
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">
-                TTC
-              </span>
-            </div>
-          </div>
+          )}
 
-          {wastesDialog}
+          <div
+            className={cn(
+              "w-full",
+              centeredForfait && "flex justify-center"
+            )}
+          >
+            {wastesDialog}
+          </div>
         </div>
       ) : (
         <>

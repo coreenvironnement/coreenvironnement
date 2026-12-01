@@ -78,7 +78,6 @@ export function VitrineOrderModal() {
   const [audience, setAudience] = useState<"particulier" | "professionnel">(
     "particulier"
   )
-  const [volumeIntentChoiceActive, setVolumeIntentChoiceActive] = useState(false)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
   const [hasOpened, setHasOpened] = useState(open)
 
@@ -193,11 +192,7 @@ export function VitrineOrderModal() {
               </div>
               {!orderDemo ? (
                 <div className="order-tunnel-stepper-wrap min-w-0 pt-2.5 sm:pt-3">
-                  <OrderModalStepper
-                    stepIndex={stepIndex}
-                    audience={audience}
-                    compact={volumeIntentChoiceActive}
-                  />
+                  <OrderModalStepper stepIndex={stepIndex} audience={audience} />
                 </div>
               ) : null}
             </div>
@@ -218,7 +213,6 @@ export function VitrineOrderModal() {
                 onAudienceChange={setAudience}
                 onClose={closeOrder}
                 scrollContainerRef={scrollContainerRef}
-                onVolumeIntentChoiceActive={setVolumeIntentChoiceActive}
                 onPostPaymentUiChange={setPostPaymentUi}
               />
             ) : null}

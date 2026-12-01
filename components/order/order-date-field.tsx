@@ -1,8 +1,9 @@
 "use client"
 
-import { forwardRef, useEffect, useId, useRef } from "react"
+import { forwardRef, useId, useRef, useState } from "react"
 import { Calendar, ChevronDown } from "lucide-react"
 
+import { OrderDatePickerCalendar } from "@/components/order/order-date-picker-calendar"
 import { formatOrderDatePicker } from "@/lib/format/date"
 import { cn } from "@/lib/utils"
 
@@ -11,7 +12,7 @@ type OrderDateFieldProps = {
   value: string
   min?: string
   onChange: (isoDate: string) => void
-  /** Safari iOS peut ignorer `min` : appelé si l’utilisateur choisit une date antérieure à `min`. */
+  /** Si la date est antérieure à `min` (saisie legacy). */
   onBeforeMin?: () => void
   placeholder?: string
   warmSurface?: boolean
@@ -39,37 +40,12 @@ export const OrderDateField = forwardRef<HTMLDivElement, OrderDateFieldProps>(
   ) {
     const autoId = useId()
     const id = idProp ?? autoId
-    const inputRef = useRef<HTMLInputElement>(null)
+    const anchorRef = useRef<HTMLButtonElement>(null)
+    const [open, setOpen] = useState(false)
     const display = value ? formatOrderDatePicker(value) : ""
 
-    useEffect(() => {
-      const input = inputRef.current
-      if (!input) return
-      if (input.value !== value) {
-        input.value = value
-      }
-    }, [value])
-
-    const openPicker = () => {
-      const input = inputRef.current
-      if (!input) return
-      if (min) {
-        input.min = min
-      }
-      input.focus({ preventScroll: true })
-      try {
-        input.showPicker()
-      } catch {
-        input.click()
-      }
-    }
-
-    const handleNativeChange = (next: string) => {
+    const handleSelect = (next: string) => {
       if (min && next.length && next < min) {
-        const input = inputRef.current
-        if (input) {
-          input.value = value
-        }
         onBeforeMin?.()
         return
       }
@@ -78,24 +54,15 @@ export const OrderDateField = forwardRef<HTMLDivElement, OrderDateFieldProps>(
 
     return (
       <div ref={ref} className="relative">
-        <input
-          ref={inputRef}
-          id={id}
-          type="date"
-          lang="fr-FR"
-          min={min}
-          value={value}
-          aria-invalid={invalid}
-          onChange={(e) => handleNativeChange(e.target.value)}
-          className="pointer-events-none absolute h-px w-px opacity-0"
-          tabIndex={-1}
-        />
         <button
+          ref={anchorRef}
           type="button"
+          id={id}
           aria-labelledby={`${id}-label`}
           aria-describedby={optionalHint ? `${id}-hint` : undefined}
           aria-haspopup="dialog"
-          onClick={openPicker}
+          aria-expanded={open}
+          onClick={() => setOpen((current) => !current)}
           className={cn(
             "flex w-full items-center rounded-xl border-2 text-left shadow-sm transition-colors",
             compact ? "h-10 gap-2 px-2.5" : "h-12 gap-2.5 px-3.5",
@@ -142,6 +109,14 @@ export const OrderDateField = forwardRef<HTMLDivElement, OrderDateFieldProps>(
             {optionalHint}
           </span>
         ) : null}
+        <OrderDatePickerCalendar
+          open={open}
+          onOpenChange={setOpen}
+          anchorRef={anchorRef}
+          value={value}
+          min={min}
+          onSelect={handleSelect}
+        />
       </div>
     )
   }
