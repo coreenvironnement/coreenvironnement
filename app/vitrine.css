@@ -3191,6 +3191,21 @@
   overflow: visible;
 }
 
+/* Cartes benne particulier — visuel toujours centré (mobile → desktop) */
+.order-tunnel-prestation-card--centered .order-tunnel-prestation-card__visual {
+  align-self: center;
+  display: flex;
+  justify-content: center;
+  margin-inline: auto;
+}
+
+.order-tunnel-prestation-card--centered .order-tunnel-prestation-card__visual img {
+  display: block;
+  margin-inline: auto;
+  object-fit: contain;
+  object-position: center center;
+}
+
 .order-tunnel-stepper-wrap {
   overflow: visible;
 }
@@ -3362,14 +3377,8 @@
   min-height: 0;
 }
 
-.order-tunnel-shell .order-tunnel-step--fill > div:has(> .order-tunnel-step__stack) {
-  display: flex;
-  flex: 1 1 auto;
-  flex-direction: column;
-  min-height: 0;
-}
-
 .order-tunnel-shell .order-tunnel-step--fill > .order-tunnel-step__stack,
+.order-tunnel-shell .order-tunnel-step--fill > div:has(> .order-tunnel-step__stack),
 .order-tunnel-shell .order-tunnel-step--fill > div > .order-tunnel-step__stack {
   display: flex;
   flex: 1 1 auto;
@@ -3377,11 +3386,28 @@
   min-height: 0;
 }
 
+.order-tunnel-shell .order-tunnel-step__stack > .order-tunnel-step__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.25rem;
+}
+
 .order-tunnel-shell .order-tunnel-step-nav {
   position: relative;
   bottom: auto;
+  z-index: 1;
+  box-sizing: border-box;
   flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
   margin-top: auto;
+  margin-inline: 0;
+  padding-top: 0.75rem;
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom, 0px));
 }
 
 /* Retour (35 %) + CTA principal (65 %) sur une ligne, tout le tunnel */
@@ -3702,13 +3728,17 @@
   .order-tunnel-prestation-card--centered .order-tunnel-prestation-card__visual {
     align-self: center;
     aspect-ratio: 5 / 4;
+    display: flex;
     flex: 0 0 auto;
     height: auto;
+    justify-content: center;
+    margin-inline: auto;
     min-height: 3.5rem;
     width: clamp(4.5rem, min(11cqw, 10cqh), 5.75rem);
   }
 
-  .order-tunnel-prestation-card .order-tunnel-prestation-card__visual {
+  .order-tunnel-prestation-card:not(.order-tunnel-prestation-card--centered)
+    .order-tunnel-prestation-card__visual {
     align-self: stretch;
     aspect-ratio: 4 / 3;
     flex: 0 0 auto;
@@ -3718,6 +3748,9 @@
   }
 
   .order-tunnel-prestation-card .order-tunnel-prestation-card__visual img {
+    display: block;
+    margin-inline: auto;
+    max-width: 100%;
     object-fit: contain;
     object-position: center center;
   }

@@ -394,9 +394,6 @@ export function EntrepriseLookupFields({
             />
           ) : null}
         </div>
-        <p className="text-xs text-muted-foreground">
-          Saisissez le nom ou le SIRET : suggestions via le répertoire Sirene (API Entreprises).
-        </p>
       </div>
 
       {suggestionSource === "raison" ? suggestionsPortal : null}

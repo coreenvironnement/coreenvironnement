@@ -22,6 +22,7 @@ import {
 } from "@/components/order/checkout-reassurance-banner"
 import { OrderConfirmingState } from "@/components/order/order-success-screen"
 import { OrderReceiptConfirmation } from "@/components/order/order-receipt-confirmation"
+import { OrderTunnelHelpPhone } from "@/components/order/order-tunnel-help-phone"
 import { cn } from "@/lib/utils"
 
 const publishableKey = process.env.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY ?? ""
@@ -289,6 +290,7 @@ function PaymentErrorState({
   return (
     <div className="order-tunnel-card space-y-3 border-amber-200/80 px-4 py-5 text-center">
       <p className="text-sm font-medium text-amber-900">{message}</p>
+      <OrderTunnelHelpPhone />
       <div className="order-tunnel-step-actions">
         <Button
           variant="outline"
@@ -521,11 +523,13 @@ function CheckoutFields({
 
       <div
         className={cn(
-          "order-tunnel-step-actions pt-0.5",
+          "order-tunnel-step-nav mt-auto space-y-2 pt-1",
           reassuranceVariant === "particulier" &&
-            "max-md:sticky max-md:bottom-0 max-md:z-20 max-md:-mx-1 max-md:border-t max-md:border-primary/10 max-md:bg-gradient-to-t max-md:from-brand-warm max-md:via-brand-warm/98 max-md:to-brand-warm/85 max-md:px-1 max-md:pb-[max(0.5rem,env(safe-area-inset-bottom))] max-md:pt-2.5"
+            "max-md:sticky max-md:bottom-0 max-md:z-20 max-md:border-t max-md:border-primary/10 max-md:bg-gradient-to-t max-md:from-brand-warm max-md:via-brand-warm/98 max-md:to-brand-warm/85 max-md:pb-[max(0.5rem,env(safe-area-inset-bottom))] max-md:pt-2.5"
         )}
       >
+        <OrderTunnelHelpPhone />
+        <div className="order-tunnel-step-actions">
         <Button
           variant="outline"
           type="button"
@@ -543,6 +547,7 @@ function CheckoutFields({
         >
           {busy ? "Finalisation en cours…" : "Finaliser ma commande"}
         </Button>
+        </div>
       </div>
 
       {reassuranceVariant === "particulier" ? (

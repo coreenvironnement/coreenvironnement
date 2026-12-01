@@ -6,6 +6,7 @@ import { ArrowLeft, Info, Pencil } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { OrderTunnelContinueButton } from "@/components/order/order-tunnel-continue-button"
+import { OrderTunnelHelpPhone } from "@/components/order/order-tunnel-help-phone"
 import type { OrderAudience } from "@/components/order/order-audience-toggle"
 import type { ParticulierWasteOptionId } from "@/lib/order/particulier-waste-options"
 import {
@@ -22,7 +23,6 @@ import {
   benneImageForVolume,
 } from "@/lib/commande/benne-visual"
 import { SITE_IMAGES } from "@/lib/media/site-images"
-import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Input } from "@/components/ui/input"
 import { LoaderCore } from "@/components/ui/loader-core"
@@ -36,11 +36,6 @@ type View =
   | "result"
 
 type EstimatorMode = "regular" | "irregular" | "bags"
-
-const VOLUME_RESULT_PHONE = {
-  src: SITE_IMAGES.tunnel.telephoneVolume,
-  alt: "Appeler pour affiner le volume de benne recommandé",
-} as const
 
 function totalBennesForRecommendation(
   estimatedM3: number,
@@ -592,12 +587,19 @@ export function ParticulierVolumeStep({
               </div>
             )}
 
-            <OrderTunnelContinueButton
-              disabled={!canCompute}
-              onClick={() => setView("computing")}
+            <div
+              className={cn(
+                embedded && "order-tunnel-step-nav space-y-2"
+              )}
             >
-              Calculer mon volume
-            </OrderTunnelContinueButton>
+              {embedded ? <OrderTunnelHelpPhone /> : null}
+              <OrderTunnelContinueButton
+                disabled={!canCompute}
+                onClick={() => setView("computing")}
+              >
+                Calculer mon volume
+              </OrderTunnelContinueButton>
+            </div>
           </motion.div>
         ) : null}
 
@@ -676,6 +678,8 @@ export function ParticulierVolumeStep({
               </div>
             ) : null}
 
+            <OrderTunnelHelpPhone />
+
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-stretch">
               <OrderTunnelContinueButton
                 className="sm:min-w-0 sm:flex-1"
@@ -700,22 +704,6 @@ export function ParticulierVolumeStep({
               </button>
             </div>
 
-            <p className="flex flex-wrap items-center justify-center gap-1.5 text-center text-[13px] leading-snug text-brand-muted">
-              <span>Une question ?</span>
-              <Image
-                src={VOLUME_RESULT_PHONE.src}
-                alt={VOLUME_RESULT_PHONE.alt}
-                width={22}
-                height={22}
-                className="size-[22px] shrink-0 object-contain"
-              />
-              <a
-                href={SITE_PHONE_HREF}
-                className="font-semibold text-brand-navy underline decoration-brand-green/50 underline-offset-2 transition-colors hover:text-[#19752B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#35A238]/45 focus-visible:ring-offset-2"
-              >
-                {SITE_PHONE_DISPLAY}
-              </a>
-            </p>
           </motion.div>
         ) : null}
       </AnimatePresence>
@@ -723,9 +711,10 @@ export function ParticulierVolumeStep({
       {view === "known" ? (
         <div
           className={cn(
-            embedded && "order-tunnel-step-nav"
+            embedded && "order-tunnel-step-nav space-y-2"
           )}
         >
+          <OrderTunnelHelpPhone />
           <OrderTunnelContinueButton
             disabled={knownPick === null}
             onClick={() => onContinue(knownPick, "chosen")}

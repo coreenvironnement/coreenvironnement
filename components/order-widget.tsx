@@ -103,7 +103,7 @@ import {
   recapDatesStep,
   type OrderTunnelStepId,
 } from "@/lib/order/tunnel-steps"
-import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from "@/lib/site"
+import { OrderTunnelHelpPhone } from "@/components/order/order-tunnel-help-phone"
 import {
   DELIVERY_DATE_INVALID_MESSAGE,
   isValidDeliveryDate,
@@ -211,6 +211,10 @@ const ORDER_HELP_TEXT =
 const ORDER_TUNNEL_CARD = "order-tunnel-card"
 const ORDER_TUNNEL_STEP_NAV = "order-tunnel-step-nav"
 const ORDER_TUNNEL_STEP_ACTIONS = "order-tunnel-step-actions"
+
+function orderTunnelStepNavClass(embedded: boolean) {
+  return cn("mt-auto space-y-2 pt-1", embedded && ORDER_TUNNEL_STEP_NAV)
+}
 const ORDER_TUNNEL_BTN_BACK = "order-tunnel-step-back"
 const ORDER_TUNNEL_BTN_PRIMARY = "order-tunnel-step-primary"
 const ORDER_CONTACT_PHONE_ERROR_ID = "order-contact-phone-error"
@@ -1234,6 +1238,7 @@ export function OrderWidget({
                     />
                   ) : (
                     <div className="order-tunnel-card space-y-3 px-4 py-5 text-center">
+                      <OrderTunnelHelpPhone />
                       <p className="text-sm font-medium text-brand-navy">
                         Connectez-vous pour payer par carte
                       </p>
@@ -1280,12 +1285,14 @@ export function OrderWidget({
                     </p>
                   ) : null}
                   <CheckoutReassuranceBanner variant="professionnel" />
-                  <Button
-                    type="button"
-                    className="h-11 w-full rounded-xl text-base font-semibold shadow-lg"
-                    disabled={isSubmittingPro}
-                    onClick={sendProRequest}
-                  >
+                <div className={orderTunnelStepNavClass(embedded)}>
+                  <OrderTunnelHelpPhone />
+                    <Button
+                      type="button"
+                      className="h-11 w-full rounded-xl text-base font-semibold shadow-lg"
+                      disabled={isSubmittingPro}
+                      onClick={sendProRequest}
+                    >
                     {isSubmittingPro ? (
                       <>
                         <Loader2 className="mr-2 size-4 animate-spin" />
@@ -1305,6 +1312,7 @@ export function OrderWidget({
                     <ArrowLeft className="mr-2 size-4" />
                     Retour
                   </Button>
+                  </div>
                 </div>
                 )
               ) : (
@@ -1480,10 +1488,11 @@ export function OrderWidget({
                   </p>
                 ) : null}
 
-                <div className={cn(embedded && ORDER_TUNNEL_STEP_NAV)}>
+                <div className={orderTunnelStepNavClass(embedded)}>
+                  <OrderTunnelHelpPhone />
                   <Button
                     type="button"
-                    className="mt-0.5 h-11 w-full rounded-xl border-0 bg-[#35A238] px-4 text-base font-semibold text-white shadow-lg shadow-[#35A238]/25 hover:bg-[#19752B]"
+                    className="mt-0 h-11 w-full rounded-xl border-0 bg-[#35A238] px-4 text-base font-semibold text-white shadow-lg shadow-[#35A238]/25 hover:bg-[#19752B]"
                     onClick={advanceFromLocation}
                   >
                     <span className="flex w-full items-center justify-between gap-2">
@@ -1606,7 +1615,8 @@ export function OrderWidget({
                 ) : null}
 
                 {!embedded ? (
-                  <div>
+                  <div className="space-y-2">
+                    <OrderTunnelHelpPhone />
                     <OrderTunnelContinueButton
                       onClick={() => goToForfait()}
                       disabled={!canLeaveIntentWaste}
@@ -1615,7 +1625,8 @@ export function OrderWidget({
                 ) : null}
               </div>
               {embedded ? (
-                <div className={ORDER_TUNNEL_STEP_NAV}>
+                <div className={orderTunnelStepNavClass(true)}>
+                  <OrderTunnelHelpPhone />
                   <OrderTunnelContinueButton
                     onClick={() => goToForfait()}
                     disabled={!canLeaveIntentWaste}
@@ -1798,23 +1809,8 @@ export function OrderWidget({
               )}
 
               {!forfaitVolumeHelp ? (
-              <div
-                className={cn(
-                  "mt-auto space-y-2 pt-1",
-                  embedded && ORDER_TUNNEL_STEP_NAV
-                )}
-              >
-                {audience === "particulier" ? (
-                  <p className="text-center text-[11px] leading-snug text-brand-muted sm:text-[12px]">
-                    Besoin d&apos;aide&nbsp;?{" "}
-                    <a
-                      href={SITE_PHONE_HREF}
-                      className="font-semibold text-brand-green hover:text-[#19752B] hover:underline"
-                    >
-                      {SITE_PHONE_DISPLAY}
-                    </a>
-                  </p>
-                ) : null}
+              <div className={orderTunnelStepNavClass(embedded)}>
+                <OrderTunnelHelpPhone />
                 <div className={ORDER_TUNNEL_STEP_ACTIONS}>
                 <Button
                   variant="outline"
@@ -1871,7 +1867,11 @@ export function OrderWidget({
                     : "space-y-4"
                 )}
               >
-              <div className={cn(embedded && "min-h-0 flex-1 space-y-4")}>
+              <div
+                className={cn(
+                  embedded && "order-tunnel-step__scroll min-h-0 flex-1 space-y-4"
+                )}
+              >
               {(step === "infos-dates" || (audience === "professionnel" && step === "infos")) && (
               <div className="space-y-2.5">
                 <p className={cn(ORDER_SECTION_LABEL, "text-center")}>
@@ -2210,7 +2210,8 @@ export function OrderWidget({
               )}
               </div>
 
-              <div className={cn("space-y-2 pt-0.5", embedded && ORDER_TUNNEL_STEP_NAV)}>
+              <div className={orderTunnelStepNavClass(embedded)}>
+                <OrderTunnelHelpPhone />
                 <div className={ORDER_TUNNEL_STEP_ACTIONS}>
                 <Button
                   variant="outline"
@@ -2546,9 +2547,8 @@ export function OrderWidget({
               ) : null}
 
               {audience === "particulier" ? (
-                <div
-                  className={cn("space-y-2 pt-0.5", embedded && ORDER_TUNNEL_STEP_NAV)}
-                >
+                <div className={orderTunnelStepNavClass(embedded)}>
+                  <OrderTunnelHelpPhone />
                   <div className={ORDER_TUNNEL_STEP_ACTIONS}>
                     <Button
                       variant="outline"
@@ -2577,12 +2577,8 @@ export function OrderWidget({
                   </p>
                 </div>
               ) : (
-                <div
-                  className={cn(
-                    "space-y-2 pt-0.5",
-                    embedded && ORDER_TUNNEL_STEP_NAV
-                  )}
-                >
+                <div className={orderTunnelStepNavClass(embedded)}>
+                  <OrderTunnelHelpPhone />
                   <div className={ORDER_TUNNEL_STEP_ACTIONS}>
                     <Button
                       variant="outline"
@@ -2614,17 +2610,9 @@ export function OrderWidget({
       </CardContent>
 
       {!embedded ? (
-        <CardFooter className="relative flex flex-col gap-2 border-t border-primary/5 bg-muted/30 py-4 text-center text-[0.65rem] text-muted-foreground">
-          <span className="inline-flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0 leading-tight">
-            Besoin d’aide pour votre commande&nbsp;?{" "}
-          <a
-            href={SITE_PHONE_HREF}
-            className="font-semibold text-primary hover:underline"
-          >
-            {SITE_PHONE_DISPLAY}
-          </a>
-        </span>
-      </CardFooter>
+        <CardFooter className="relative flex flex-col gap-2 border-t border-primary/5 bg-muted/30 py-4">
+          <OrderTunnelHelpPhone />
+        </CardFooter>
       ) : null}
     </Card>
   )
@@ -2789,7 +2777,12 @@ function PrestationCard({
             alt={benneImageAltForVolume(prestation.volumeM3)}
             width={368}
             height={207}
-            className="h-full w-full object-contain object-center"
+            className={cn(
+              "max-h-full object-contain object-center",
+              centeredForfait
+                ? "mx-auto h-full w-auto max-w-full"
+                : "h-full w-full"
+            )}
             sizes={
               centeredForfait
                 ? "(max-width: 640px) 88px, 100px"
