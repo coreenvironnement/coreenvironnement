@@ -37,11 +37,7 @@ export function OrderModalStepper({
       className="order-tunnel-stepper min-w-0"
       aria-label={`Étape ${stepIndex + 1} sur ${steps.length} : ${current?.label}`}
     >
-      <p className="order-tunnel-stepper__eyebrow text-center text-[12px] font-medium leading-snug text-brand-navy md:sr-only">
-        Étape {stepIndex + 1} sur {steps.length} · {current?.label}
-      </p>
-
-      <div className="order-tunnel-stepper__scroll mt-2 min-w-0 md:mt-2.5">
+      <div className="order-tunnel-stepper__scroll min-w-0">
         <div className="order-tunnel-stepper__track flex w-full min-w-0 items-start">
           {steps.map((step, index) => {
             const active = index === stepIndex
@@ -103,6 +99,10 @@ export function OrderModalStepper({
           })}
         </div>
       </div>
+
+      <p className="order-tunnel-stepper__eyebrow mt-2 text-center text-[12px] font-medium leading-snug text-brand-navy md:sr-only">
+        Étape {stepIndex + 1} sur {steps.length} · {current?.label}
+      </p>
     </div>
   )
 }

@@ -10,7 +10,8 @@
     "ios_saf >= 16.4"
   ],
   "scripts": {
-    "dev": "next dev --turbopack",
+    "dev": "next dev",
+    "dev:turbo": "next dev --turbopack",
     "prebuild": "npm test && npm run test:city-guide && npm run test:department-guide",
     "build": "next build",
     "start": "next start",
