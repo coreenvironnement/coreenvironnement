@@ -28,6 +28,7 @@ import { createClient } from "@/lib/supabase/server"
 const COOLDOWN_MS = 10 * 60 * 1000
 
 type DevisBody = {
+  audience?: "particulier" | "professionnel"
   prestationId?: string
   address?: string
   selectedAddress?: AddressGeocodeHit | null
@@ -38,6 +39,8 @@ type DevisBody = {
   contactLastName?: string
   contactPhone?: string
   contactEmail?: string
+  companyName?: string
+  contactName?: string
   existingCommandeId?: string
 }
 
@@ -82,9 +85,23 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: CONTACT_PHONE_INVALID_MESSAGE }, { status: 400 })
   }
 
-  const first = String(body.contactFirstName ?? "").trim()
-  const last = String(body.contactLastName ?? "").trim()
-  const contactName = [first, last].filter(Boolean).join(" ") || "Client"
+  const audience = body.audience === "professionnel" ? "professionnel" : "particulier"
+
+  let contactName: string
+  let first = ""
+  let last = ""
+  if (audience === "professionnel") {
+    const company = String(body.companyName ?? "").trim()
+    if (!company) {
+      return NextResponse.json({ error: "Indiquez le nom de l’entreprise." }, { status: 400 })
+    }
+    const proContact = String(body.contactName ?? "").trim()
+    contactName = proContact ? `${company} — ${proContact}` : company
+  } else {
+    first = String(body.contactFirstName ?? "").trim()
+    last = String(body.contactLastName ?? "").trim()
+    contactName = [first, last].filter(Boolean).join(" ") || "Client"
+  }
 
   if (getSupabaseServiceConfigError()) {
     return NextResponse.json(
@@ -115,29 +132,31 @@ export async function POST(request: Request) {
   } = await authSupabase.auth.getUser()
 
   let commandeId: string | undefined
-  const draftInput = buildParticulierTunnelDraftInput(
-    {
-      selectedAddress: body.selectedAddress ?? null,
-      prestationId: prestation.id,
-      deliveryDate,
-      pickupDate: pickupDate || undefined,
-      contactFirstName: first,
-      contactLastName: last,
-      contactPhone,
-      contactEmail: email,
-      particulierWasteId: body.particulierWasteId ?? null,
-    },
-    body.existingCommandeId?.trim() || undefined
-  )
-  if (draftInput) {
-    const prepared = await prepareParticulierOrder(draftInput, user?.id ?? null)
-    if ("error" in prepared) {
-      console.error("[api/order/devis] brouillon:", prepared.error)
-    } else {
-      commandeId = prepared.commandeId
-      revalidatePath("/admin/interventions")
-      if (commandeId) {
-        revalidatePath(`/admin/interventions/${commandeId}`)
+  if (audience === "particulier") {
+    const draftInput = buildParticulierTunnelDraftInput(
+      {
+        selectedAddress: body.selectedAddress ?? null,
+        prestationId: prestation.id,
+        deliveryDate,
+        pickupDate: pickupDate || undefined,
+        contactFirstName: first,
+        contactLastName: last,
+        contactPhone,
+        contactEmail: email,
+        particulierWasteId: body.particulierWasteId ?? null,
+      },
+      body.existingCommandeId?.trim() || undefined
+    )
+    if (draftInput) {
+      const prepared = await prepareParticulierOrder(draftInput, user?.id ?? null)
+      if ("error" in prepared) {
+        console.error("[api/order/devis] brouillon:", prepared.error)
+      } else {
+        commandeId = prepared.commandeId
+        revalidatePath("/admin/interventions")
+        if (commandeId) {
+          revalidatePath(`/admin/interventions/${commandeId}`)
+        }
       }
     }
   }
@@ -164,19 +183,23 @@ export async function POST(request: Request) {
 
   const cgvPdf = await readCgvPdfBuffer()
 
-  const resume = buildParticulierTunnelResume({
-    prestationId: prestation.id,
-    address,
-    selectedAddress: body.selectedAddress ?? null,
-    particulierWasteId: body.particulierWasteId ?? null,
-    deliveryDate,
-    pickupDate: pickupDate || undefined,
-    contactFirstName: first,
-    contactLastName: last,
-    contactPhone,
-    contactEmail: email,
-  })
-  const resumeUrl = mintDevisResumeHrefFromResume(resume)
+  const resume =
+    audience === "particulier"
+      ? buildParticulierTunnelResume({
+          prestationId: prestation.id,
+          address,
+          selectedAddress: body.selectedAddress ?? null,
+          particulierWasteId: body.particulierWasteId ?? null,
+          deliveryDate,
+          pickupDate: pickupDate || undefined,
+          contactFirstName: first,
+          contactLastName: last,
+          contactPhone,
+          contactEmail: email,
+        })
+      : null
+  const resumeUrl =
+    resume != null ? mintDevisResumeHrefFromResume(resume) : null
 
   const mail = buildDevisParticulierEmail({
     contactNom: contactName,
@@ -186,8 +209,10 @@ export async function POST(request: Request) {
     deliveryDate,
     pickupDate: pickupDate || null,
     priceTtc: breakdown.ttc,
+    priceHt: audience === "professionnel" ? breakdown.ht : undefined,
     reference,
     resumeUrl,
+    audience,
   })
 
   const sent = await sendEmail({

@@ -64,7 +64,12 @@ import {
   benneVolumeImageAlt,
 } from "@/lib/media/site-images"
 import { HazardousWasteTunnelNotice } from "@/components/order/hazardous-waste-tunnel-notice"
-import { WasteFamilySelect } from "@/components/order/waste-situation-picker"
+import { ProWasteTypePicker } from "@/components/order/pro-waste-type-picker"
+import {
+  type ProWasteCategory,
+  type ProWasteTypeId,
+  proWasteTypeById,
+} from "@/lib/order/pro-waste-types"
 import {
   subtitleFromPrestationLabel,
   tunnelFluxCardSubtitle,
@@ -242,6 +247,78 @@ function fmtHt(n: number) {
   }).format(n)
 }
 
+function ProTunnelQuoteBlocks({
+  embedded,
+  prestation,
+  contactEmail,
+  companyName,
+  proContactName,
+  contactPhone,
+  deliveryDate,
+  pickupDate,
+  selectedAddress,
+  draftCommandeId,
+  onDraftCommandeId,
+}: {
+  embedded: boolean
+  prestation: Prestation
+  contactEmail: string
+  companyName: string
+  proContactName: string
+  contactPhone: string
+  deliveryDate: string
+  pickupDate: string
+  selectedAddress: AddressGeocodeHit
+  draftCommandeId?: string | null
+  onDraftCommandeId?: (id: string) => void
+}) {
+  const breakdown = priceBreakdownFromHt(prestation.priceHt)
+  const canSendDevis =
+    companyName.trim().length > 0 &&
+    proContactName.trim().length > 0 &&
+    isValidContactPhone(contactPhone) &&
+    isValidContactEmailInput(contactEmail) &&
+    isValidDeliveryDate(deliveryDate)
+
+  return (
+    <>
+      <section
+        className={cn(
+          ORDER_RECAP_SECTION(embedded),
+          "border-primary/20 bg-white/[0.98]"
+        )}
+      >
+        <div className="flex flex-col items-center gap-2 text-center">
+          <p className={ORDER_RECAP_CARD_TITLE}>Total de votre demande</p>
+          <p className="text-2xl font-semibold leading-none tabular-nums text-primary">
+            {fmtHt(breakdown.ht)}
+          </p>
+          <p className="text-[13px] text-brand-muted">Montant hors taxes</p>
+        </div>
+      </section>
+
+      <DevisEmailCard
+        embedded={embedded}
+        email={contactEmail}
+        existingCommandeId={draftCommandeId ?? undefined}
+        onDraftCommandeId={onDraftCommandeId}
+        canSend={canSendDevis}
+        payload={{
+          audience: "professionnel",
+          prestationId: prestation.id,
+          address: selectedAddress.label,
+          selectedAddress,
+          deliveryDate,
+          pickupDate: pickupDate || undefined,
+          companyName: companyName.trim(),
+          contactName: proContactName.trim(),
+          contactPhone,
+        }}
+      />
+    </>
+  )
+}
+
 function OrderStepProgress({
   currentStepIdx,
   steps,
@@ -352,6 +429,11 @@ export function OrderWidget({
     btn?.focus({ preventScroll: true })
   }
   const [family, setFamily] = useState<BenneFamily | null>(null)
+  const [proWasteCategory, setProWasteCategory] =
+    useState<ProWasteCategory | null>(null)
+  const [proWasteTypeId, setProWasteTypeId] = useState<ProWasteTypeId | null>(
+    null
+  )
   const [particulierWasteId, setParticulierWasteId] =
     useState<ParticulierWasteOptionId | null>(null)
   const [volumeHintM3, setVolumeHintM3] = useState<number | null>(null)
@@ -385,6 +467,8 @@ export function OrderWidget({
       if (step === "payment") {
         setStep("recap")
       }
+      setProWasteCategory(null)
+      setProWasteTypeId(null)
       setAudience(next)
       patchDraft({ audience: next })
     },
@@ -520,7 +604,9 @@ export function OrderWidget({
   const canLeaveIntentWaste =
     audience === "particulier"
       ? particulierWasteId !== null
-      : family !== null && !isHazardousBenneFamily(family)
+      : proWasteTypeId !== null &&
+        family !== null &&
+        !isHazardousBenneFamily(family)
 
   const syncDraftFromWidget = () => {
     if (!embedded) return
@@ -1289,6 +1375,19 @@ export function OrderWidget({
                       {addressError}
                     </p>
                   ) : null}
+                  <ProTunnelQuoteBlocks
+                    embedded={embedded}
+                    prestation={prestation}
+                    contactEmail={contactEmail}
+                    companyName={companyName}
+                    proContactName={proContactName}
+                    contactPhone={contactPhone}
+                    deliveryDate={deliveryDate}
+                    pickupDate={pickupDate}
+                    selectedAddress={selectedAddress}
+                    draftCommandeId={draftCommandeId}
+                    onDraftCommandeId={setDraftCommandeId}
+                  />
                   <CheckoutReassuranceBanner
                     variant="professionnel"
                     centered={embedded}
@@ -1599,16 +1698,35 @@ export function OrderWidget({
                     ) : null}
 
                     <div className="relative z-30 space-y-2.5">
-                      <p className={ORDER_SECTION_LABEL}>Type de déchet</p>
-                      <WasteFamilySelect
-                        family={family}
+                      <p
+                        className={cn(
+                          ORDER_SECTION_LABEL,
+                          embedded && "text-center"
+                        )}
+                      >
+                        Type de déchet
+                      </p>
+                      <ProWasteTypePicker
                         embedded={embedded}
-                        onSelectFamily={(fid) => {
-                          setFamily(fid)
+                        category={proWasteCategory}
+                        wasteTypeId={proWasteTypeId}
+                        onCategoryChange={(next) => {
+                          setProWasteCategory(next)
+                          setProWasteTypeId(null)
+                          setFamily(null)
                           setSelectedPrestationId(null)
                           setAddressError(null)
                         }}
-                    />
+                        onSelectWasteType={(id) => {
+                          const opt = proWasteTypeById(id)
+                          if (!opt) return
+                          setProWasteTypeId(id)
+                          setProWasteCategory(opt.category)
+                          setFamily(opt.family)
+                          setSelectedPrestationId(null)
+                          setAddressError(null)
+                        }}
+                      />
                       {family && isHazardousBenneFamily(family) ? (
                         <HazardousWasteTunnelNotice />
                       ) : null}
@@ -1694,7 +1812,7 @@ export function OrderWidget({
                     embedded && "mx-auto max-w-md text-center"
                   )}
                 >
-                  Prix H.T. - détail des déchets acceptés par forfait.
+                  Consultez les déchets acceptés et exclus pour chaque benne.
                   {volumeHintM3 ? (
                     <>
                       {" "}
@@ -1809,7 +1927,7 @@ export function OrderWidget({
                         t={t}
                         showTtc={audience === "particulier"}
                         warmSurface={embedded}
-                        hidePricing={audience === "particulier"}
+                        hidePricing
                       />
                     ))}
                   </div>
@@ -1847,7 +1965,9 @@ export function OrderWidget({
                     disabled={!selectedPrestationId}
                     onClick={goToInfos}
                   >
-                    {audience === "particulier" ? "Continuer" : "Continuer avec ce forfait"}
+                    {audience === "particulier"
+                      ? "Continuer"
+                      : "Continuer avec cette benne"}
                   <ChevronRight className="ml-2 size-4" />
                 </Button>
                 </div>
@@ -2474,7 +2594,12 @@ export function OrderWidget({
                       <OrderRecapField
                         centered={recapCentered}
                         label="Déchets"
-                        value={FAMILY_LABELS[family].title}
+                        value={
+                          proWasteTypeId
+                            ? (proWasteTypeById(proWasteTypeId)?.title ??
+                              FAMILY_LABELS[family].title)
+                            : FAMILY_LABELS[family].title
+                        }
                       />
                     ) : null}
                     <OrderRecapField
@@ -2571,6 +2696,22 @@ export function OrderWidget({
                     contactLastName,
                     contactPhone,
                   }}
+                />
+              ) : null}
+
+              {audience === "professionnel" ? (
+                <ProTunnelQuoteBlocks
+                  embedded={embedded}
+                  prestation={prestation}
+                  contactEmail={contactEmail}
+                  companyName={companyName}
+                  proContactName={proContactName}
+                  contactPhone={contactPhone}
+                  deliveryDate={deliveryDate}
+                  pickupDate={pickupDate}
+                  selectedAddress={selectedAddress}
+                  draftCommandeId={draftCommandeId}
+                  onDraftCommandeId={setDraftCommandeId}
                 />
               ) : null}
 
@@ -2685,7 +2826,8 @@ function PrestationCard({
     ? tunnelFluxCardSubtitle(family, particulierWasteId)
     : subtitleFromPrestationLabel(prestation.label)
 
-  const centeredForfait = showTtc && hidePricing
+  const centeredForfait = hidePricing
+  const forfaitPickLayout = showTtc || hidePricing
   const wasteTriggerClass = cn(
     "mt-1 h-auto min-h-7 py-0.5 text-xs font-medium text-brand-navy underline-offset-2 hover:underline",
     centeredForfait
@@ -2823,7 +2965,7 @@ function PrestationCard({
         ) : null}
       </div>
 
-      {showTtc ? (
+      {forfaitPickLayout ? (
         <div
           className={cn(
             "flex min-w-0 flex-col gap-2",
@@ -2844,50 +2986,96 @@ function PrestationCard({
                 centeredForfait ? "w-full space-y-1 px-0.5" : "flex-1"
               )}
             >
-              <div
-                className={cn(
-                  "flex flex-wrap gap-x-2 gap-y-1",
-                  centeredForfait ? "items-center justify-center" : "items-center"
-                )}
-              >
-                <p
-                  className={cn(
-                    "font-bold leading-snug text-brand-navy",
-                    centeredForfait
-                      ? "text-[16px] sm:text-[17px]"
-                      : "text-[15px] sm:text-base"
-                  )}
-                >
-                  Benne de {prestation.volumeM3} m³
-                </p>
-                {recommended ? (
-                  <span className="rounded-md border border-brand-green/25 bg-brand-green/10 px-2 py-0.5 text-[10px] font-semibold text-brand-green">
-                    Volume suggéré
-                  </span>
-                ) : null}
-              </div>
-              {wasteSubtitle ? (
-                <p
-                  className={cn(
-                    "font-medium leading-snug text-brand-navy/85",
-                    centeredForfait
-                      ? "text-[13px] sm:text-[14px]"
-                      : "mt-0.5 text-[13px]"
-                  )}
-                >
-                  {wasteSubtitle}
-                </p>
-              ) : null}
-              <p
-                className={cn(
-                  "text-muted-foreground",
-                  centeredForfait
-                    ? "text-[11px] sm:text-xs"
-                    : "mt-0.5 text-[11px]"
-                )}
-              >
-                {benneSystemSecondary(prestation.system)}
-              </p>
+              {showTtc ? (
+                <>
+                  <div
+                    className={cn(
+                      "flex flex-wrap gap-x-2 gap-y-1",
+                      centeredForfait
+                        ? "items-center justify-center"
+                        : "items-center"
+                    )}
+                  >
+                    <p
+                      className={cn(
+                        "font-bold leading-snug text-brand-navy",
+                        centeredForfait
+                          ? "text-[16px] sm:text-[17px]"
+                          : "text-[15px] sm:text-base"
+                      )}
+                    >
+                      Benne de {prestation.volumeM3} m³
+                    </p>
+                    {recommended ? (
+                      <span className="rounded-md border border-brand-green/25 bg-brand-green/10 px-2 py-0.5 text-[10px] font-semibold text-brand-green">
+                        Volume suggéré
+                      </span>
+                    ) : null}
+                  </div>
+                  {wasteSubtitle ? (
+                    <p
+                      className={cn(
+                        "font-medium leading-snug text-brand-navy/85",
+                        centeredForfait
+                          ? "text-[13px] sm:text-[14px]"
+                          : "mt-0.5 text-[13px]"
+                      )}
+                    >
+                      {wasteSubtitle}
+                    </p>
+                  ) : null}
+                  <p
+                    className={cn(
+                      "text-muted-foreground",
+                      centeredForfait
+                        ? "text-[11px] sm:text-xs"
+                        : "mt-0.5 text-[11px]"
+                    )}
+                  >
+                    {benneSystemSecondary(prestation.system)}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div
+                    className={cn(
+                      "flex flex-wrap gap-x-2 gap-y-1",
+                      centeredForfait
+                        ? "items-center justify-center"
+                        : "items-center"
+                    )}
+                  >
+                    <span className="text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                      {`${systemLabel(prestation.system)}, ${prestation.volumeM3} m³`}
+                    </span>
+                    {recommended ? (
+                      <span className="rounded-md bg-brand-green/15 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-green">
+                        Suggestion
+                      </span>
+                    ) : null}
+                  </div>
+                  <p
+                    className={cn(
+                      "font-semibold leading-snug text-brand-navy",
+                      centeredForfait
+                        ? "text-[15px] sm:text-base"
+                        : "mt-0.5 text-[13px] sm:text-sm"
+                    )}
+                  >
+                    {prestation.label}
+                  </p>
+                  <p
+                    className={cn(
+                      "text-muted-foreground",
+                      centeredForfait
+                        ? "text-[11px] sm:text-xs"
+                        : "mt-1 text-[11px] leading-snug sm:text-xs"
+                    )}
+                  >
+                    {`Jusqu'à ${prestation.tonnageMax} t inclus`}
+                  </p>
+                </>
+              )}
             </div>
             {!centeredForfait ? selectionIndicator : null}
           </div>

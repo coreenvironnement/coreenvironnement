@@ -10,22 +10,37 @@ import { isValidSignupEmail, normalizeSignupEmail } from "@/lib/auth/signup-vali
 import type { ParticulierWasteOptionId } from "@/lib/order/particulier-waste-options"
 import { cn } from "@/lib/utils"
 
+type ParticulierDevisPayload = {
+  audience?: "particulier"
+  prestationId: string
+  address: string
+  selectedAddress: AddressGeocodeHit | null
+  particulierWasteId: ParticulierWasteOptionId | null
+  deliveryDate: string
+  pickupDate?: string
+  contactFirstName: string
+  contactLastName: string
+  contactPhone: string
+}
+
+type ProDevisPayload = {
+  audience: "professionnel"
+  prestationId: string
+  address: string
+  selectedAddress: AddressGeocodeHit | null
+  deliveryDate: string
+  pickupDate?: string
+  companyName: string
+  contactName: string
+  contactPhone: string
+}
+
 type Props = {
   email: string
   canSend: boolean
   existingCommandeId?: string
   onDraftCommandeId?: (id: string) => void
-  payload: {
-    prestationId: string
-    address: string
-    selectedAddress: AddressGeocodeHit | null
-    particulierWasteId: ParticulierWasteOptionId | null
-    deliveryDate: string
-    pickupDate?: string
-    contactFirstName: string
-    contactLastName: string
-    contactPhone: string
-  }
+  payload: ParticulierDevisPayload | ProDevisPayload
   embedded?: boolean
 }
 
@@ -66,6 +81,7 @@ export function DevisEmailCard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...payload,
+          audience: payload.audience ?? "particulier",
           contactEmail: normalized,
           existingCommandeId,
         }),
@@ -142,7 +158,9 @@ export function DevisEmailCard({
               ) : null}
               {!canSend ? (
                 <p className="text-[11px] text-amber-900/90">
-                  Complétez le prénom, le nom et le téléphone pour envoyer le devis.
+                  {payload.audience === "professionnel"
+                    ? "Complétez l’entreprise, le contact et le téléphone pour envoyer le devis."
+                    : "Complétez le prénom, le nom et le téléphone pour envoyer le devis."}
                 </p>
               ) : null}
               {error ? (

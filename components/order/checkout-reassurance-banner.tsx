@@ -3,13 +3,11 @@ import {
   Mail,
   MapPin,
   MapPinned,
-  Phone,
   Receipt,
   Recycle,
   Truck,
 } from "lucide-react"
 
-import { SITE_PHONE_DISPLAY, SITE_PHONE_HREF } from "@/lib/site"
 import { cn } from "@/lib/utils"
 
 export type CheckoutReassuranceVariant = "particulier" | "professionnel"
@@ -56,28 +54,6 @@ function MiddleItem({
       <span className="shrink-0 text-[#35A238]">{icon}</span>
       <span className="min-w-0 text-pretty">{children}</span>
     </span>
-  )
-}
-
-function PhoneRow({ className }: { className?: string }) {
-  return (
-    <div
-      className={cn(
-        "flex flex-wrap items-center justify-center gap-x-2 gap-y-1 border-t border-[#d5ddd8] bg-white px-3 py-2.5 text-center text-[13px] leading-snug text-[#1a2e22] sm:px-4 sm:py-3 sm:text-[14px]",
-        className
-      )}
-    >
-      <Phone className="size-4 shrink-0 text-[#35A238]" strokeWidth={ICON_STROKE} aria-hidden />
-      <span>
-        Une question ?{" "}
-        <a
-          href={SITE_PHONE_HREF}
-          className="font-bold text-[#35A238] underline-offset-2 hover:underline"
-        >
-          {SITE_PHONE_DISPLAY}
-        </a>
-      </span>
-    </div>
   )
 }
 
@@ -170,8 +146,6 @@ export function CheckoutReassuranceBanner({
           </>
         )}
       </div>
-
-      <PhoneRow />
     </aside>
   )
 }

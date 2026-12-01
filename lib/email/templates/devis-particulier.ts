@@ -17,13 +17,20 @@ export type DevisParticulierEmailData = {
   deliveryDate: string
   pickupDate?: string | null
   priceTtc: number
+  priceHt?: number
   reference: string
+  audience?: "particulier" | "professionnel"
   /** Lien signé : reprise du tunnel au récap (données déjà saisies). */
   resumeUrl?: string | null
 }
 
 export function buildDevisParticulierEmail(data: DevisParticulierEmailData) {
   const greeting = data.contactNom ? `Bonjour ${escapeHtml(data.contactNom)},` : "Bonjour,"
+
+  const isPro = data.audience === "professionnel"
+  const priceLine = isPro
+    ? `<li><strong>Total HT (indicatif) :</strong> ${escapeHtml(formatEuro(data.priceHt ?? data.priceTtc))}</li>`
+    : `<li><strong>Total TTC (indicatif) :</strong> ${escapeHtml(formatEuro(data.priceTtc))}</li>`
 
   const ctaBlock = data.resumeUrl
     ? [
@@ -53,12 +60,14 @@ export function buildDevisParticulierEmail(data: DevisParticulierEmailData) {
         data.pickupDate
           ? `<li><strong>Enlèvement :</strong> ${escapeHtml(formatDateFr(data.pickupDate))}</li>`
           : "",
-        `<li><strong>Total TTC (indicatif) :</strong> ${escapeHtml(formatEuro(data.priceTtc))}</li>`,
+        priceLine,
         `</ul>`,
       ].join("")
     ),
     `<p style="margin:14px 0 0;font-size:13px;color:#667085">Référence devis : <strong>${escapeHtml(data.reference)}</strong></p>`,
-    `<p style="margin:14px 0 0;font-size:14px;color:#334155;line-height:1.5">Après paiement, un conseiller CORE vous contacte pour confirmer le créneau de livraison à la date souhaitée.</p>`,
+    isPro
+      ? `<p style="margin:14px 0 0;font-size:14px;color:#334155;line-height:1.5">Un conseiller CORE peut vous recontacter pour valider l’accès, le type de déchets et les modalités de facturation avant intervention.</p>`
+      : `<p style="margin:14px 0 0;font-size:14px;color:#334155;line-height:1.5">Après paiement, un conseiller CORE vous contacte pour confirmer le créneau de livraison à la date souhaitée.</p>`,
   ]
     .filter(Boolean)
     .join("\n")
@@ -74,7 +83,9 @@ export function buildDevisParticulierEmail(data: DevisParticulierEmailData) {
     `Adresse : ${data.adresse}`,
     `Livraison : ${formatDateFr(data.deliveryDate)}`,
     data.pickupDate ? `Enlèvement : ${formatDateFr(data.pickupDate)}` : "",
-    `Total TTC : ${formatEuro(data.priceTtc)}`,
+    isPro
+      ? `Total HT : ${formatEuro(data.priceHt ?? data.priceTtc)}`
+      : `Total TTC : ${formatEuro(data.priceTtc)}`,
     `Réf. ${data.reference}`,
   ].filter(Boolean)
 

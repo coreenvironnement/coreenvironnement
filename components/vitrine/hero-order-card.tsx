@@ -116,15 +116,23 @@ export function HeroOrderCard({
       )}
       aria-labelledby="hero-order-card-title"
     >
-      <div className="flex w-full flex-col gap-2 max-lg:items-center lg:items-stretch">
+      <div
+        className={cn(
+          "flex w-full flex-col gap-2 max-lg:items-center",
+          isPro ? "items-center" : "lg:items-stretch"
+        )}
+      >
         <HeroFormulaireLivraisonLottie />
         <h2
           id="hero-order-card-title"
-          className="w-full text-[17px] font-bold leading-snug tracking-[-0.02em] text-brand-navy sm:text-[18px] max-lg:text-center lg:text-left"
+          className={cn(
+            "w-full text-[17px] font-bold leading-snug tracking-[-0.02em] text-brand-navy sm:text-[18px]",
+            isPro ? "text-center" : "max-lg:text-center lg:text-left"
+          )}
         >
-        {isPro
-          ? "Préparez votre demande de benne"
-          : "Trouvez votre benne et consultez son tarif"}
+          {isPro
+            ? "Votre devis en 2 minutes"
+            : "Trouvez votre benne et consultez son tarif"}
         </h2>
       </div>
 
@@ -185,7 +193,7 @@ export function HeroOrderCard({
             className="text-center text-[12px] leading-snug text-brand-muted sm:text-[13px]"
           >
             {isPro
-              ? "Indiquez votre adresse pour afficher bennes et tarifs HT de votre secteur."
+              ? "Indiquez l’adresse d’intervention pour afficher les options possibles."
               : "Indiquez votre adresse pour afficher bennes et tarifs de votre secteur."}
           </p>
         )}
@@ -223,7 +231,7 @@ export function HeroOrderCard({
         onClick={continueToModal}
       >
         <span className="min-w-0 flex-1">
-          {isPro ? "Voir les bennes et les tarifs HT" : "Voir les bennes et les tarifs"}
+          {isPro ? "Obtenir un tarif" : "Voir les bennes et les tarifs"}
         </span>
         <ChevronRight
           className="size-5 shrink-0 transition-transform group-hover:translate-x-0.5"
@@ -242,8 +250,8 @@ export function HeroOrderCard({
       >
         {isPro ? (
           <p>
-            Vérification avant envoi. Modalités d’intervention et de règlement
-            précisées avec notre équipe.
+            Nous vérifions l’accès et le type de déchets avant livraison. Facturation
+            et conditions de règlement précisées avec notre équipe.
           </p>
         ) : (
           <>
