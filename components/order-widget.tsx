@@ -69,7 +69,6 @@ import {
   subtitleFromPrestationLabel,
   tunnelFluxCardSubtitle,
   tunnelFluxRecapName,
-  tunnelForfaitIntroPhrase,
 } from "@/lib/order/benne-display-labels"
 import {
   particulierWasteOptionById,
@@ -1668,51 +1667,26 @@ export function OrderWidget({
                     embedded && "text-center text-[15px] sm:text-[16px]"
                   )}
                 >
-                  {audience === "particulier"
-                    ? "Choisissez votre benne"
-                    : "Choisissez votre forfait"}
+                  Choisissez votre forfait
                 </p>
-                {audience === "particulier" && !embedded ? (
-                  <p
-                    className={cn(
-                      "mt-1.5 text-[11px] leading-snug text-muted-foreground",
-                      "mx-auto max-w-md text-center"
-                    )}
-                  >
-                    {particulierWasteId && family
-                      ? tunnelForfaitIntroPhrase(family, particulierWasteId)
-                      : "Comparez les capacités disponibles pour votre déchet."}
-                    {volumeHintM3 ? (
-                      <>
-                        {" "}
-                        Volume indicatif :{" "}
-                        <strong className="tabular-nums text-brand-navy">
-                          {volumeHintM3} m³
-                        </strong>
-                        .
-                      </>
-                    ) : null}
-                  </p>
-                ) : audience === "professionnel" ? (
-                  <p
-                    className={cn(
-                      "mt-1.5 text-[11px] leading-snug text-muted-foreground",
-                      embedded && "mx-auto max-w-md text-center"
-                    )}
-                  >
-                    Prix H.T. - détail des déchets acceptés par forfait.
-                    {volumeHintM3 ? (
-                      <>
-                        {" "}
-                        Volume indicatif :{" "}
-                        <strong className="tabular-nums text-brand-navy">
-                          {volumeHintM3} m³
-                        </strong>
-                        .
-                      </>
-                    ) : null}
-                  </p>
-                ) : null}
+                <p
+                  className={cn(
+                    "mt-1.5 text-[11px] leading-snug text-muted-foreground",
+                    embedded && "mx-auto max-w-md text-center"
+                  )}
+                >
+                  Prix H.T. - détail des déchets acceptés par forfait.
+                  {volumeHintM3 ? (
+                    <>
+                      {" "}
+                      Volume indicatif :{" "}
+                      <strong className="tabular-nums text-brand-navy">
+                        {volumeHintM3} m³
+                      </strong>
+                      .
+                    </>
+                  ) : null}
+                </p>
               </div>
               )
               ) : null}
@@ -2249,8 +2223,7 @@ export function OrderWidget({
                       return
                     }
                     if (audience === "particulier" && step === "infos-dates") {
-                      setStep("intent")
-                      setIntentPhase("waste")
+                      setStep("forfait")
                       return
                     }
                     setStep("forfait")
