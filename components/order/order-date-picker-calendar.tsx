@@ -61,7 +61,7 @@ export function OrderDatePickerCalendar({
       const rect = anchor.getBoundingClientRect()
       const width = Math.max(rect.width, 272)
       const margin = 8
-      let left = Math.min(
+      const left = Math.min(
         Math.max(margin, rect.left),
         window.innerWidth - width - margin
       )
