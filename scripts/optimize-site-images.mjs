@@ -131,6 +131,36 @@ export const JOBS = [
     to: "core-icone-valorisation-dechets.webp",
     mode: "copy",
   },
+  {
+    from: "tunnel-pro-dechet-aerosols-bombes-pression.webp",
+    to: "tunnel-pro-dechet-aerosols-bombes-pression.webp",
+    mode: "copy",
+  },
+  {
+    from: "tunnel-pro-dechet-emballages-vides-souilles.webp",
+    to: "tunnel-pro-dechet-emballages-vides-souilles.webp",
+    mode: "copy",
+  },
+  {
+    from: "tunnel-pro-dechet-peintures-colles-vernis.webp",
+    to: "tunnel-pro-dechet-peintures-colles-vernis.webp",
+    mode: "copy",
+  },
+  {
+    from: "tunnel-pro-dechet-acides-bases-corrosifs.webp",
+    to: "tunnel-pro-dechet-acides-bases-corrosifs.webp",
+    mode: "copy",
+  },
+  {
+    from: "tunnel-pro-dechet-solvants-diluants.webp",
+    to: "tunnel-pro-dechet-solvants-diluants.webp",
+    mode: "copy",
+  },
+  {
+    from: "tunnel-pro-dechet-chiffons-materiels-souilles.webp",
+    to: "tunnel-pro-dechet-chiffons-materiels-souilles.webp",
+    mode: "copy",
+  },
 ]
 
 async function resolveInput(rel) {

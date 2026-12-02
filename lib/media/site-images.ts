@@ -55,6 +55,22 @@ export const SITE_IMAGES = {
     terre: "/images/tunnel-dechets-terre-excavee-jardin.webp",
     bois: "/images/tunnel-dechets-bois-renovation.webp",
   },
+  /** Vignettes tunnel commande professionnelle (WebP ≤400 px). */
+  proWaste: {
+    dib: "/images/tunnel-dechets-travaux-melange.webp",
+    gravats: "/images/tunnel-dechets-tas-gravats-renovation.webp",
+    bois: "/images/tunnel-dechets-bois-renovation.webp",
+    verts: "/images/tunnel-dechets-verts-jardin.webp",
+    ferrailles: "/images/benne-chargement-bois-carton-metal.webp",
+    emballages: "/images/dechets-acceptes/core-dechets-pack/images/categorie-emballages.webp",
+    aerosols: "/images/tunnel-pro-dechet-aerosols-bombes-pression.webp",
+    chiffons: "/images/tunnel-pro-dechet-chiffons-materiels-souilles.webp",
+    emballagesSouilles:
+      "/images/tunnel-pro-dechet-emballages-vides-souilles.webp",
+    acides: "/images/tunnel-pro-dechet-acides-bases-corrosifs.webp",
+    solvants: "/images/tunnel-pro-dechet-solvants-diluants.webp",
+    peintures: "/images/tunnel-pro-dechet-peintures-colles-vernis.webp",
+  },
   prixLocationBenneArticle: {
     cover: "/images/benne-chantier-allee-privee.webp",
     famillesDechets: "/images/benne-gravats-beton-briques.webp",

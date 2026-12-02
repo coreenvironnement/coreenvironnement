@@ -1,4 +1,5 @@
 import type { BenneFamily } from "@/lib/prestations"
+import { SITE_IMAGES } from "@/lib/media/site-images"
 
 export type ProWasteCategory = "non_dangereux" | "dangereux"
 
@@ -25,10 +26,11 @@ export type ProWasteTypeOption = {
   description: string
   /** Famille forfait pour le tunnel commande */
   family: BenneFamily
-  /** Renseigné plus tard ; absent = placeholder visuel */
-  imageSrc?: string
-  imageAlt?: string
+  imageSrc: string
+  imageAlt: string
 }
+
+const W = SITE_IMAGES.proWaste
 
 export const PRO_WASTE_CATEGORY_LABELS: Record<
   ProWasteCategory,
@@ -51,6 +53,9 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "DIB",
     description: "Mélange de déchets non dangereux",
     family: "melange_dnd",
+    imageSrc: W.dib,
+    imageAlt:
+      "Tas de déchets de travaux en mélange pour benne DIB professionnelle",
   },
   {
     id: "gravats_propres",
@@ -58,6 +63,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Gravats propres",
     description: "Béton, tuiles, briques non pollués",
     family: "gravats_propres",
+    imageSrc: W.gravats,
+    imageAlt: "Gravats propres de chantier : béton, tuiles et briques",
   },
   {
     id: "bois_a",
@@ -65,6 +72,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Bois A",
     description: "Bois non traités",
     family: "melange_dnd",
+    imageSrc: W.bois,
+    imageAlt: "Tas de bois non traité issu de travaux",
   },
   {
     id: "bois_b",
@@ -72,6 +81,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Bois B",
     description: "Bois traités ou peints",
     family: "melange_dnd",
+    imageSrc: W.bois,
+    imageAlt: "Planches et bois traité ou peint à évacuer en benne",
   },
   {
     id: "dechets_verts",
@@ -79,6 +90,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Déchets verts",
     description: "Végétaux",
     family: "melange_dnd",
+    imageSrc: W.verts,
+    imageAlt: "Branchages et déchets verts de jardin",
   },
   {
     id: "ferrailles",
@@ -86,6 +99,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Ferrailles",
     description: "Métaux ferreux et non ferreux",
     family: "melange_dnd",
+    imageSrc: W.ferrailles,
+    imageAlt: "Ferrailles et métaux dans une benne de chantier",
   },
   {
     id: "papiers_carton",
@@ -93,6 +108,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Papiers & carton",
     description: "Emballages secs triés",
     family: "melange_dnd",
+    imageSrc: W.emballages,
+    imageAlt: "Cartons et papiers triés pour recyclage",
   },
   {
     id: "plastiques",
@@ -100,6 +117,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Plastiques",
     description: "Films, flacons, emballages plastique",
     family: "melange_dnd",
+    imageSrc: W.emballages,
+    imageAlt: "Emballages plastiques triés",
   },
   {
     id: "aerosols",
@@ -107,6 +126,9 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Aérosols",
     description: "Bombes et récipients sous pression",
     family: "dechets_dangereux",
+    imageSrc: W.aerosols,
+    imageAlt:
+      "Pile de bombes aérosols usagées — déchets dangereux sous pression",
   },
   {
     id: "chiffons_souilles",
@@ -114,6 +136,9 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Chiffons et matériels souillés",
     description: "Textiles imprégnés de produits",
     family: "dechets_dangereux",
+    imageSrc: W.chiffons,
+    imageAlt:
+      "Matériels et contenants souillés par des produits chimiques ou peinture",
   },
   {
     id: "emballages_vides_souilles",
@@ -121,6 +146,9 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Emballages vides souillés",
     description: "Fûts, bidons, cartouches vidées",
     family: "dechets_dangereux",
+    imageSrc: W.emballagesSouilles,
+    imageAlt:
+      "Fûts, bidons et emballages métalliques vides souillés — déchets dangereux",
   },
   {
     id: "acides_bases",
@@ -128,6 +156,9 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Acides ou bases",
     description: "Produits corrosifs",
     family: "dechets_dangereux",
+    imageSrc: W.acides,
+    imageAlt:
+      "Contenants de produits corrosifs (acides ou bases) avec pictogrammes",
   },
   {
     id: "solvants_diluants",
@@ -135,6 +166,8 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Solvants ou diluants",
     description: "White-spirit, diluants, solvants",
     family: "dechets_dangereux",
+    imageSrc: W.solvants,
+    imageAlt: "Bidons et jerrycans de solvants ou diluants usagés",
   },
   {
     id: "peintures_colles_vernis",
@@ -142,6 +175,9 @@ export const PRO_WASTE_TYPES: ProWasteTypeOption[] = [
     title: "Peintures, colles ou vernis",
     description: "Pots, restes de peinture, colles",
     family: "dechets_dangereux",
+    imageSrc: W.peintures,
+    imageAlt:
+      "Pots de peinture, fûts et tubes de colle ou vernis — déchets dangereux",
   },
 ]
 

@@ -14,11 +14,13 @@ import {
 type OrderModalStepperProps = {
   stepIndex: number
   audience?: "particulier" | "professionnel"
+  compact?: boolean
 }
 
 export function OrderModalStepper({
   stepIndex,
   audience = "particulier",
+  compact = false,
 }: OrderModalStepperProps) {
   const steps = getOrderTunnelSteps(audience)
   const current = steps[stepIndex]
@@ -32,13 +34,19 @@ export function OrderModalStepper({
     })
   }, [stepIndex])
 
+  const manySteps = steps.length >= 6
+
   return (
     <div
-      className="order-tunnel-stepper min-w-0"
+      className={cn(
+        "order-tunnel-stepper min-w-0",
+        compact && "order-tunnel-stepper--compact",
+        compact && manySteps && "order-tunnel-stepper--steps-6"
+      )}
       aria-label={`Étape ${stepIndex + 1} sur ${steps.length} : ${current?.label}`}
     >
       <div className="order-tunnel-stepper__scroll min-w-0">
-        <div className="order-tunnel-stepper__track flex w-full min-w-0 items-start">
+        <div className="order-tunnel-stepper__track flex w-full min-w-0 items-start justify-center">
           {steps.map((step, index) => {
             const active = index === stepIndex
             const done = index < stepIndex
@@ -58,7 +66,7 @@ export function OrderModalStepper({
                 <div
                   ref={active ? activeCellRef : undefined}
                   className={cn(
-                    "order-tunnel-stepper__cell flex min-w-0 flex-1 flex-col items-center",
+                    "order-tunnel-stepper__cell flex min-w-0 shrink-0 flex-col items-center",
                     active && "order-tunnel-stepper__cell--active"
                   )}
                 >
@@ -87,7 +95,12 @@ export function OrderModalStepper({
         </div>
       </div>
 
-      <p className="order-tunnel-stepper__eyebrow mt-2 text-center text-[12px] font-medium leading-snug text-brand-navy sm:text-[13px]">
+      <p
+        className={cn(
+          "order-tunnel-stepper__eyebrow text-center font-medium leading-snug text-brand-navy",
+          !compact && "mt-2 text-[12px] sm:text-[13px]"
+        )}
+      >
         Étape {stepIndex + 1} sur {steps.length} · {current?.label}
       </p>
     </div>

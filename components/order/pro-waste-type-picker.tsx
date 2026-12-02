@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowLeft, ImageIcon, Recycle, TriangleAlert } from "lucide-react"
+import { Recycle, TriangleAlert } from "lucide-react"
 
 import {
   type ProWasteCategory,
@@ -18,6 +18,7 @@ type Props = {
   onCategoryChange: (category: ProWasteCategory | null) => void
   onSelectWasteType: (id: ProWasteTypeId) => void
   embedded?: boolean
+  className?: string
 }
 
 function CategoryCard({
@@ -41,7 +42,9 @@ function CategoryCard({
       aria-pressed={selected}
       onClick={onPick}
       className={cn(
-        "flex w-full items-start gap-3 rounded-2xl border-2 p-3.5 text-left shadow-sm outline-none transition-colors sm:p-4",
+        "order-tunnel-pro-waste-category-card flex h-full w-full min-h-[4.75rem] gap-3 rounded-2xl border-2 p-3.5 text-left shadow-sm outline-none transition-colors",
+        "flex-col items-stretch text-left sm:min-h-[5rem] sm:flex-row sm:items-start sm:p-4",
+        "max-[379px]:items-center max-[379px]:text-center",
         "focus-visible:border-brand-green focus-visible:ring-2 focus-visible:ring-brand-green/25",
         selected
           ? isHazard
@@ -54,7 +57,8 @@ function CategoryCard({
     >
       <span
         className={cn(
-          "flex size-11 shrink-0 items-center justify-center rounded-xl",
+          "flex size-11 shrink-0 items-center justify-center rounded-xl sm:size-12",
+          "max-[379px]:mx-auto",
           selected
             ? isHazard
               ? "bg-amber-100"
@@ -75,10 +79,10 @@ function CategoryCard({
         />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-semibold leading-snug text-brand-navy sm:text-base">
+        <span className="block text-pretty text-[15px] font-semibold leading-snug text-brand-navy sm:text-base">
           {meta.title}
         </span>
-        <span className="mt-0.5 block text-xs leading-snug text-brand-muted sm:text-[13px]">
+        <span className="mt-0.5 block text-pretty text-xs leading-snug text-brand-muted sm:text-[13px]">
           {meta.description}
         </span>
       </span>
@@ -113,23 +117,14 @@ function WasteTypeCard({
           : "border-[#E4E7EC] hover:border-brand-green/35"
       )}
     >
-      <div className="order-tunnel-waste-card__media relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-t-xl bg-[#E8ECE9]">
-        {option.imageSrc ? (
-          <Image
-            src={option.imageSrc}
-            alt={option.imageAlt ?? option.title}
-            fill
-            className="object-cover"
-            sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 220px"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-2 text-center text-brand-muted">
-            <ImageIcon className="size-8 opacity-40" strokeWidth={1.5} aria-hidden />
-            <span className="text-[10px] font-medium uppercase tracking-wide opacity-70">
-              Illustration à venir
-            </span>
-          </div>
-        )}
+      <div className="order-tunnel-waste-card__media relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-t-xl bg-[#F2F4F7]">
+        <Image
+          src={option.imageSrc}
+          alt={option.imageAlt}
+          fill
+          className="object-cover object-center"
+          sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 220px"
+        />
         <span
           className={cn(
             "absolute right-2 top-2 flex size-[22px] items-center justify-center rounded-full border-2 bg-white shadow-sm",
@@ -160,55 +155,47 @@ export function ProWasteTypePicker({
   onCategoryChange,
   onSelectWasteType,
   embedded,
+  className,
 }: Props) {
   const types = category ? proWasteTypesForCategory(category) : []
 
   return (
-    <div className="space-y-3.5">
-      <div
-        className="grid gap-2.5 sm:grid-cols-2 sm:gap-3"
-        role="group"
-        aria-label="Catégorie de déchet"
-      >
-        <CategoryCard
-          kind="non_dangereux"
-          selected={category === "non_dangereux"}
-          embedded={embedded}
-          onPick={() => {
-            if (category !== "non_dangereux") {
-              onCategoryChange("non_dangereux")
-            }
-          }}
-        />
-        <CategoryCard
-          kind="dangereux"
-          selected={category === "dangereux"}
-          embedded={embedded}
-          onPick={() => {
-            if (category !== "dangereux") {
-              onCategoryChange("dangereux")
-            }
-          }}
-        />
-      </div>
-
-      {category ? (
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between gap-2">
-            <p className="text-[12px] font-semibold uppercase tracking-wide text-brand-muted">
-              {PRO_WASTE_CATEGORY_LABELS[category].title}
-            </p>
-            <button
-              type="button"
-              className="inline-flex items-center gap-1 text-[12px] font-semibold text-brand-green hover:text-[#19752B]"
-              onClick={() => onCategoryChange(null)}
-            >
-              <ArrowLeft className="size-3.5" aria-hidden />
-              Catégorie
-            </button>
-          </div>
+    <div
+      className={cn(
+        "order-tunnel-pro-waste-picker",
+        category && embedded && "flex min-h-0 flex-1 flex-col",
+        !category && "space-y-3",
+        className
+      )}
+    >
+      {!category ? (
+        <>
           <div
-            className="order-tunnel-waste-grid grid grid-cols-2 items-stretch gap-3 sm:gap-3.5 md:grid-cols-3 md:gap-3 lg:gap-4"
+            className="order-tunnel-pro-waste-categories mx-auto grid w-full max-w-2xl grid-cols-1 gap-3 min-[480px]:grid-cols-2 min-[480px]:gap-3 md:gap-4"
+            role="group"
+            aria-label="Catégorie de déchet"
+          >
+            <CategoryCard
+              kind="non_dangereux"
+              selected={false}
+              embedded={embedded}
+              onPick={() => onCategoryChange("non_dangereux")}
+            />
+            <CategoryCard
+              kind="dangereux"
+              selected={false}
+              embedded={embedded}
+              onPick={() => onCategoryChange("dangereux")}
+            />
+          </div>
+          <p className="text-center text-[12px] leading-snug text-brand-muted sm:text-[13px]">
+            Choisissez une catégorie, puis le type de déchet.
+          </p>
+        </>
+      ) : (
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+          <div
+            className="order-tunnel-waste-grid grid min-h-0 flex-1 grid-cols-2 items-stretch gap-3 overflow-x-hidden overflow-y-auto overscroll-contain pb-1 sm:gap-4 md:grid-cols-3 md:gap-3 lg:gap-4"
             role="radiogroup"
             aria-label="Type de déchet détaillé"
           >
@@ -222,10 +209,6 @@ export function ProWasteTypePicker({
             ))}
           </div>
         </div>
-      ) : (
-        <p className="text-center text-[12px] leading-snug text-brand-muted sm:text-[13px]">
-          Choisissez d&apos;abord une catégorie, puis le type de déchet.
-        </p>
       )}
     </div>
   )

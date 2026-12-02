@@ -20,31 +20,11 @@ const OrderWidget = dynamic(loadOrderWidget, {
 })
 
 import { VITRINE_ICON_STROKE } from "./icons"
-import { getOrderTunnelSteps } from "@/lib/order/tunnel-steps"
-
 import { OrderModalStepper } from "./order-modal-stepper"
 import { useVitrineOrder } from "./order-context"
 import type { OrderDemoMode } from "@/lib/order/dev-order-demo"
 
-function orderModalTitle(
-  audience: "particulier" | "professionnel",
-  stepIndex: number
-): string {
-  const stepId = getOrderTunnelSteps(audience)[stepIndex]?.id
-  if (stepId === "infos-dates") {
-    return "Dates de livraison"
-  }
-  if (stepId === "infos-contact") {
-    return "Vos coordonnées"
-  }
-  if (stepId === "infos") {
-    return audience === "particulier"
-      ? "Préparer ma commande"
-      : "Préparer ma demande"
-  }
-  if (stepId === "recap" && audience === "particulier") {
-    return "Vérifier ma commande"
-  }
+function orderModalTitle(audience: "particulier" | "professionnel"): string {
   return audience === "particulier" ? "Choisir ma benne" : "Commander une benne"
 }
 
@@ -99,9 +79,10 @@ export function VitrineOrderModal() {
   }, [hasOpened])
 
   const hideTunnelHeader = isPostPaymentDemo(orderDemo) || postPaymentUi
+  const tunnelHeaderCompact = !orderDemo
   const dialogAriaLabel =
     demoModalTitle(orderDemo) ??
-    (postPaymentUi ? "Confirmation de commande" : orderModalTitle(audience, stepIndex))
+    (postPaymentUi ? "Confirmation de commande" : orderModalTitle(audience))
 
   useEffect(() => {
     if (!open) return
@@ -173,28 +154,48 @@ export function VitrineOrderModal() {
               </div>
             </div>
           ) : (
-            <div className="order-tunnel-header shrink-0 border-b px-4 pb-3 pt-3.5 sm:px-6 sm:pb-4 sm:pt-5 lg:pb-2.5 lg:pt-3">
-              <div className="grid grid-cols-[2.25rem_minmax(0,1fr)_2.25rem] items-start gap-x-2 pt-0.5 sm:gap-x-3">
-                <span className="h-9 w-9 shrink-0" aria-hidden="true" />
-                <div className="min-w-0 text-center">
-                  <h2 className="text-[18px] font-bold leading-tight text-brand-navy sm:text-[20px]">
-                    {orderModalTitle(audience, stepIndex)}
+            <div
+              className={cn(
+                "order-tunnel-header relative shrink-0 border-b px-4 sm:px-6",
+                tunnelHeaderCompact && "order-tunnel-header--compact"
+              )}
+            >
+              <div className="absolute right-4 top-2.5 z-10 sm:right-6 sm:top-3">
+                <OrderModalCloseButton onClick={closeOrder} />
+              </div>
+              <div className="order-tunnel-header__inner mx-auto w-full min-w-0">
+                <div className="order-tunnel-header__title-block pt-0.5 text-center">
+                  <h2
+                    className={cn(
+                      "order-tunnel-header__title text-pretty font-bold leading-tight text-brand-navy",
+                      tunnelHeaderCompact
+                        ? "order-tunnel-header__title--compact"
+                        : "text-[18px] sm:text-[20px]"
+                    )}
+                  >
+                    {orderModalTitle(audience)}
                   </h2>
                   {audience === "professionnel" ? (
-                    <p className="mt-1 text-[12px] leading-snug text-brand-muted sm:text-[13px]">
+                    <p
+                      className={cn(
+                        "order-tunnel-header__pro-hint mt-1 text-pretty leading-snug text-brand-muted",
+                        !tunnelHeaderCompact && "text-[12px] sm:text-[13px]"
+                      )}
+                    >
                       Demande professionnelle, sans paiement en ligne
                     </p>
                   ) : null}
                 </div>
-                <div className="justify-self-end">
-                  <OrderModalCloseButton onClick={closeOrder} />
-                </div>
+                {!orderDemo ? (
+                  <div className="order-tunnel-stepper-wrap mx-auto min-w-0 w-full max-w-[min(28rem,100%)]">
+                    <OrderModalStepper
+                      stepIndex={stepIndex}
+                      audience={audience}
+                      compact={tunnelHeaderCompact}
+                    />
+                  </div>
+                ) : null}
               </div>
-              {!orderDemo ? (
-                <div className="order-tunnel-stepper-wrap min-w-0 pt-2.5 sm:pt-3">
-                  <OrderModalStepper stepIndex={stepIndex} audience={audience} />
-                </div>
-              ) : null}
             </div>
           )}
 

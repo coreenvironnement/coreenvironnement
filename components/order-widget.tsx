@@ -608,6 +608,20 @@ export function OrderWidget({
         family !== null &&
         !isHazardousBenneFamily(family)
 
+  const goBackFromProIntentWaste = () => {
+    setAddressError(null)
+    if (proWasteCategory) {
+      setProWasteCategory(null)
+      setProWasteTypeId(null)
+      setFamily(null)
+      setSelectedPrestationId(null)
+      scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
+      return
+    }
+    setIntentPhase("location")
+    scrollContainerRef?.current?.scrollTo({ top: 0, behavior: "auto" })
+  }
+
   const syncDraftFromWidget = () => {
     if (!embedded) return
     patchDraft({ audience, address, selectedAddress })
@@ -1662,75 +1676,38 @@ export function OrderWidget({
                   </>
                 ) : (
                   <>
-                    {selectedAddress ? (
-                      <div
-                        className={cn(
-                          embedded
-                            ? ORDER_TUNNEL_CARD
-                            : "rounded-xl border border-primary/12 bg-white/95",
-                          "flex items-start gap-2.5 px-3.5 py-3"
-                        )}
-                      >
-                        <MapPin
-                          className="mt-0.5 size-4 shrink-0 text-brand-green"
-                                        aria-hidden
-                                      />
-                        <div className="min-w-0 flex-1">
-                          <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-muted">
-                            Livraison
-                          </p>
-                          <p className="mt-0.5 text-[13px] font-medium leading-snug text-brand-navy sm:text-sm">
-                            {selectedAddress.label}
-                          </p>
-                      </div>
-                        <button
-                          type="button"
-                          className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-brand-green hover:text-[#19752B]"
-                          onClick={() => {
-                            setAddressError(null)
-                            setIntentPhase("location")
-                          }}
-                        >
-                          <Pencil className="size-3.5" aria-hidden />
-                          Modifier
-                        </button>
-                    </div>
-                    ) : null}
-
-                    <div className="relative z-30 space-y-2.5">
-                      <p
-                        className={cn(
-                          ORDER_SECTION_LABEL,
-                          embedded && "text-center"
-                        )}
-                      >
+                    {!embedded && !proWasteCategory ? (
+                      <p className={cn(ORDER_SECTION_LABEL, "shrink-0")}>
                         Type de déchet
                       </p>
-                      <ProWasteTypePicker
-                        embedded={embedded}
-                        category={proWasteCategory}
-                        wasteTypeId={proWasteTypeId}
-                        onCategoryChange={(next) => {
-                          setProWasteCategory(next)
-                          setProWasteTypeId(null)
-                          setFamily(null)
-                          setSelectedPrestationId(null)
-                          setAddressError(null)
-                        }}
-                        onSelectWasteType={(id) => {
-                          const opt = proWasteTypeById(id)
-                          if (!opt) return
-                          setProWasteTypeId(id)
-                          setProWasteCategory(opt.category)
-                          setFamily(opt.family)
-                          setSelectedPrestationId(null)
-                          setAddressError(null)
-                        }}
-                      />
-                      {family && isHazardousBenneFamily(family) ? (
+                    ) : null}
+                    <ProWasteTypePicker
+                      embedded={embedded}
+                      className={embedded ? "min-h-0 flex-1" : undefined}
+                      category={proWasteCategory}
+                      wasteTypeId={proWasteTypeId}
+                      onCategoryChange={(next) => {
+                        setProWasteCategory(next)
+                        setProWasteTypeId(null)
+                        setFamily(null)
+                        setSelectedPrestationId(null)
+                        setAddressError(null)
+                      }}
+                      onSelectWasteType={(id) => {
+                        const opt = proWasteTypeById(id)
+                        if (!opt) return
+                        setProWasteTypeId(id)
+                        setProWasteCategory(opt.category)
+                        setFamily(opt.family)
+                        setSelectedPrestationId(null)
+                        setAddressError(null)
+                      }}
+                    />
+                    {family && isHazardousBenneFamily(family) ? (
+                      <div className="shrink-0">
                         <HazardousWasteTunnelNotice />
-                      ) : null}
-                  </div>
+                      </div>
+                    ) : null}
                   </>
                 )}
 
@@ -1743,20 +1720,81 @@ export function OrderWidget({
                 {!embedded ? (
                   <div className="space-y-2">
                     <OrderTunnelHelpPhone />
-                    <OrderTunnelContinueButton
-                      onClick={() => goToForfait()}
-                      disabled={!canLeaveIntentWaste}
-                    />
+                    {audience === "professionnel" ? (
+                      <div className={ORDER_TUNNEL_STEP_ACTIONS}>
+                        <Button
+                          variant="outline"
+                          type="button"
+                          className={cn(
+                            orderOutlineBtn(embedded),
+                            ORDER_TUNNEL_BTN_BACK,
+                            "border-primary/20 bg-transparent font-medium text-brand-muted hover:bg-primary/5 hover:text-brand-navy"
+                          )}
+                          onClick={goBackFromProIntentWaste}
+                        >
+                          <ArrowLeft className="mr-2 size-4" />
+                          Retour
+                        </Button>
+                        <Button
+                          type="button"
+                          className={cn(
+                            ORDER_TUNNEL_BTN_PRIMARY,
+                            "h-11 rounded-xl text-base font-semibold shadow-lg"
+                          )}
+                          disabled={!canLeaveIntentWaste}
+                          onClick={() => goToForfait()}
+                        >
+                          Continuer
+                          <ChevronRight className="ml-2 size-4" />
+                        </Button>
+                      </div>
+                    ) : (
+                      <OrderTunnelContinueButton
+                        onClick={() => goToForfait()}
+                        disabled={!canLeaveIntentWaste}
+                      />
+                    )}
               </div>
                 ) : null}
               </div>
               {embedded ? (
                 <div className={orderTunnelStepNavClass(true)}>
                   <OrderTunnelHelpPhone />
-                  <OrderTunnelContinueButton
-                    onClick={() => goToForfait()}
-                    disabled={!canLeaveIntentWaste}
-                  />
+                  {audience === "professionnel" ? (
+                    <div className={ORDER_TUNNEL_STEP_ACTIONS}>
+                      <Button
+                        variant="outline"
+                        type="button"
+                        className={cn(
+                          orderOutlineBtn(embedded),
+                          ORDER_TUNNEL_BTN_BACK,
+                          "border-primary/20 bg-transparent font-medium text-brand-muted hover:bg-primary/5 hover:text-brand-navy",
+                          embedded && "order-tunnel-outline-btn"
+                        )}
+                        onClick={goBackFromProIntentWaste}
+                      >
+                        <ArrowLeft className="mr-2 size-4" />
+                        Retour
+                      </Button>
+                      <Button
+                        type="button"
+                        className={cn(
+                          ORDER_TUNNEL_BTN_PRIMARY,
+                          "h-11 rounded-xl text-base font-semibold shadow-lg"
+                        )}
+                        disabled={!canLeaveIntentWaste}
+                        onClick={() => goToForfait()}
+                      >
+                        Continuer
+                        <ChevronRight className="ml-2 size-4 shrink-0" />
+                      </Button>
+                    </div>
+                  ) : (
+                    <OrderTunnelContinueButton
+                      onClick={() => goToForfait()}
+                      disabled={!canLeaveIntentWaste}
+                    />
+                  )}
                 </div>
               ) : null}
             </motion.div>
@@ -2118,35 +2156,19 @@ export function OrderWidget({
 
               {(step === "infos-contact" || (audience === "professionnel" && step === "infos")) && (
               <div className="space-y-2.5">
-                <div
-                  className={cn(
-                    "space-y-1",
-                    audience === "particulier" && "text-center"
-                  )}
-                >
-                  <p
-                    className={cn(
-                      ORDER_SECTION_LABEL,
-                      audience === "particulier" && "text-center"
-                    )}
-                  >
-                    {audience === "professionnel"
-                      ? "Votre entreprise"
-                      : "Vos coordonnées pour préparer la livraison"}
-                  </p>
-                  <p
-                    className={cn(
-                      ORDER_HELP_TEXT,
-                      audience === "particulier" && "justify-center text-center"
-                    )}
-                  >
-                    <span>
-                      {audience === "professionnel"
-                        ? "Ces informations nous permettent de confirmer votre demande et de vous contacter pour organiser la livraison."
-                        : "Ces informations nous permettent de confirmer votre commande et de vous contacter pour organiser la livraison."}
-                  </span>
-                  </p>
-                </div>
+                {audience === "particulier" ? (
+                  <div className="space-y-1 text-center">
+                    <p className={cn(ORDER_SECTION_LABEL, "text-center")}>
+                      Vos coordonnées pour préparer la livraison
+                    </p>
+                    <p className={cn(ORDER_HELP_TEXT, "justify-center text-center")}>
+                      <span>
+                        Ces informations nous permettent de confirmer votre commande et de
+                        vous contacter pour organiser la livraison.
+                      </span>
+                    </p>
+                  </div>
+                ) : null}
               {audience === "professionnel" ? (
                   <>
                     <EntrepriseLookupFields
@@ -2826,7 +2848,8 @@ function PrestationCard({
     ? tunnelFluxCardSubtitle(family, particulierWasteId)
     : subtitleFromPrestationLabel(prestation.label)
 
-  const centeredForfait = hidePricing
+  const centeredForfait = hidePricing && showTtc
+  const forfaitRowCompact = hidePricing && !showTtc
   const forfaitPickLayout = showTtc || hidePricing
   const wasteTriggerClass = cn(
     "mt-1 h-auto min-h-7 py-0.5 text-xs font-medium text-brand-navy underline-offset-2 hover:underline",
@@ -2917,9 +2940,13 @@ function PrestationCard({
       }}
       className={cn(
         "order-tunnel-prestation-card flex w-full min-w-0 cursor-pointer overflow-hidden rounded-2xl border-2 shadow-sm outline-none transition-[border-color,box-shadow,background-color]",
-        centeredForfait
-          ? "relative flex-col items-center gap-2.5 p-3.5 text-center sm:gap-3 sm:p-4 order-tunnel-prestation-card--centered"
-          : "gap-2.5 p-3 text-left sm:gap-3 sm:p-3.5",
+        centeredForfait &&
+          "relative flex-col items-center gap-2.5 p-3.5 text-center sm:gap-3 sm:p-4 order-tunnel-prestation-card--centered",
+        forfaitRowCompact &&
+          "order-tunnel-prestation-card--row flex-row items-center gap-3 p-3 text-left sm:gap-3.5 sm:p-3.5",
+        !centeredForfait &&
+          !forfaitRowCompact &&
+          "gap-2.5 p-3 text-left sm:gap-3 sm:p-3.5",
         "focus-visible:border-brand-green focus-visible:ring-2 focus-visible:ring-brand-green/25",
         selected
           ? warmSurface
