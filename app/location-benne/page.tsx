@@ -49,10 +49,10 @@ export default function LocationBenneHubPage() {
           intent: "default",
           title: HUB_TITLE,
           description: HUB_DESCRIPTION,
-          h1Line1: "Location de benne : Île-de-France, Oise et Eure-et-Loir",
-          h1Line2: "Commande en ligne, tarif avant validation",
+          h1Line1: "Louez votre benne en Île-de-France",
+          h1Line2: "",
           intro:
-            "Dès 330 € HT · tarif selon adresse et déchet · commande en 2 minutes · IDF, 60 et 28.",
+            "Oise (60) et Eure-et-Loir (28) · dès 330 € HT · tarif selon adresse et déchet · commande en 2 minutes.",
           chipLabel: "Gestion des déchets · IDF · Oise · Eure-et-Loir",
           canonicalPath: "/location-benne",
         }}
