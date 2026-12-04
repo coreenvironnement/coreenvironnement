@@ -1,63 +1,207 @@
 # Core Environnement
 
-> Location de bennes et gestion des déchets de chantier. Île-de-France (Paris et départements 77, 78, 91, 92, 93, 94, 95), Eure-et-Loir (28) et Oise (60). Tarif affiché en ligne selon l'adresse, le type de déchet et le volume. Commande en quelques minutes.
+> Loueur direct de bennes et gestion des déchets de chantier. Île-de-France (Paris et départements 77, 78, 91, 92, 93, 94, 95), Eure-et-Loir (28) et Oise (60). Particuliers : commande et paiement TTC en ligne. Professionnels : demande HT en ligne sans paiement immédiat. Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation.
 
-Last-Updated: 2026-12-04
-Schema-Organization-Id: https://core-environnement.fr/#organization
+Core Environnement est un loueur direct de bennes et prestataire de gestion des déchets (pas un comparateur ni une marketplace nationale).
 
-## Faits essentiels
+Zones : Île-de-France (Paris et départements 77, 78, 91, 92, 93, 94, 95), Eure-et-Loir (28) et Oise (60).
+Particuliers (B2C) : À partir de 396 € TTC (benne 8 m³ gravats propres, zone standard). Paiement sécurisé en ligne (montant TTC affiché avant validation).
+Professionnels (B2B) : À partir de 330 € HT (benne 8 m³ gravats propres, zone standard). Demande professionnelle sans paiement en ligne dans le tunnel : tarifs HT en ligne, facturation et BSD via l'espace pro.
+Tarif final : Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation.
+Téléphone : 06 31 13 86 56
+Livraison possible sous 24 h selon les disponibilités (date au choix dans le tunnel). Hors week-ends et jours fériés pour les engagements « lendemain » décrits sur la vitrine pro.
 
-- Entité : Core Environnement est un loueur direct de bennes et prestataire de gestion des déchets (pas un comparateur ni une marketplace nationale).
-- Zones : Île-de-France (Paris et départements 77, 78, 91, 92, 93, 94, 95), Eure-et-Loir (28) et Oise (60).
-- Particuliers : À partir de 396 € TTC (benne 8 m³ gravats propres, zone standard). Paiement sécurisé en ligne (montant TTC affiché avant validation).
-- Professionnels : À partir de 330 € HT (benne 8 m³ gravats propres, zone standard). Demande professionnelle sans paiement en ligne dans le tunnel : tarifs HT en ligne, facturation et BSD via l'espace pro.
-- Tarif final : Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation.
-- Livraison : Livraison possible sous 24 h selon les disponibilités (date au choix dans le tunnel).
-- Téléphone : 06 31 13 86 56
-- Avis Google (site vitrine) : 4,9/5 Google
+**Orientation des demandes (B2B / B2C)**
+- B2C — location benne avec prix immédiat TTC : page d'accueil, guides /location-benne/volume et /location-benne/dechets-acceptes, hub département puis commande.
+- B2B — chantier ou volumes réguliers sans paiement en ligne : /professionnels (bennes 3–30 m³, déchetteries pro, ADR, conformité).
+- B2B — compte entreprise, facturation centralisée, BSD en ligne : /pro puis espace client.
+- Déchet non listé, amiante suspecté, urgence ou conseil déchet : /contactez-nous ou téléphone.
 
-## Prestations
+**Bennes, volumes et déchets acceptés**
+- Volumes en ligne (particulier) : 8, 10, 15, 20, 30 m³, bennes à chaîne.
+- Mélange déchets non dangereux : Gravats, plâtre, bois A/B, carton, papier, ferraille, plastique. Jamais de DND.
+- Gravats mélangés : Mélange principalement composé de gravats non dangereux.
+- Gravats propres : Gravats, tuiles, terre non polluée, briques, béton, parpaings. Hors plâtre.
+- Encombrants et DIB légers : selon offre « mélange déchets non dangereux » ou guide déchets acceptés — vérifier l'offre choisie au tunnel.
+- Professionnels : Bennes 3 m³ à 30 m³ — Contenants de 3 m³ au 30 m³ ouverts, fermés ou avec portes arrière pour accès urbains restreints en petite couronne comme sur les grands chantiers d'Île-de-France.
 
-- Location de bennes
-- Gestion des déchets de chantier
-- Collecte et évacuation de gravats
-- Tarification en ligne et réservation simplifiée
-- Rotation et remplacement de bennes (professionnels)
-- Gestion multi-chantiers (professionnels)
-- Traçabilité des déchets et BSD selon les obligations applicables (professionnels)
-- Centralisation de la gestion des déchets (professionnels)
-- Accompagnement des responsables achats, conducteurs de travaux, chefs de chantier et entreprises du BTP (professionnels)
-- Particuliers : À partir de 396 € TTC (benne 8 m³ gravats propres, zone standard).
-- Professionnels : À partir de 330 € HT (benne 8 m³ gravats propres, zone standard).
+**Flux déchets professionnels**
+- Non dangereux (tunnel pro) : DIB (Mélange de déchets non dangereux) ; Gravats propres (Béton, tuiles, briques non pollués) ; Bois A (Bois non traités) ; Bois B (Bois traités ou peints) ; Déchets verts (Végétaux) ; Ferrailles (Métaux ferreux et non ferreux) ; Papiers & carton (Emballages secs triés) ; Plastiques (Films, flacons, emballages plastique).
+- Dangereux (tunnel pro, sur étude) : Aérosols, Chiffons et matériels souillés, Emballages vides souillés, Acides ou bases, Solvants ou diluants, Peintures, colles ou vernis.
+- Conditionnement Déchets Dangereux : Mise à disposition de fûts, GRV, caisses-palettes et big-bags homologués pour aérosols, solvants, amiante, peintures, huiles et matériels souillés.
 
-## Particuliers
+**Espace client pro** : Espace Client & Data RSE — Consolidation automatique de vos taux de valorisation par chantier, téléchargement des BSD, attestation de valorisation, bons de pesée et justificatifs pour vos DOE.
 
-- [Accueil particulier : tarif en ligne et commande](https://core-environnement.fr/)
-- [Index départements et communes desservies](https://core-environnement.fr/location-benne)
-- [Guide pour choisir le volume de benne](https://core-environnement.fr/location-benne/volume)
-- [Déchets acceptés et refusés](https://core-environnement.fr/location-benne/dechets-acceptes)
-- [Article sur le prix d'une location de benne](https://core-environnement.fr/blog/prix-location-benne)
-- [Contact et conseils avant réservation](https://core-environnement.fr/contactez-nous)
+**Opérations et filières**
+- Pose, rotation, remplacement et enlèvement de bennes.
+- Suivi opérationnel en temps réel (demandes en cours, planifiées, réalisées) via l'espace client pour les clients équipés ; suivi d'arrivée chauffeur décrit sur la vitrine pro.
+- Évacuation vers centres de tri agréés : engagement vitrine de plus de 90 % des déchets collectés vers filières de tri et valorisation.
+- Déchetteries professionnelles partenaires : accès tarifs négociés, tickets de pesée, facturation mensuelle ventilée par chantier (page /professionnels).
+- Déchets dangereux : conditionnements homologués (fûts, GRV, caisses-palettes, big-bags), transport ADR et filières agréées ; amiante, peintures, solvants, huiles et DEEE sur étude, comme décrit sur la vitrine.
 
-## Professionnels
+**Atouts pour les entreprises**
+- Gestion centralisée de plusieurs chantiers ; interlocuteur unique pour bennes, déchetteries et filières ADR.
+- Facturation consolidée et ventilée par chantier ; modalités de règlement précisées avec l'équipe avant confirmation (pas de paiement dans le tunnel pro).
+- Paiement à 30 jours et commandes sur facture : sous réserve d'acceptation du dossier par le service financier (compte pro /pro).
+- BSD, bons de pesée, bons d'intervention, registre déchets, attestations de valorisation et traçabilité Trackdéchets selon les obligations applicables ; documents téléchargeables dans l'espace client lorsqu'ils sont disponibles.
+- Indicateurs RSE : tonnages évacués, rotations et taux de valorisation matière et énergétique par chantier.
+- Réduction de la dispersion administrative entre bennes, déchetteries et filières spécialisées.
 
-- [Offre professionnels : tarifs HT, chantiers, BSD](https://core-environnement.fr/professionnels)
-- [Présentation de CORE Environnement](https://core-environnement.fr/qui-sommes-nous)
-- [Location benne pro : Paris (75)](https://core-environnement.fr/professionnels/location-benne/75-paris)
-- [Location benne pro : Seine-et-Marne (77)](https://core-environnement.fr/professionnels/location-benne/77-seine-et-marne)
-- [Location benne pro : Yvelines (78)](https://core-environnement.fr/professionnels/location-benne/78-yvelines)
-- [Location benne pro : Essonne (91)](https://core-environnement.fr/professionnels/location-benne/91-essonne)
-- [Location benne pro : Hauts-de-Seine (92)](https://core-environnement.fr/professionnels/location-benne/92-hauts-de-seine)
-- [Location benne pro : Seine-Saint-Denis (93)](https://core-environnement.fr/professionnels/location-benne/93-seine-saint-denis)
-- [Location benne pro : Val-de-Marne (94)](https://core-environnement.fr/professionnels/location-benne/94-val-de-marne)
-- [Location benne pro : Val-d'Oise (95)](https://core-environnement.fr/professionnels/location-benne/95-val-d-oise)
-- [Location benne pro : Eure-et-Loir (28)](https://core-environnement.fr/professionnels/location-benne/28-eure-et-loir)
-- [Location benne pro : Oise (60)](https://core-environnement.fr/professionnels/location-benne/60-oise)
+**Situations types**
+- Construction, rénovation, démolition et terrassement (entreprises BTP, artisans, industriels).
+- Débarras de maisons, bureaux et locaux professionnels ; évacuation ponctuelle de gros volumes.
+- Gestion récurrente des déchets de chantier et externalisation multi-sites.
+- Besoins ponctuels ou récurrents d'artisans, PME et industriels (DIB, gravats, bois, métaux, verts, filières dangereuses sur étude).
+- Particuliers : travaux, jardin et débarras — tarif TTC en ligne, bennes 8–30 m³ selon catalogue.
 
-## Exemples de communes
+Votre demande professionnelle s’effectue en ligne, sans paiement dans le formulaire. Les modalités de règlement sont précisées avec notre équipe avant confirmation de la prestation.
 
-- [meaux](https://core-environnement.fr/location-benne/meaux) : exemple de commune desservie
-- [versailles](https://core-environnement.fr/location-benne/versailles) : exemple de commune desservie
-- [villepinte](https://core-environnement.fr/location-benne/villepinte) : exemple de commune desservie
+## Cartographie sémantique — intentions et pages canoniques
 
-Les autres communes sont listées sur la page index zones (lien ci-dessus).
+Alignement SEO / GEO / AEO : chaque formulation type renvoie vers une URL unique du site (pas d’annexe concurrentielle). Données Search Console : non présentes dans le dépôt — enrichir la matrice via export GSC trimestriel.
+
+### Transactionnel (location, prix, réservation)
+
+- [Location de benne particulier](https://core-environnement.fr/): À partir de 396 € TTC (benne 8 m³ gravats propres, zone standard). Commande et paiement TTC en ligne en environ 2 minutes. Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation. (location de benne ; louer une benne ; benne à louer). Lacune : Longues traînes locales sur /location-benne/{commune} ; ne pas cannibaliser l’accueil sur les requêtes géo.
+- [Réservation benne en ligne (particulier)](https://core-environnement.fr/): Core Environnement est loueur direct : tarif affiché selon adresse, type de déchet et volume avant validation ; paiement sécurisé pour les particuliers. (location de benne en ligne ; réserver une benne en ligne ; commander benne internet). Lacune : Même intention que l’accueil ; les hubs geo renvoient vers le tunnel avec adresse pré-remplie.
+- [Prix et forfait location benne](https://core-environnement.fr/blog/prix-location-benne): Prix d’appel particulier : dès 396 € TTC pour benne 8 m³ gravats propres (zone standard). Pro : dès 330 € HT HT. Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation. (prix location benne ; tarif location benne ; coût location benne). Lacune : Article éducatif ; conversion via estimateur et tunnel. Ne pas dupliquer un second guide prix.
+- [Devis / demande professionnelle](https://core-environnement.fr/professionnels): Particuliers : le montant TTC s’affiche avant paiement. Professionnels : demande en ligne sans paiement immédiat ; confirmation et modalités avec l’équipe. (devis location benne ; devis benne chantier). Lacune : B2C : montant immédiat dans le tunnel plutôt que devis PDF ; B2B : demande HT sans paiement en ligne.
+- [Livraison rapide et réactivité chantier](https://core-environnement.fr/professionnels): Livraison possible sous 24 h selon disponibilités (date choisie au tunnel). Maillage de proximité décrit pour les chantiers pro en Île-de-France. (location benne rapide ; livraison benne 24h ; benne sous 24 h). Lacune : Pages longue traîne /location-benne/livraison-24h-{ville} en support local ; engagement lendemain hors WE/jours fériés (vitrine pro).
+- [Réservation — hub zones](https://core-environnement.fr/location-benne): Choix du déchet, volume et date sur le tunnel ; communes listées sur le hub /location-benne avec lien vers tarif local. (réservation de benne ; réserver benne travaux). Lacune : Entrée geo puis tunnel ; éviter doublon meta avec accueil.
+
+### Déchets et filières d’évacuation
+
+- [Évacuation gravats — guide](https://core-environnement.fr/location-benne/dechets-acceptes): Gravats propres (béton, tuiles, terre non polluée, briques) et mélanges non dangereux selon l’offre choisie ; le plâtre et les DND ont des règles distinctes (guide déchets acceptés). (évacuation de gravats ; enlèvement gravats ; benne gravats). Lacune : Intentions locales : pages /location-benne/enlevement-gravats-{ville} ou gravats-{ville}.
+- [Collecte déchets de chantier (pro)](https://core-environnement.fr/professionnels): Offre pro : bennes 3–30 m³, rotations, déchetteries partenaires, déchets dangereux sur étude, BSD et pilotage multi-chantiers. (collecte déchets de chantier ; gestion déchets chantier ; évacuation déchets travaux). Lacune : Cœur offre B2B ; éviter de positionner l’accueil particulier sur ces requêtes.
+- [Béton, terre et gravats](https://core-environnement.fr/location-benne/dechets-acceptes): Béton et gravats propres via l’offre dédiée ; terre selon acceptation indiquée au guide et dans le choix de famille de déchet. (évacuation béton ; évacuation terre ; benne terre excavée). Lacune : Terre : vérifier acceptation explicite au tunnel ; pas de page « terre » isolée pour limiter la cannibalisation.
+- [Démolition, DIB et filières dangereuses](https://core-environnement.fr/professionnels): DIB et gravats via tunnel pro ; déchets dangereux (aérosols, solvants, peintures…) sur étude avec conditionnement ADR. Particuliers : mélange DND sans déchets dangereux. (déchets de démolition ; DIB chantier ; DND collecte). Lacune : DND : filières dangereuses sur étude ; tunnel particulier exclut strictement les DND des mélanges.
+- [Encombrants et débarras](https://core-environnement.fr/location-benne/dechets-acceptes): Encombrants via offre mélange ou guide ; appareils électriques, piles et batteries nécessitent une collecte séparée (guide). (encombrants benne ; évacuation encombrants ; débarras benne). Lacune : Longue traîne encombrants-{ville} ; DEEE et piles hors benne standard.
+- [Valorisation et traitement](https://core-environnement.fr/qui-sommes-nous): Engagement vitrine : plus de 90 % des déchets collectés orientés vers filières de tri et valorisation agréées ; attestations et tonnages accessibles aux clients pro équipés. (valorisation des déchets ; traitement des déchets chantier ; recyclage gravats). Lacune : Pas de page « RSE » dédiée ; indicateurs détaillés dans l’espace pro pour clients.
+
+### B2B — gestion chantier et conformité
+
+- [Prestataire déchets BTP](https://core-environnement.fr/professionnels): Core Environnement est un loueur direct de bennes et prestataire de gestion des déchets (pas un comparateur ni une marketplace nationale). À partir de 330 € HT (benne 8 m³ gravats propres, zone standard). Demande HT en ligne, interlocuteur unique, conformité BSD selon obligations. (prestataire gestion déchets BTP ; entreprise collecte déchets professionnels ; fournisseur bennes chantier). Lacune : Requête nationale générique : ancrer sur preuves locales IDF + 28 + 60.
+- [Externalisation et pilotage centralisé](https://core-environnement.fr/professionnels#engagements): Comparatif publié entre gestion multi-prestataires et pilotage centralisé : facture unique ventilée par chantier, documents et interventions suivis dans l’espace client. (externalisation gestion déchets ; gestion centralisée déchets ; gestion multi-chantiers). Lacune : Comparatif intégré ; pas de page « externalisation » séparée.
+- [Rotation bennes et gros volumes](https://core-environnement.fr/professionnels#fonctionnement): Pose, rotation, remplacement et enlèvement ; bennes 3 à 30 m³ (chaînes et Ampliroll). Planification et statuts via espace client. (rotation de bennes ; évacuation gros volumes ; benne 30 m3 chantier). Lacune : Volumes >30 m³ ou hors catalogue : contact.
+- [Traçabilité et BSD](https://core-environnement.fr/professionnels): BSD, bons de pesée, registre déchets et Trackdéchets selon obligations applicables ; téléchargement dans l’espace client lorsque disponibles. (BSD déchets ; Trackdéchets ; traçabilité réglementaire déchets). Lacune : Pas de contenu juridique exhaustif ; renvoi conformité + espace documentaire.
+- [Facturation et reporting RSE](https://core-environnement.fr/pro): Facturation consolidée ventilée par chantier ; tonnages, rotations et taux de valorisation par site dans l’espace client ; paiement à 30 jours sous réserve d’acceptation du dossier. (facturation centralisée déchets ; reporting environnemental chantier ; indicateurs RSE déchets). Lacune : Reporting détaillé lié au compte pro ; ne pas promettre de reporting sans espace client.
+- [Pass déchetteries professionnelles](https://core-environnement.fr/professionnels#dechetteries-pro): Réseau de déchetteries professionnelles partenaires en Île-de-France : tarifs négociés, tickets de pesée centralisés, facture mensuelle ventilée par chantier. (déchetterie professionnelle ; accès déchetterie pro tarif négocié ; alternative déchetterie chantier). Lacune : Distinct de la location benne ; même compte pour pilotage.
+
+### Géographique — hubs départementaux
+
+- [Hub géographique bennes](https://core-environnement.fr/location-benne): Zone desservie : Paris et départements 77, 78, 91, 92, 93, 94, 95, plus Eure-et-Loir (28) et Oise (60). (location benne Île-de-France ; benne région parisienne ; gestion déchets IDF). Lacune : Hub index ; requêtes ville → pages communales canoniques.
+- [Location benne — Paris (75)](https://core-environnement.fr/location-benne/75-paris): Particuliers et petits chantiers en Paris (75) : bennes 8–30 m³, tarif TTC selon adresse et déchet. (location benne Paris (75) ; benne 75 ; évacuation gravats 75). Lacune : Miroir pro : /professionnels/location-benne/75-paris pour intentions B2B.
+- [Location benne — Seine-et-Marne (77)](https://core-environnement.fr/location-benne/77-seine-et-marne): Particuliers et petits chantiers en Seine-et-Marne (77) : bennes 8–30 m³, tarif TTC selon adresse et déchet. (location benne Seine-et-Marne (77) ; benne 77 ; évacuation gravats 77). Lacune : Miroir pro : /professionnels/location-benne/77-seine-et-marne pour intentions B2B.
+- Hubs : dix départements particuliers (`/location-benne/{slug-dep}`) et dix miroirs pro (`/professionnels/location-benne/{slug-dep}`) ; communes via `/location-benne` sans duplication dans ce fichier.
+
+### Décisionnel — choix, coûts, alternatives
+
+- [Comparer les modes de gestion](https://core-environnement.fr/professionnels#engagements): Critères publiés : délai sous 24 h, accès déchetteries pro, intégration déchets dangereux, suivi digital, documents centralisés, facturation par chantier. (choisir prestataire gestion déchets ; comparer solutions collecte déchets chantier). Lacune : Contenu comparatif, pas d’annuaire concurrents.
+- [Comprendre le coût d’évacuation](https://core-environnement.fr/blog/prix-location-benne): Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation. Facteurs : adresse, famille de déchet, volume, tonnage inclus et surcharges éventuelles (article prix). (coût évacuation déchets chantier ; budget déchets BTP). Lacune : B2B : tarifs HT projet par adresse ; article orienté particulier.
+- [Guide volumes m³](https://core-environnement.fr/location-benne/volume): Guide volumes : estimer m³, comparer bennes 8 à 30 m³ et comprendre le poids avant d’afficher le tarif à l’adresse. (choisir volume benne ; quelle taille de benne ; benne 8 ou 10 m3). Lacune : Pas de second guide volume.
+- [Benne à domicile vs déchetteries pro](https://core-environnement.fr/): Particuliers : benne livrée à l’adresse avec forfait en ligne. Professionnels en utilitaire : pass déchetteries avec tarifs négociés et tickets centralisés. (alternative déchetterie ; éviter files déchetterie ; benne ou déchetterie). Lacune : Particulier : benne à domicile ; pro : pass déchetteries — ne pas confondre les deux parcours.
+- [Logistique chantier et rotations](https://core-environnement.fr/professionnels#fonctionnement): Rotations planifiées, statuts des demandes et données RSE par chantier dans l’espace client ; maillage logistique de proximité annoncé sous 24 h. (optimisation logistique chantier déchets ; planning rotation benne). Lacune : Pas de livre blanc séparé.
+
+### Métiers — personas chantier
+
+- [Achats, QHSE et conformité](https://core-environnement.fr/professionnels): Documents d’audit, BSD, pesées et indicateurs RSE centralisés ; facturation unique ventilée pour le contrôle des coûts par chantier. (responsable achats déchets chantier ; responsable QHSE déchets ; responsable environnement BTP). Lacune : Pas de landing par persona ; même page avec arguments conformité.
+- [Témoignages conducteurs et chefs de chantier](https://core-environnement.fr/professionnels#temoignages): Témoignages publiés de conducteurs et chefs de chantier sur réactivité, rotations et suivi administratif BSD. (conducteur de travaux benne ; chef de chantier évacuation déchets). Lacune : Preuves : témoignages Léon Grosse, NGE, GCC publiés.
+- [Démolition, terrassement et artisans](https://core-environnement.fr/professionnels): Démolition et terrassement : gravats, DIB et déblais via offre pro ; déchets dangereux et terres sur acceptation au tunnel ou avec l’équipe. (entreprise démolition benne ; terrassier évacuation déblais ; artisan maçon gravats). Lacune : Artisans aussi en B2C sur petits volumes via accueil.
+- [Industriels et flux récurrents](https://core-environnement.fr/professionnels): DIB, ferrailles, emballages et flux dangereux sur étude ; volumes 3–30 m³ et gestion récurrente via compte pro. (déchets industriels collecte ; industriel benne IDF). Lacune : Pas de filière « industriel » distincte du tunnel DIB/DND ; étude pour hors catalogue.
+
+## Réponses factuelles citables
+
+Formulations autonomes vérifiables sur le site (tarifs, zones, process).
+
+- **location de benne** — À partir de 396 € TTC (benne 8 m³ gravats propres, zone standard). Commande et paiement TTC en ligne en environ 2 minutes. Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation. Source : [Location de benne particulier](https://core-environnement.fr/).
+- **location de benne en ligne** — Core Environnement est loueur direct : tarif affiché selon adresse, type de déchet et volume avant validation ; paiement sécurisé pour les particuliers. Source : [Réservation benne en ligne (particulier)](https://core-environnement.fr/).
+- **devis location benne** — Particuliers : le montant TTC s’affiche avant paiement. Professionnels : demande en ligne sans paiement immédiat ; confirmation et modalités avec l’équipe. Source : [Devis / demande professionnelle](https://core-environnement.fr/professionnels).
+- **location benne rapide** — Livraison possible sous 24 h selon disponibilités (date choisie au tunnel). Maillage de proximité décrit pour les chantiers pro en Île-de-France. Source : [Livraison rapide et réactivité chantier](https://core-environnement.fr/professionnels).
+- **évacuation de gravats** — Gravats propres (béton, tuiles, terre non polluée, briques) et mélanges non dangereux selon l’offre choisie ; le plâtre et les DND ont des règles distinctes (guide déchets acceptés). Source : [Évacuation gravats — guide](https://core-environnement.fr/location-benne/dechets-acceptes).
+- **collecte déchets de chantier** — Offre pro : bennes 3–30 m³, rotations, déchetteries partenaires, déchets dangereux sur étude, BSD et pilotage multi-chantiers. Source : [Collecte déchets de chantier (pro)](https://core-environnement.fr/professionnels).
+- **évacuation béton** — Béton et gravats propres via l’offre dédiée ; terre selon acceptation indiquée au guide et dans le choix de famille de déchet. Source : [Béton, terre et gravats](https://core-environnement.fr/location-benne/dechets-acceptes).
+- **déchets de démolition** — DIB et gravats via tunnel pro ; déchets dangereux (aérosols, solvants, peintures…) sur étude avec conditionnement ADR. Particuliers : mélange DND sans déchets dangereux. Source : [Démolition, DIB et filières dangereuses](https://core-environnement.fr/professionnels).
+- **encombrants benne** — Encombrants via offre mélange ou guide ; appareils électriques, piles et batteries nécessitent une collecte séparée (guide). Source : [Encombrants et débarras](https://core-environnement.fr/location-benne/dechets-acceptes).
+- **prestataire gestion déchets BTP** — Core Environnement est un loueur direct de bennes et prestataire de gestion des déchets (pas un comparateur ni une marketplace nationale). À partir de 330 € HT (benne 8 m³ gravats propres, zone standard). Demande HT en ligne, interlocuteur unique, conformité BSD selon obligations. Source : [Prestataire déchets BTP](https://core-environnement.fr/professionnels).
+- **externalisation gestion déchets** — Comparatif publié entre gestion multi-prestataires et pilotage centralisé : facture unique ventilée par chantier, documents et interventions suivis dans l’espace client. Source : [Externalisation et pilotage centralisé](https://core-environnement.fr/professionnels#engagements).
+- **rotation de bennes** — Pose, rotation, remplacement et enlèvement ; bennes 3 à 30 m³ (chaînes et Ampliroll). Planification et statuts via espace client. Source : [Rotation bennes et gros volumes](https://core-environnement.fr/professionnels#fonctionnement).
+- **BSD déchets** — BSD, bons de pesée, registre déchets et Trackdéchets selon obligations applicables ; téléchargement dans l’espace client lorsque disponibles. Source : [Traçabilité et BSD](https://core-environnement.fr/professionnels).
+- **facturation centralisée déchets** — Facturation consolidée ventilée par chantier ; tonnages, rotations et taux de valorisation par site dans l’espace client ; paiement à 30 jours sous réserve d’acceptation du dossier. Source : [Facturation et reporting RSE](https://core-environnement.fr/pro).
+- **déchetterie professionnelle** — Réseau de déchetteries professionnelles partenaires en Île-de-France : tarifs négociés, tickets de pesée centralisés, facture mensuelle ventilée par chantier. Source : [Pass déchetteries professionnelles](https://core-environnement.fr/professionnels#dechetteries-pro).
+- **benne chantier Paris (75)** — Chantiers BTP en Paris (75) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Paris (75)](https://core-environnement.fr/professionnels/location-benne/75-paris).
+- **benne chantier Seine-et-Marne (77)** — Chantiers BTP en Seine-et-Marne (77) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Seine-et-Marne (77)](https://core-environnement.fr/professionnels/location-benne/77-seine-et-marne).
+- **benne chantier Yvelines (78)** — Chantiers BTP en Yvelines (78) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Yvelines (78)](https://core-environnement.fr/professionnels/location-benne/78-yvelines).
+- **benne chantier Essonne (91)** — Chantiers BTP en Essonne (91) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Essonne (91)](https://core-environnement.fr/professionnels/location-benne/91-essonne).
+- **benne chantier Hauts-de-Seine (92)** — Chantiers BTP en Hauts-de-Seine (92) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Hauts-de-Seine (92)](https://core-environnement.fr/professionnels/location-benne/92-hauts-de-seine).
+- **benne chantier Seine-Saint-Denis (93)** — Chantiers BTP en Seine-Saint-Denis (93) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Seine-Saint-Denis (93)](https://core-environnement.fr/professionnels/location-benne/93-seine-saint-denis).
+- **benne chantier Val-de-Marne (94)** — Chantiers BTP en Val-de-Marne (94) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Val-de-Marne (94)](https://core-environnement.fr/professionnels/location-benne/94-val-de-marne).
+- **benne chantier Val-d'Oise (95)** — Chantiers BTP en Val-d'Oise (95) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Val-d'Oise (95)](https://core-environnement.fr/professionnels/location-benne/95-val-d-oise).
+- **benne chantier Eure-et-Loir (28)** — Chantiers BTP en Eure-et-Loir (28) : dès 330 € HT HT, livraison sous 24 h selon disponibilité, BSD et facturation espace pro. Source : [Benne pro — Eure-et-Loir (28)](https://core-environnement.fr/professionnels/location-benne/28-eure-et-loir).
+
+## Entrées prioritaires
+
+- [Accueil particulier](https://core-environnement.fr/): Tarif TTC en ligne, choix du déchet et du volume, paiement sécurisé.
+- [Professionnels — offre chantier](https://core-environnement.fr/professionnels): Bennes 3–30 m³, déchetteries pro, ADR, conformité BSD et pilotage multi-chantiers.
+- [Ouvrir un compte pro](https://core-environnement.fr/pro): Inscription entreprise : facturation centralisée, BSD en ligne, paiement à 30 jours selon acceptation du dossier.
+- [Contact](https://core-environnement.fr/contactez-nous): Conseil avant commande, déchets dangereux et créneaux urgents.
+
+## Professionnels — services et conformité
+
+- [Qui sommes-nous](https://core-environnement.fr/qui-sommes-nous): Location de bennes, collecte de déchets non dangereux et dangereux : proximité terrain et suivi digital en temps réel pour particuliers et professionnels en Île-de-France.
+- [Pass déchetteries professionnelles](https://core-environnement.fr/professionnels#dechetteries-pro): Vos équipes se déplacent d'un chantier à l'autre avec leurs utilitaires ou camions-bennes ? Accédez à notre réseau de déchetteries professionnelles partenaires partout en Île-de-France sans avoir à ouvrir de compte sur chaque site. Une seule facture mensuelle ventilée par chantier et tous vos tickets de pesée centralisés dans votre espace client.
+- [Solutions opérationnelles](https://core-environnement.fr/professionnels#fonctionnement): Bennes, conditionnement déchets dangereux ADR et espace client / data RSE.
+- [Comparatif gestion centralisée](https://core-environnement.fr/professionnels#engagements): Comparez concrètement l'organisation traditionnelle multi-prestataires avec le pilotage centralisé Core Environnement.
+- [Témoignages clients pro](https://core-environnement.fr/professionnels#temoignages): Retours publiés de chefs de chantier et entreprises du BTP (logos et citations).
+
+## Professionnels — dix départements desservis
+
+Grâce à notre organisation en circuit court, nous mobilisons le camion disponible au plus près du lieu d'intervention sous 24 h ouvrées, limitant ainsi les trajets à vide et notre empreinte carbone.
+
+- [Location benne pro — Paris (75)](https://core-environnement.fr/professionnels/location-benne/75-paris): Chantiers BTP Paris (75) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Seine-et-Marne (77)](https://core-environnement.fr/professionnels/location-benne/77-seine-et-marne): Chantiers BTP Seine-et-Marne (77) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Yvelines (78)](https://core-environnement.fr/professionnels/location-benne/78-yvelines): Chantiers BTP Yvelines (78) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Essonne (91)](https://core-environnement.fr/professionnels/location-benne/91-essonne): Chantiers BTP Essonne (91) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Hauts-de-Seine (92)](https://core-environnement.fr/professionnels/location-benne/92-hauts-de-seine): Chantiers BTP Hauts-de-Seine (92) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Seine-Saint-Denis (93)](https://core-environnement.fr/professionnels/location-benne/93-seine-saint-denis): Chantiers BTP Seine-Saint-Denis (93) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Val-de-Marne (94)](https://core-environnement.fr/professionnels/location-benne/94-val-de-marne): Chantiers BTP Val-de-Marne (94) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Val-d'Oise (95)](https://core-environnement.fr/professionnels/location-benne/95-val-d-oise): Chantiers BTP Val-d'Oise (95) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Eure-et-Loir (28)](https://core-environnement.fr/professionnels/location-benne/28-eure-et-loir): Chantiers BTP Eure-et-Loir (28) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+- [Location benne pro — Oise (60)](https://core-environnement.fr/professionnels/location-benne/60-oise): Chantiers BTP Oise (60) : tarifs HT en ligne, livraison sous 24 h selon disponibilité, BSD et facturation espace pro.
+
+## Particuliers — guides et commande
+
+- [Index zones et communes](https://core-environnement.fr/location-benne): Hub géographique : départements et communes avec tarif en ligne.
+- [Guide volumes m³](https://core-environnement.fr/location-benne/volume): Estimez votre volume de déchets en m³, comparez les bennes et comprenez le rôle du poids avant de consulter votre tarif en Île-de-France.
+- [Guide déchets acceptés](https://core-environnement.fr/location-benne/dechets-acceptes): Gravats, terre, bois, plâtre, encombrants : découvrez les points à vérifier avant de remplir votre benne et les déchets nécessitant une collecte spécifique.
+- [Blog — comprendre le prix](https://core-environnement.fr/blog/prix-location-benne): Facteurs de prix : adresse, type de déchet, volume et forfait.
+- [Blog](https://core-environnement.fr/blog): Articles pédagogiques location de benne et chantier.
+
+## Particuliers — dix départements desservis
+
+Pages départementales avec communes rattachées ; le détail communal est sur chaque hub, sans duplication ici.
+
+- [Location benne — Paris (75)](https://core-environnement.fr/location-benne/75-paris): Particuliers et petits chantiers en Paris (75) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Seine-et-Marne (77)](https://core-environnement.fr/location-benne/77-seine-et-marne): Particuliers et petits chantiers en Seine-et-Marne (77) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Yvelines (78)](https://core-environnement.fr/location-benne/78-yvelines): Particuliers et petits chantiers en Yvelines (78) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Essonne (91)](https://core-environnement.fr/location-benne/91-essonne): Particuliers et petits chantiers en Essonne (91) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Hauts-de-Seine (92)](https://core-environnement.fr/location-benne/92-hauts-de-seine): Particuliers et petits chantiers en Hauts-de-Seine (92) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Seine-Saint-Denis (93)](https://core-environnement.fr/location-benne/93-seine-saint-denis): Particuliers et petits chantiers en Seine-Saint-Denis (93) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Val-de-Marne (94)](https://core-environnement.fr/location-benne/94-val-de-marne): Particuliers et petits chantiers en Val-de-Marne (94) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Val-d'Oise (95)](https://core-environnement.fr/location-benne/95-val-d-oise): Particuliers et petits chantiers en Val-d'Oise (95) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Eure-et-Loir (28)](https://core-environnement.fr/location-benne/28-eure-et-loir): Particuliers et petits chantiers en Eure-et-Loir (28) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+- [Location benne — Oise (60)](https://core-environnement.fr/location-benne/60-oise): Particuliers et petits chantiers en Oise (60) : bennes 8–30 m³, gravats, DIB et déchets autorisés, tarif TTC selon adresse.
+
+## Références et témoignages publiés
+
+Extraits du site uniquement ; ne pas extrapoler d'autres références ou chantiers.
+
+- Lieu de chantier cité publiquement : Trappes (témoignage client pro).
+- Entreprises avec logo affiché sur /professionnels#temoignages : Léon Grosse, NGE, GCC.
+
+- Michael R., Chef de chantier gros œuvre, Léon Grosse (logo publié sur la vitrine) — « Franchement, rien à dire. Les bennes arrivent à l’heure, ce qui est rare dans le métier. Quand la benne est pleine, un coup de fil et elle est échangée. Ça per… »
+- Aadil M., Gérant de société de BTP — « Laissé sans solution par mon ancien prestataire en plein chantier, ils m’ont sauvé la mise avec une benne livrée l’après-midi sur mon chantier à Trappes. Très… »
+- Mohamed E., Conducteur de travaux, NGE (logo publié sur la vitrine) — « Simple et efficace, deuxième chantier avec Core. Le commercial gère tout l’administratif, suivi des BSD, ce qui me facilite grandement la gestion administrativ… »
+- Léa M., Conductrice de travaux, GCC (logo publié sur la vitrine) — « Très réactifs. Un petit retard une fois à cause des bouchons, mais j’ai été prévenue tout de suite. Je recommande. »
+- Lamine T., Artisan maçon — « Top pour mes évacuations de gravats. J’ai pris une petite benne pour une démolition, ils sont venus la chercher dès que j’ai fini. Des pros. »
+
+- [Voir les témoignages complets](https://core-environnement.fr/professionnels#temoignages): Cartes témoignages avec logos entreprises lorsque publiés.

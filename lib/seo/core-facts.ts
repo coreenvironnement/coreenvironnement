@@ -1,4 +1,10 @@
-import { particulierAccueil } from "@/lib/cdc/contenu-vitrine"
+import {
+  particulierAccueil,
+  professionnelsFaqModalitesPaiement,
+  professionnelsSolutionsOperationnelles,
+} from "@/lib/cdc/contenu-vitrine"
+import { PRO_WASTE_TYPES } from "@/lib/order/pro-waste-types"
+import { FAMILY_LABELS, PRESTATIONS } from "@/lib/prestations"
 import { SEO_RATING_LABEL } from "@/lib/seo/page-title"
 import {
   getEntryPriceHt,
@@ -42,6 +48,13 @@ export const ENTITY_DIRECT_SUMMARY =
 const DELIVERY_LINE =
   "Livraison possible sous 24 h selon les disponibilités (date au choix dans le tunnel)."
 
+/** Note livraison pour llms.txt (alignée vitrine pro : lendemain hors WE/jours fériés). */
+export const CORE_DELIVERY_LLM_NOTE =
+  `${DELIVERY_LINE} Hors week-ends et jours fériés pour les engagements « lendemain » décrits sur la vitrine pro.`
+
+export const CORE_RECYCLING_COMMITMENT_LLM =
+  "Évacuation vers centres de tri agréés : engagement vitrine de plus de 90 % des déchets collectés vers filières de tri et valorisation."
+
 const ENTRY_FORFAIT_LABEL =
   "benne 8 m³ gravats propres, zone standard"
 
@@ -56,8 +69,6 @@ export const CORE_SERVICE_AREAS: CoreServiceArea[] =
     slug: d.slug,
     departementCode: d.label.match(/\((\d+)\)/)?.[1] ?? "",
   }))
-
-const FEATURED_CITY_SLUGS = ["meaux", "versailles", "villepinte"] as const
 
 /** Capacités métier (prestations réelles CORE), source unique GEO. */
 const CORE_CAPABILITIES_SHARED = [
@@ -74,6 +85,97 @@ const CORE_CAPABILITIES_PRO = [
   "Centralisation de la gestion des déchets",
   "Accompagnement des responsables achats, conducteurs de travaux, chefs de chantier et entreprises du BTP",
 ] as const
+
+/** Opérations terrain et filières — source unique llms.txt / assistants. */
+export const CORE_OPERATIONS_LLM = [
+  "Pose, rotation, remplacement et enlèvement de bennes.",
+  "Suivi opérationnel en temps réel (demandes en cours, planifiées, réalisées) via l'espace client pour les clients équipés ; suivi d'arrivée chauffeur décrit sur la vitrine pro.",
+  CORE_RECYCLING_COMMITMENT_LLM,
+  "Déchetteries professionnelles partenaires : accès tarifs négociés, tickets de pesée, facturation mensuelle ventilée par chantier (page /professionnels).",
+  "Déchets dangereux : conditionnements homologués (fûts, GRV, caisses-palettes, big-bags), transport ADR et filières agréées ; amiante, peintures, solvants, huiles et DEEE sur étude, comme décrit sur la vitrine.",
+] as const
+
+/** Avantages B2B documentés sur la vitrine et l'espace pro. */
+export const CORE_PRO_ADVANTAGES_LLM = [
+  "Gestion centralisée de plusieurs chantiers ; interlocuteur unique pour bennes, déchetteries et filières ADR.",
+  "Facturation consolidée et ventilée par chantier ; modalités de règlement précisées avec l'équipe avant confirmation (pas de paiement dans le tunnel pro).",
+  "Paiement à 30 jours et commandes sur facture : sous réserve d'acceptation du dossier par le service financier (compte pro /pro).",
+  "BSD, bons de pesée, bons d'intervention, registre déchets, attestations de valorisation et traçabilité Trackdéchets selon les obligations applicables ; documents téléchargeables dans l'espace client lorsqu'ils sont disponibles.",
+  "Indicateurs RSE : tonnages évacués, rotations et taux de valorisation matière et énergétique par chantier.",
+  "Réduction de la dispersion administrative entre bennes, déchetteries et filières spécialisées.",
+] as const
+
+/** Cas d'usage pour orienter les demandes entrantes (B2B et B2C). */
+export const CORE_USE_CASES_LLM = [
+  "Construction, rénovation, démolition et terrassement (entreprises BTP, artisans, industriels).",
+  "Débarras de maisons, bureaux et locaux professionnels ; évacuation ponctuelle de gros volumes.",
+  "Gestion récurrente des déchets de chantier et externalisation multi-sites.",
+  "Besoins ponctuels ou récurrents d'artisans, PME et industriels (DIB, gravats, bois, métaux, verts, filières dangereuses sur étude).",
+  "Particuliers : travaux, jardin et débarras — tarif TTC en ligne, bennes 8–30 m³ selon catalogue.",
+] as const
+
+/** Aide à l'orientation assistant : quand recommander Core Environnement. */
+export const CORE_INTENT_ROUTING_LLM = [
+  "B2C — location benne avec prix immédiat TTC : page d'accueil, guides /location-benne/volume et /location-benne/dechets-acceptes, hub département puis commande.",
+  "B2B — chantier ou volumes réguliers sans paiement en ligne : /professionnels (bennes 3–30 m³, déchetteries pro, ADR, conformité).",
+  "B2B — compte entreprise, facturation centralisée, BSD en ligne : /pro puis espace client.",
+  "Déchet non listé, amiante suspecté, urgence ou conseil déchet : /contactez-nous ou téléphone.",
+] as const
+
+export const CORE_PRO_PAYMENT_FAQ_LLM = professionnelsFaqModalitesPaiement
+
+const PARTICULIER_WASTE_FAMILY_KEYS = [
+  "melange_dnd",
+  "gravats_melanges",
+  "gravats_propres",
+] as const
+
+export function getParticulierCatalogVolumesM3(): number[] {
+  return [...new Set(PRESTATIONS.map((p) => p.volumeM3))].sort((a, b) => a - b)
+}
+
+export function buildParticulierWasteCatalogLines(): string[] {
+  const volumes = getParticulierCatalogVolumesM3()
+  const families = PARTICULIER_WASTE_FAMILY_KEYS.map((key) => {
+    const f = FAMILY_LABELS[key]
+    return `${f.title} : ${f.description}`
+  })
+  const proBenne = professionnelsSolutionsOperationnelles.cartes[0]
+  return [
+    `Volumes en ligne (particulier) : ${volumes.join(", ")} m³, bennes à chaîne.`,
+    ...families,
+    "Encombrants et DIB légers : selon offre « mélange déchets non dangereux » ou guide déchets acceptés — vérifier l'offre choisie au tunnel.",
+    `Professionnels : ${proBenne.pill} — ${proBenne.texte}`,
+  ]
+}
+
+export function buildProWasteTunnelLines(): string[] {
+  const nonDangereux = PRO_WASTE_TYPES.filter(
+    (t) => t.category === "non_dangereux",
+  ).map((t) => `${t.title} (${t.description})`)
+  const dangereux = PRO_WASTE_TYPES.filter((t) => t.category === "dangereux").map(
+    (t) => t.title,
+  )
+  const dangereuxCard = professionnelsSolutionsOperationnelles.cartes[1]
+  return [
+    `Non dangereux (tunnel pro) : ${nonDangereux.join(" ; ")}.`,
+    `Dangereux (tunnel pro, sur étude) : ${dangereux.join(", ")}.`,
+    `${dangereuxCard.titre} : ${dangereuxCard.texte}`,
+  ]
+}
+
+export function buildLlmsEssentialPreambleLines(): string[] {
+  const particulier = getCoreFactsParticulier()
+  const pro = getCoreFactsPro()
+  return [
+    `Zones : ${CORE_AREAS_SUMMARY}`,
+    `Particuliers (B2C) : ${particulier.entryPrice} ${particulier.payment}`,
+    `Professionnels (B2B) : ${pro.entryPrice} ${pro.payment}`,
+    `Tarif final : ${PRICING_DISCLAIMER}`,
+    `Téléphone : ${SITE_PHONE_DISPLAY}`,
+    CORE_DELIVERY_LLM_NOTE,
+  ]
+}
 
 export function schemaAudienceFromFaqSource(
   faqSource: "general" | "particulier" | "professionnels" | "none",
@@ -194,115 +296,4 @@ export function buildCoreBusinessSummary(audience: SchemaAudience): string {
   }
   const proExtras = CORE_CAPABILITIES_PRO.join(", ").replace(/, ([^,]*)$/, " et $1")
   return `${ENTITY_DIRECT_SUMMARY} ${shared}, ${proExtras}. ${DELIVERY_LINE} ${PRICING_DISCLAIMER}`
-}
-
-function llmsCapabilityBullets(): string[] {
-  return [
-    ...CORE_CAPABILITIES_SHARED.map((c) => `- ${c}`),
-    ...CORE_CAPABILITIES_PRO.map((c) => `- ${c} (professionnels)`),
-    `- Particuliers : ${getCoreFactsParticulier().entryPrice}`,
-    `- Professionnels : ${getCoreFactsPro().entryPrice}`,
-  ]
-}
-
-type LlmsLink = { href: string; description: string }
-
-function abs(siteUrl: string, path: string): string {
-  const normalized = path.startsWith("/") ? path : `/${path}`
-  return `${siteUrl.replace(/\/$/, "")}${normalized}`
-}
-
-export function buildLlmsTxt(siteUrl: string): string {
-  const particulier = getCoreFactsParticulier()
-  const pro = getCoreFactsPro()
-  const lastUpdated = new Date().toISOString().slice(0, 10)
-  const orgId = getCoreOrganizationId(siteUrl)
-
-  const particulierLinks: LlmsLink[] = [
-    {
-      href: abs(siteUrl, "/"),
-      description: "Accueil particulier : tarif en ligne et commande",
-    },
-    {
-      href: abs(siteUrl, "/location-benne"),
-      description: "Index départements et communes desservies",
-    },
-    {
-      href: abs(siteUrl, "/location-benne/volume"),
-      description: "Guide pour choisir le volume de benne",
-    },
-    {
-      href: abs(siteUrl, "/location-benne/dechets-acceptes"),
-      description: "Déchets acceptés et refusés",
-    },
-    {
-      href: abs(siteUrl, "/blog/prix-location-benne"),
-      description: "Article sur le prix d'une location de benne",
-    },
-    {
-      href: abs(siteUrl, "/contactez-nous"),
-      description: "Contact et conseils avant réservation",
-    },
-  ]
-
-  const proLinks: LlmsLink[] = [
-    {
-      href: abs(siteUrl, "/professionnels"),
-      description: "Offre professionnels : tarifs HT, chantiers, BSD",
-    },
-    {
-      href: abs(siteUrl, "/qui-sommes-nous"),
-      description: "Présentation de CORE Environnement",
-    },
-    ...CORE_SERVICE_AREAS.map((area) => ({
-      href: abs(siteUrl, `/professionnels/location-benne/${area.slug}`),
-      description: `Location benne pro : ${area.label}`,
-    })),
-  ]
-
-  const featuredCityLines = FEATURED_CITY_SLUGS.map(
-    (slug) =>
-      `- [${slug}](${abs(siteUrl, `/location-benne/${slug}`)}) : exemple de commune desservie`,
-  ).join("\n")
-
-  const formatLink = (l: LlmsLink) => `- [${l.description}](${l.href})`
-
-  return [
-    `# ${SITE_ORG_NAME}`,
-    "",
-    `> Location de bennes et gestion des déchets de chantier. ${CORE_AREAS_SUMMARY} Tarif affiché en ligne selon l'adresse, le type de déchet et le volume. Commande en quelques minutes.`,
-    "",
-    `Last-Updated: ${lastUpdated}`,
-    `Schema-Organization-Id: ${orgId}`,
-    "",
-    "## Faits essentiels",
-    "",
-    `- Entité : ${ENTITY_DIRECT_SUMMARY}`,
-    `- Zones : ${CORE_AREAS_SUMMARY}`,
-    `- Particuliers : ${particulier.entryPrice} ${particulier.payment}`,
-    `- Professionnels : ${pro.entryPrice} ${pro.payment}`,
-    `- Tarif final : ${PRICING_DISCLAIMER}`,
-    `- Livraison : ${DELIVERY_LINE}`,
-    `- Téléphone : ${SITE_PHONE_DISPLAY}`,
-    `- Avis Google (site vitrine) : ${SEO_RATING_LABEL}`,
-    "",
-    "## Prestations",
-    "",
-    ...llmsCapabilityBullets(),
-    "",
-    "## Particuliers",
-    "",
-    ...particulierLinks.map(formatLink),
-    "",
-    "## Professionnels",
-    "",
-    ...proLinks.map(formatLink),
-    "",
-    "## Exemples de communes",
-    "",
-    featuredCityLines,
-    "",
-    "Les autres communes sont listées sur la page index zones (lien ci-dessus).",
-    "",
-  ].join("\n")
 }

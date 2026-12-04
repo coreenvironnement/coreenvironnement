@@ -2,6 +2,11 @@ import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
 import { CORE_SERVICE_AREAS, getCoreFactsParticulier } from "../lib/seo/core-facts"
+import {
+  extractLlmsInternalPaths,
+  isLlmsPathResolvable,
+} from "../lib/seo/llms-content"
+import { CONVERSATIONAL_BENCHMARK_100 } from "../lib/seo/semantic-coverage"
 import { DEFAULT_VARIANT } from "../lib/seo/landing-variants"
 import { getSiteUrl } from "../lib/seo/site-url"
 import {
@@ -114,7 +119,34 @@ checks.push(
     "llms.txt dept codes",
     CORE_SERVICE_AREAS.every((a) => a.departementCode && llmsBody.includes(`(${a.departementCode})`)),
   ],
+  ["llms.txt loueur direct", llmsBody.includes("loueur direct")],
+  [
+    "llms.txt dept pages",
+    CORE_SERVICE_AREAS.every(
+      (a) =>
+        llmsBody.includes(`/location-benne/${a.slug}`) &&
+        llmsBody.includes(`/professionnels/location-benne/${a.slug}`),
+    ),
+  ],
 )
+
+for (const path of extractLlmsInternalPaths(llmsBody)) {
+  checks.push([`llms path ${path}`, isLlmsPathResolvable(path)])
+}
+
+checks.push(["benchmark ia 100", CONVERSATIONAL_BENCHMARK_100.length === 100])
+checks.push([
+  "llms semantic section",
+  llmsBody.includes("Cartographie sémantique") &&
+    llmsBody.includes("Réponses factuelles citables"),
+])
+
+for (const row of CONVERSATIONAL_BENCHMARK_100) {
+  const path = row.expectedCanonicalPath.split("#")[0]
+  if (path.startsWith("/location-benne/") || path.startsWith("/professionnels/")) {
+    checks.push([`benchmark path ${row.id}`, isLlmsPathResolvable(path)])
+  }
+}
 
 const failed = checks.filter(([, ok]) => !ok)
 if (failed.length > 0) {
