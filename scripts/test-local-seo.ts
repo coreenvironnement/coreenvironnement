@@ -1,9 +1,8 @@
 import { readFileSync } from "node:fs"
 import { join } from "node:path"
 
-import { CORE_SERVICE_AREAS } from "../lib/seo/core-facts"
+import { CORE_SERVICE_AREAS, getCoreFactsParticulier } from "../lib/seo/core-facts"
 import { DEFAULT_VARIANT } from "../lib/seo/landing-variants"
-import { particulierEntryPriceLabel } from "../lib/seo/pricing-snapshot"
 import { getSiteUrl } from "../lib/seo/site-url"
 import {
   buildLocalDescription,
@@ -110,7 +109,7 @@ const llmsBody = readFileSync(llmsPath, "utf8")
 const llmsHost = new URL(getSiteUrl()).host
 checks.push(
   ["llms.txt host", llmsBody.includes(llmsHost)],
-  ["llms.txt prix particulier", llmsBody.includes(particulierEntryPriceLabel())],
+  ["llms.txt prix particulier", llmsBody.includes(getCoreFactsParticulier().entryPrice)],
   [
     "llms.txt dept codes",
     CORE_SERVICE_AREAS.every((a) => a.departementCode && llmsBody.includes(`(${a.departementCode})`)),
