@@ -44,7 +44,6 @@ export default function VolumeGuidePage() {
       <VitrineJsonLd
         faqSource="none"
         description={VOLUME_GUIDE_DESCRIPTION}
-        includeAggregateRating={false}
       />
       <VitrineVolumeGuide />
     </>

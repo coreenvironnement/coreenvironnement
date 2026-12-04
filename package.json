@@ -12,7 +12,8 @@
   "scripts": {
     "dev": "next dev",
     "dev:turbo": "next dev --turbopack",
-    "prebuild": "npm test && npm run test:city-guide && npm run test:department-guide",
+    "generate:llms": "npx --yes tsx scripts/generate-llms-txt.ts",
+    "prebuild": "npm run generate:llms && npm test && npm run test:city-guide && npm run test:department-guide",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

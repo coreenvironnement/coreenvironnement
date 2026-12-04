@@ -44,7 +44,6 @@ export default function BlogHubPage() {
       <VitrineJsonLd
         faqSource="none"
         description={BLOG_HUB_DESCRIPTION}
-        includeAggregateRating={false}
       />
       <VitrineBlogHub />
     </>

@@ -53,7 +53,10 @@ function maintenanceResponse(request: NextRequest) {
     return NextResponse.next()
   }
 
-  return NextResponse.rewrite(new URL("/maintenance", request.url))
+  return NextResponse.rewrite(new URL("/maintenance", request.url), {
+    status: 503,
+    headers: { "Retry-After": "3600" },
+  })
 }
 
 export async function middleware(request: NextRequest) {

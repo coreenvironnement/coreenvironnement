@@ -11,6 +11,7 @@ import {
   SparklesIcon,
 } from "@hugeicons/core-free-icons"
 
+import { CORE_FOOTER_TAGLINE } from "@/lib/seo/core-facts"
 import {
   SITE_PHONE_DISPLAY,
   SITE_PHONE_HREF,
@@ -68,9 +69,7 @@ export function VitrineFooter() {
         <div className="vitrine-footer__main">
           <div className="vitrine-footer__brand">
             <VitrineLogo variant="footer" />
-            <p className="vitrine-footer__tagline">
-              Location de bennes en Île-de-France. Tarif en ligne, commande en 2 minutes.
-            </p>
+            <p className="vitrine-footer__tagline">{CORE_FOOTER_TAGLINE}</p>
             <a href={SITE_PHONE_HREF} className="vitrine-footer__phone">
               <HugeiconsIcon icon={Call02Icon} size={16} strokeWidth={VITRINE_ICON_STROKE} aria-hidden />
               {SITE_PHONE_DISPLAY}

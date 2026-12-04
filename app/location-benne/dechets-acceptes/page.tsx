@@ -46,7 +46,6 @@ export default function DechetsAcceptesGuidePage() {
       <VitrineJsonLd
         faqSource="none"
         description={DECHETS_ACCEPTES_GUIDE_DESCRIPTION}
-        includeAggregateRating={false}
       />
       <VitrineDechetsAcceptesGuide />
     </>

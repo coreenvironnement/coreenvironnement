@@ -4,18 +4,21 @@ import {
   professionnelsFaqModalitesPaiement,
 } from "@/lib/cdc/contenu-vitrine"
 import { buildLocalBreadcrumbs } from "@/lib/seo/breadcrumbs"
+import {
+  buildSchemaAreaServed,
+  buildSchemaOffer,
+  buildServiceAreaHint,
+  ENTITY_DIRECT_SUMMARY,
+  getCoreOrganizationId,
+  schemaAudienceFromFaqSource,
+} from "@/lib/seo/core-facts"
 import { resolveGoogleMapsUrl } from "@/lib/seo/department-google-maps"
 import { DEFAULT_VARIANT } from "@/lib/seo/landing-variants"
 import { buildLocalDescription } from "@/lib/seo/local-copy"
 import type { LocalPage } from "@/lib/seo/local-pages"
-import { getEntryPriceHt } from "@/lib/seo/pricing-snapshot"
 import { SEO_BRAND_NAME } from "@/lib/seo/page-title"
 import { getSiteUrl } from "@/lib/seo/site-url"
 import {
-  SITE_GOOGLE_RATING,
-  SITE_GOOGLE_REVIEW_COUNT,
-  SITE_GOOGLE_SAMPLE_REVIEW_AUTHOR,
-  SITE_GOOGLE_SAMPLE_REVIEW_BODY,
   SITE_PHONE_DISPLAY,
   SITE_PHONE_HREF,
   SITE_SOCIAL_FACEBOOK_URL,
@@ -121,59 +124,40 @@ function buildBreadcrumbListSchema(siteUrl: string, localPage?: LocalPage) {
   }
 }
 
-const REGION_BY_DEPT_CODE: Record<string, string> = {
-  "28": "Centre-Val de Loire",
-  "60": "Hauts-de-France",
+function localPlaceLabel(localPage?: LocalPage): string | undefined {
+  if (!localPage) return undefined
+  return localPage.city ?? localPage.nom
 }
 
-function regionName(departementCode: string): string {
-  return REGION_BY_DEPT_CODE[departementCode] ?? "Île-de-France"
-}
-
-function buildLocalBusinessSchema(
+function buildOrganizationSchema(
   siteUrl: string,
   options: {
     localPage?: LocalPage
-    pagePath?: string
     description?: string
-    includeAggregateRating: boolean
+    schemaAudience: ReturnType<typeof schemaAudienceFromFaqSource>
   },
 ) {
-  const { localPage, pagePath, description, includeAggregateRating } = options
-  const pageUrl = pagePath
-    ? `${siteUrl}${pagePath}`
-    : localPage
-      ? `${siteUrl}/location-benne/${localPage.slug}`
-      : siteUrl
-
-  const region = localPage ? regionName(localPage.departementCode) : "Île-de-France"
-
-  const areaServed = localPage
-    ? [
-        { "@type": "AdministrativeArea", name: region },
-        {
-          "@type": "AdministrativeArea",
-          name: `${localPage.departementNom} (${localPage.departementCode})`,
-        },
-        ...(localPage.city ? [{ "@type": "City", name: localPage.city }] : []),
-      ]
-    : [
-        { "@type": "AdministrativeArea", name: "Île-de-France" },
-        { "@type": "City", name: "Paris" },
-      ]
-
-  const entryHt = getEntryPriceHt()
-
-  const businessDescription =
+  const { localPage, description, schemaAudience } = options
+  const orgId = getCoreOrganizationId(siteUrl)
+  const place = localPlaceLabel(localPage)
+  const pageDescription =
     description ??
     (localPage ? buildLocalDescription(localPage) : DEFAULT_VARIANT.description)
+  const businessDescription = pageDescription.startsWith(ENTITY_DIRECT_SUMMARY)
+    ? pageDescription
+    : `${ENTITY_DIRECT_SUMMARY} ${pageDescription}`
 
-  const schema: Record<string, unknown> = {
+  const offer = buildSchemaOffer(schemaAudience)
+  if (place) {
+    offer.itemOffered.description = `${offer.itemOffered.description} ${buildServiceAreaHint(place)}`
+  }
+
+  return {
     "@context": "https://schema.org",
-    "@type": ["LocalBusiness", "WasteManagementService"],
-    "@id": `${pageUrl}#organization`,
+    "@type": ["Organization", "LocalBusiness", "WasteManagementService"],
+    "@id": orgId,
     name: SEO_BRAND_NAME,
-    url: pageUrl,
+    url: siteUrl,
     telephone: SITE_PHONE_HREF.replace("tel:", ""),
     description: businessDescription,
     address: {
@@ -194,16 +178,7 @@ function buildLocalBusinessSchema(
       SITE_SOCIAL_INSTAGRAM_URL,
       SITE_SOCIAL_FACEBOOK_URL,
     ],
-    areaServed,
-    serviceArea: {
-      "@type": "GeoCircle",
-      geoMidpoint: {
-        "@type": "GeoCoordinates",
-        latitude: 48.8566,
-        longitude: 2.3522,
-      },
-      geoRadius: "80000",
-    },
+    areaServed: buildSchemaAreaServed(),
     priceRange: "€€",
     contactPoint: {
       "@type": "ContactPoint",
@@ -212,50 +187,16 @@ function buildLocalBusinessSchema(
       areaServed: "FR",
       availableLanguage: "French",
     },
-    makesOffer: {
-      "@type": "Offer",
-      price: entryHt,
-      priceCurrency: "EUR",
-      description: "Prix de départ pour une benne 8 m³ gravats propres (HT, zone standard).",
-      itemOffered: {
-        "@type": "Service",
-        name: "Location de benne 8 m³ gravats propres",
-        description: `Location de bennes pour gravats et déchets de chantier en ${region}.`,
-        areaServed: localPage ? `${localPage.nom}, ${region}` : "Île-de-France",
-      },
-    },
+    makesOffer: offer,
   }
-
-  if (includeAggregateRating) {
-    schema.aggregateRating = {
-      "@type": "AggregateRating",
-      ratingValue: SITE_GOOGLE_RATING,
-      reviewCount: SITE_GOOGLE_REVIEW_COUNT,
-      bestRating: 5,
-      worstRating: 1,
-    }
-    schema.review = [
-      {
-        "@type": "Review",
-        author: {
-          "@type": "Person",
-          name: SITE_GOOGLE_SAMPLE_REVIEW_AUTHOR,
-        },
-        reviewBody: SITE_GOOGLE_SAMPLE_REVIEW_BODY,
-        reviewRating: {
-          "@type": "Rating",
-          ratingValue: SITE_GOOGLE_RATING,
-          bestRating: 5,
-          worstRating: 1,
-        },
-      },
-    ]
-  }
-
-  return schema
 }
 
-function buildWebSiteSchema(siteUrl: string, websiteName: string, description: string) {
+function buildWebSiteSchema(
+  siteUrl: string,
+  websiteName: string,
+  description: string,
+  organizationId: string,
+) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -264,6 +205,7 @@ function buildWebSiteSchema(siteUrl: string, websiteName: string, description: s
     name: websiteName,
     description,
     inLanguage: "fr-FR",
+    publisher: { "@id": organizationId },
   }
 }
 
@@ -271,34 +213,30 @@ const DEFAULT_WEBSITE_NAME = SEO_BRAND_NAME
 
 export function VitrineJsonLd({
   localPage,
-  pagePath,
   faqSource = "general",
   websiteName = DEFAULT_WEBSITE_NAME,
   description,
-  includeAggregateRating = true,
 }: {
   localPage?: LocalPage
-  /** Chemin canonique de la page si différent de /location-benne/{slug} (ex. pages pro). */
+  /** Conservé pour compatibilité des pages ; l’entité schema reste unique (#organization). */
   pagePath?: string
   faqSource?: VitrineFaqSource
   websiteName?: string
-  /** Aligne LocalBusiness / WebSite sur la meta description de la page. */
   description?: string
-  /** Note Google : uniquement si le badge hero est affiché sur la page. */
-  includeAggregateRating?: boolean
 } = {}) {
   const siteUrl = getSiteUrl()
+  const organizationId = getCoreOrganizationId(siteUrl)
   const resolvedDescription =
     description ??
     (localPage ? buildLocalDescription(localPage) : DEFAULT_VARIANT.description)
+  const schemaAudience = schemaAudienceFromFaqSource(faqSource)
 
   const schemas = [
-    buildWebSiteSchema(siteUrl, websiteName, resolvedDescription),
-    buildLocalBusinessSchema(siteUrl, {
+    buildWebSiteSchema(siteUrl, websiteName, resolvedDescription, organizationId),
+    buildOrganizationSchema(siteUrl, {
       localPage,
-      pagePath,
       description: resolvedDescription,
-      includeAggregateRating,
+      schemaAudience,
     }),
     buildFaqSchema(faqSource),
     buildBreadcrumbListSchema(siteUrl, localPage),
@@ -306,13 +244,18 @@ export function VitrineJsonLd({
 
   return (
     <>
-      {schemas.map((schema, index) => (
-        <script
-          key={`${schema["@type"]}-${index}`}
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-        />
-      ))}
+      {schemas.map((schema, index) => {
+        const typeLabel = Array.isArray(schema["@type"])
+          ? schema["@type"].join("-")
+          : String(schema["@type"])
+        return (
+          <script
+            key={`${typeLabel}-${index}`}
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+          />
+        )
+      })}
     </>
   )
 }

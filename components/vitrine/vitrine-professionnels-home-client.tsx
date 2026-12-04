@@ -14,6 +14,7 @@ import { VitrineFinalCta } from "./vitrine-final-cta"
 import { VitrineFooter } from "./vitrine-footer"
 import { VitrineHeader } from "./vitrine-header"
 import { VitrineMobileActionBar } from "./vitrine-mobile-action-bar"
+import { VitrineCoreFacts } from "./vitrine-core-facts"
 import { VitrineHero } from "./vitrine-hero"
 import { VitrineDechetteriesProPass } from "./vitrine-dechetteries-pro-pass"
 import { VitrineSolutionsOperationnelles } from "./vitrine-solutions-operationnelles"
@@ -48,6 +49,7 @@ export function VitrineProfessionnelsHomeClient({
             heroBackdrop={heroBackdrop}
             localPage={localSeoData}
           />
+          <VitrineCoreFacts audience="professionnel" />
           <VitrineServices />
           <VitrineEngagements />
           <VitrineSolutionsOperationnelles />

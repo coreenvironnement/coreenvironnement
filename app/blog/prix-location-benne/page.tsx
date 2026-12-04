@@ -56,7 +56,6 @@ export default function PrixLocationBenneArticlePage() {
       <VitrineJsonLd
         faqSource="none"
         description={PRIX_LOCATION_BENNE_ARTICLE_DESCRIPTION}
-        includeAggregateRating={false}
       />
       <VitrinePrixLocationBenneArticle />
     </>

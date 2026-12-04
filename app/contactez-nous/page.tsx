@@ -24,7 +24,6 @@ export default function ContactezNousPage() {
       <VitrineJsonLd
         faqSource="none"
         description={CONTACTEZ_NOUS_META_DESCRIPTION}
-        includeAggregateRating={false}
       />
       <VitrineContactezNous />
     </>

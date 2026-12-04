@@ -24,7 +24,6 @@ export default function QuiSommesNousPage() {
       <VitrineJsonLd
         faqSource="none"
         description={QUI_SOMMES_NOUS_META_DESCRIPTION}
-        includeAggregateRating={false}
       />
       <VitrineQuiSommesNous />
     </>

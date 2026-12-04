@@ -1,4 +1,10 @@
+import { readFileSync } from "node:fs"
+import { join } from "node:path"
+
+import { CORE_SERVICE_AREAS } from "../lib/seo/core-facts"
 import { DEFAULT_VARIANT } from "../lib/seo/landing-variants"
+import { particulierEntryPriceLabel } from "../lib/seo/pricing-snapshot"
+import { getSiteUrl } from "../lib/seo/site-url"
 import {
   buildLocalDescription,
   buildLocalH1,
@@ -98,6 +104,18 @@ const count = getLocalPageCount()
 if (count.villes < 330) {
   checks.push(["villes count 28/60", false])
 }
+
+const llmsPath = join(process.cwd(), "public", "llms.txt")
+const llmsBody = readFileSync(llmsPath, "utf8")
+const llmsHost = new URL(getSiteUrl()).host
+checks.push(
+  ["llms.txt host", llmsBody.includes(llmsHost)],
+  ["llms.txt prix particulier", llmsBody.includes(particulierEntryPriceLabel())],
+  [
+    "llms.txt dept codes",
+    CORE_SERVICE_AREAS.every((a) => a.departementCode && llmsBody.includes(`(${a.departementCode})`)),
+  ],
+)
 
 const failed = checks.filter(([, ok]) => !ok)
 if (failed.length > 0) {

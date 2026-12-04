@@ -1,21 +1,63 @@
-# CORE Environnement
+# Core Environnement
 
-> Location de bennes et gestion des déchets de chantier en Île-de-France, Eure-et-Loir (28) et Oise (60). Tarif affiché en ligne selon l'adresse, le type de déchet et le volume, commande en quelques minutes, livraison sous 24 h selon disponibilité.
+> Location de bennes et gestion des déchets de chantier. Île-de-France (Paris et départements 77, 78, 91, 92, 93, 94, 95), Eure-et-Loir (28) et Oise (60). Tarif affiché en ligne selon l'adresse, le type de déchet et le volume. Commande en quelques minutes.
 
-Téléphone : 06 31 13 86 56
+Last-Updated: 2026-12-04
+Schema-Organization-Id: https://core-environnement.fr/#organization
+
+## Faits essentiels
+
+- Entité : Core Environnement est un loueur direct de bennes et prestataire de gestion des déchets (pas un comparateur ni une marketplace nationale).
+- Zones : Île-de-France (Paris et départements 77, 78, 91, 92, 93, 94, 95), Eure-et-Loir (28) et Oise (60).
+- Particuliers : À partir de 396 € TTC (benne 8 m³ gravats propres, zone standard). Paiement sécurisé en ligne (montant TTC affiché avant validation).
+- Professionnels : À partir de 330 € HT (benne 8 m³ gravats propres, zone standard). Demande professionnelle sans paiement en ligne dans le tunnel : tarifs HT en ligne, facturation et BSD via l'espace pro.
+- Tarif final : Montant exact selon votre adresse, le type de déchet et le forfait choisi avant validation.
+- Livraison : Livraison possible sous 24 h selon les disponibilités (date au choix dans le tunnel).
+- Téléphone : 06 31 13 86 56
+- Avis Google (site vitrine) : 4,9/5 Google
+
+## Prestations
+
+- Location de bennes
+- Gestion des déchets de chantier
+- Collecte et évacuation de gravats
+- Tarification en ligne et réservation simplifiée
+- Rotation et remplacement de bennes (professionnels)
+- Gestion multi-chantiers (professionnels)
+- Traçabilité des déchets et BSD selon les obligations applicables (professionnels)
+- Centralisation de la gestion des déchets (professionnels)
+- Accompagnement des responsables achats, conducteurs de travaux, chefs de chantier et entreprises du BTP (professionnels)
+- Particuliers : À partir de 396 € TTC (benne 8 m³ gravats propres, zone standard).
+- Professionnels : À partir de 330 € HT (benne 8 m³ gravats propres, zone standard).
 
 ## Particuliers
 
-- [Accueil - louer une benne](https://core-environnement.fr/): tarif en ligne et commande
-- [Toutes les zones desservies](https://core-environnement.fr/location-benne): départements et communes
-- [Choisir le volume de benne](https://core-environnement.fr/location-benne/volume)
-- [Prix d'une location de benne](https://core-environnement.fr/blog/prix-location-benne)
+- [Accueil particulier : tarif en ligne et commande](https://core-environnement.fr/)
+- [Index départements et communes desservies](https://core-environnement.fr/location-benne)
+- [Guide pour choisir le volume de benne](https://core-environnement.fr/location-benne/volume)
+- [Déchets acceptés et refusés](https://core-environnement.fr/location-benne/dechets-acceptes)
+- [Article sur le prix d'une location de benne](https://core-environnement.fr/blog/prix-location-benne)
+- [Contact et conseils avant réservation](https://core-environnement.fr/contactez-nous)
 
 ## Professionnels
 
-- [Offre professionnels](https://core-environnement.fr/professionnels): tarifs HT, BSD Trackdéchets, rotations de chantier
+- [Offre professionnels : tarifs HT, chantiers, BSD](https://core-environnement.fr/professionnels)
+- [Présentation de CORE Environnement](https://core-environnement.fr/qui-sommes-nous)
+- [Location benne pro : Paris (75)](https://core-environnement.fr/professionnels/location-benne/75-paris)
+- [Location benne pro : Seine-et-Marne (77)](https://core-environnement.fr/professionnels/location-benne/77-seine-et-marne)
+- [Location benne pro : Yvelines (78)](https://core-environnement.fr/professionnels/location-benne/78-yvelines)
+- [Location benne pro : Essonne (91)](https://core-environnement.fr/professionnels/location-benne/91-essonne)
+- [Location benne pro : Hauts-de-Seine (92)](https://core-environnement.fr/professionnels/location-benne/92-hauts-de-seine)
+- [Location benne pro : Seine-Saint-Denis (93)](https://core-environnement.fr/professionnels/location-benne/93-seine-saint-denis)
+- [Location benne pro : Val-de-Marne (94)](https://core-environnement.fr/professionnels/location-benne/94-val-de-marne)
+- [Location benne pro : Val-d'Oise (95)](https://core-environnement.fr/professionnels/location-benne/95-val-d-oise)
+- [Location benne pro : Eure-et-Loir (28)](https://core-environnement.fr/professionnels/location-benne/28-eure-et-loir)
+- [Location benne pro : Oise (60)](https://core-environnement.fr/professionnels/location-benne/60-oise)
 
-## Entreprise
+## Exemples de communes
 
-- [Qui sommes-nous](https://core-environnement.fr/qui-sommes-nous)
-- [Contact](https://core-environnement.fr/contactez-nous)
+- [meaux](https://core-environnement.fr/location-benne/meaux) : exemple de commune desservie
+- [versailles](https://core-environnement.fr/location-benne/versailles) : exemple de commune desservie
+- [villepinte](https://core-environnement.fr/location-benne/villepinte) : exemple de commune desservie
+
+Les autres communes sont listées sur la page index zones (lien ci-dessus).

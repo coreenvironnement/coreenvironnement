@@ -16,7 +16,6 @@ export default function ProfessionnelsPage() {
       <VitrineJsonLd
         faqSource="professionnels"
         description={PROFESSIONNELS_HERO_VARIANT.description}
-        includeAggregateRating={false}
       />
       <VitrineProfessionnelsHome />
     </>

@@ -41,7 +41,6 @@ export default function LocationBenneHubPage() {
       <VitrineJsonLd
         faqSource="particulier"
         description={HUB_DESCRIPTION}
-        includeAggregateRating={false}
       />
       <VitrineHome
         hubPage
