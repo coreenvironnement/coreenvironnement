@@ -154,7 +154,7 @@ function buildOrganizationSchema(
 
   return {
     "@context": "https://schema.org",
-    "@type": ["Organization", "LocalBusiness", "WasteManagementService"],
+    "@type": ["Organization", "LocalBusiness"],
     "@id": orgId,
     name: SEO_BRAND_NAME,
     url: siteUrl,

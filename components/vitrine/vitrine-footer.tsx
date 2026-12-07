@@ -147,7 +147,7 @@ export function VitrineFooter() {
             <p className="vitrine-footer__credit">
               Site réalisé par{" "}
               <a
-                href="https://raamdigital.com/"
+                href="https://raamdigital.fr/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="vitrine-footer__credit-link"
