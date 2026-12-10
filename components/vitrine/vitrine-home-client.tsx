@@ -23,7 +23,6 @@ import {
 
 import { FloatingHelpBubble } from "./floating-help-bubble"
 import { VitrineDevisReprise } from "./vitrine-devis-reprise"
-import { VitrineCoreFacts } from "./vitrine-core-facts"
 import { VitrineHero } from "./vitrine-hero"
 import { VitrineCityGuide } from "./vitrine-city-guide"
 import { VitrineDepartmentGuide } from "./vitrine-department-guide"
@@ -114,7 +113,6 @@ export function VitrineHomeClient({
             localPage={localSeoData}
             heroBackdrop={heroBackdrop}
           />
-          {particulierHome ? <VitrineCoreFacts audience="particulier" /> : null}
           {particulierHome ? <VitrineParticulierJourney /> : null}
           {particulierHome ? <VitrineParticulierPourquoi /> : null}
           {hubPage ? <VitrineEarlyLocalLinks mode="hub" /> : null}
