@@ -9,6 +9,14 @@ import {
   PRIX_LOCATION_BENNE_ARTICLE_DESCRIPTION,
   PRIX_LOCATION_BENNE_ARTICLE_H1,
 } from "@/lib/seo/prix-location-benne-article-content"
+import {
+  DECHETS_DIB_META_DESCRIPTION,
+  DECHETS_DIB_META_TITLE,
+} from "@/lib/seo/dechets-dib-guide-content"
+import {
+  LOCATION_BENNE_IDF_META_DESCRIPTION,
+  LOCATION_BENNE_IDF_META_TITLE,
+} from "@/lib/seo/location-benne-idf-guide-content"
 import { VOLUME_GUIDE_DESCRIPTION } from "@/lib/seo/volume-guide-content"
 
 import { VitrineParticulierConseils } from "./vitrine-particulier-conseils"
@@ -25,6 +33,18 @@ const BREADCRUMBS = [
 ] as const
 
 const GUIDE_LINKS = [
+  {
+    href: "/dechets-dib",
+    title: DECHETS_DIB_META_TITLE,
+    description: DECHETS_DIB_META_DESCRIPTION,
+    eyebrow: "Guide DIB",
+  },
+  {
+    href: "/location-benne-ile-de-france",
+    title: LOCATION_BENNE_IDF_META_TITLE,
+    description: LOCATION_BENNE_IDF_META_DESCRIPTION,
+    eyebrow: "Guide IDF 2026",
+  },
   {
     href: "/location-benne/volume",
     title: "Quel volume de benne choisir ?",

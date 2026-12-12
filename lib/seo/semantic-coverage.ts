@@ -196,6 +196,23 @@ export const SEMANTIC_INTENT_MATRIX: readonly SemanticIntentRow[] = [
     linkLabel: "Démolition, DIB et filières dangereuses",
   },
   {
+    id: "waste-dib-guide",
+    cluster: "dechets",
+    intent: "informationnelle",
+    keywords: [
+      "DIB définition",
+      "déchets industriels banals exemples",
+      "traitement DIB",
+    ],
+    canonicalPath: "/dechets-dib",
+    commercialPotential: "moyen",
+    gapNote:
+      "Hub informatif DIB ; ne remplace pas le tunnel pro ni les pages locales longue traîne.",
+    citableAnswer:
+      "Les DIB sont des déchets non dangereux en mélange chantier ; les déchets dangereux sont exclus. CORE Environnement propose benne DIB (pro) et mélange non dangereux (particulier), avec tri en centre de traitement.",
+    linkLabel: "DIB — définition et évacuation",
+  },
+  {
     id: "waste-encombrants",
     cluster: "dechets",
     intent: "transactionnelle",

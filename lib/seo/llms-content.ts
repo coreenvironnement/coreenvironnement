@@ -7,6 +7,8 @@ import {
 import { testimonials } from "@/lib/testimonials"
 import { getLocalPageBySlug } from "@/lib/seo/local-pages"
 import { DECHETS_ACCEPTES_GUIDE_DESCRIPTION } from "@/lib/seo/dechets-acceptes-guide-content"
+import { DECHETS_DIB_META_DESCRIPTION } from "@/lib/seo/dechets-dib-guide-content"
+import { LOCATION_BENNE_IDF_META_DESCRIPTION } from "@/lib/seo/location-benne-idf-guide-content"
 import { QUI_SOMMES_NOUS_META_DESCRIPTION } from "@/lib/seo/qui-sommes-nous-content"
 import { VOLUME_GUIDE_DESCRIPTION } from "@/lib/seo/volume-guide-content"
 import { SITE_ORG_NAME } from "@/lib/site"
@@ -34,6 +36,8 @@ const STATIC_LLMS_PATHS = new Set([
   "/professionnels",
   "/pro",
   "/location-benne",
+  "/location-benne-ile-de-france",
+  "/dechets-dib",
   "/location-benne/volume",
   "/location-benne/dechets-acceptes",
   "/blog",
@@ -188,6 +192,16 @@ function sectionProDepartements(siteUrl: string): string[] {
 
 function sectionParticulierGuides(siteUrl: string): string[] {
   const links: LlmsLink[] = [
+    {
+      label: "Guide location benne Île-de-France",
+      path: "/location-benne-ile-de-france",
+      description: LOCATION_BENNE_IDF_META_DESCRIPTION,
+    },
+    {
+      label: "Guide DIB — déchets industriels banals",
+      path: "/dechets-dib",
+      description: DECHETS_DIB_META_DESCRIPTION,
+    },
     {
       label: "Index zones et communes",
       path: "/location-benne",

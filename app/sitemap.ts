@@ -38,6 +38,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.85,
     },
     {
+      url: `${base}/location-benne-ile-de-france`,
+      lastModified: contentRevision,
+      changeFrequency: "monthly",
+      priority: 0.88,
+    },
+    {
+      url: `${base}/dechets-dib`,
+      lastModified: contentRevision,
+      changeFrequency: "monthly",
+      priority: 0.87,
+    },
+    {
       url: `${base}/blog`,
       lastModified: contentRevision,
       changeFrequency: "monthly",

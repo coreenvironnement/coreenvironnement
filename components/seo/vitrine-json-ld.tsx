@@ -105,6 +105,24 @@ function buildFaqSchema(source: VitrineFaqSource) {
   return buildGeneralFaqSchema()
 }
 
+export type VitrineFaqSchemaItem = { q: string; r: string }
+
+function buildCustomFaqSchema(items: readonly VitrineFaqSchemaItem[]) {
+  if (items.length === 0) return null
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question" as const,
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer" as const,
+        text: item.r,
+      },
+    })),
+  }
+}
+
 function buildBreadcrumbListSchema(siteUrl: string, localPage?: LocalPage) {
   if (!localPage) return null
 
@@ -214,6 +232,7 @@ const DEFAULT_WEBSITE_NAME = SEO_BRAND_NAME
 export function VitrineJsonLd({
   localPage,
   faqSource = "general",
+  faqItems,
   websiteName = DEFAULT_WEBSITE_NAME,
   description,
 }: {
@@ -221,6 +240,8 @@ export function VitrineJsonLd({
   /** Conservé pour compatibilité des pages ; l’entité schema reste unique (#organization). */
   pagePath?: string
   faqSource?: VitrineFaqSource
+  /** FAQ visible sur la page : prioritaire sur faqSource pour le schéma FAQPage. */
+  faqItems?: readonly VitrineFaqSchemaItem[]
   websiteName?: string
   description?: string
 } = {}) {
@@ -231,6 +252,10 @@ export function VitrineJsonLd({
     (localPage ? buildLocalDescription(localPage) : DEFAULT_VARIANT.description)
   const schemaAudience = schemaAudienceFromFaqSource(faqSource)
 
+  const faqSchema = faqItems?.length
+    ? buildCustomFaqSchema(faqItems)
+    : buildFaqSchema(faqSource)
+
   const schemas = [
     buildWebSiteSchema(siteUrl, websiteName, resolvedDescription, organizationId),
     buildOrganizationSchema(siteUrl, {
@@ -238,7 +263,7 @@ export function VitrineJsonLd({
       description: resolvedDescription,
       schemaAudience,
     }),
-    buildFaqSchema(faqSource),
+    faqSchema,
     buildBreadcrumbListSchema(siteUrl, localPage),
   ].filter((schema): schema is NonNullable<typeof schema> => schema !== null)
 
