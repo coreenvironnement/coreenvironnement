@@ -44,7 +44,7 @@ export function ParticulierWastePicker({
                 src={option.imageSrc}
                 alt={option.imageAlt}
                 fill
-                className="object-cover"
+                className="object-cover object-center"
                 sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 220px"
               />
               <span

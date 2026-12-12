@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import Link from "next/link"
 
 import {
@@ -38,7 +40,7 @@ const UL = "mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-brand-m
 const CALLOUT =
   "mt-4 rounded-xl border border-brand-green/12 bg-brand-warm px-4 py-3 text-sm leading-relaxed text-brand-muted"
 
-function P({ children }: { children: string }) {
+function P({ children }: { children: ReactNode }) {
   return <p className={BODY}>{children}</p>
 }
 
@@ -118,7 +120,7 @@ export function VitrineLocationBenneIdfGuide() {
                 <P>
                   Louer une benne permet de centraliser tous vos déchets sur le lieu des travaux. Plus
                   besoin de stocker gravats, encombrants ou matériaux démontés dans le jardin ou sur le
-                  chantier : vous disposez d'un contenant dédié, livré chez vous.
+                  chantier : vous disposez d&apos;un contenant dédié, livré chez vous.
                 </P>
                 <p className="mt-4 text-base font-medium text-brand-navy">Les principaux avantages :</p>
                 <ul className={UL}>
@@ -132,18 +134,18 @@ export function VitrineLocationBenneIdfGuide() {
                 </ul>
                 <P>
                   Que vous meniez des travaux chez vous ou sur un chantier professionnel, la location de
-                  benne s'adapte à votre projet.
+                  benne s&apos;adapte à votre projet.
                 </P>
               </section>
 
               <section id="etapes" className={`mt-12 ${VITRINE_SCROLL_MARGIN_CLASS}`}>
-                <h2 className={H2}>Comment fonctionne la location d'une benne ? Les 4 étapes</h2>
+                <h2 className={H2}>Comment fonctionne la location d&apos;une benne ? Les 4 étapes</h2>
 
                 <h3 className={H3}>Étape 1 : identifier la nature de vos déchets</h3>
                 <P>
                   Avant de réserver, listez ce que vous allez jeter. Selon votre chantier, il peut
-                  s'agir de gravats (béton, briques, tuiles, carrelage), de DIB, de bois, de plâtre, de
-                  déchets verts ou d'encombrants. Précisez la composition dès la demande : tous les
+                  s&apos;agir de gravats (béton, briques, tuiles, carrelage), de DIB, de bois, de plâtre, de
+                  déchets verts ou d&apos;encombrants. Précisez la composition dès la demande : tous les
                   matériaux ne peuvent pas être mélangés dans une même benne. Consultez notre{" "}
                   <Link href="/location-benne/dechets-acceptes" className={LINK}>
                     guide déchets acceptés
@@ -156,21 +158,21 @@ export function VitrineLocationBenneIdfGuide() {
                   Le bon volume dépend de la quantité de déchets, mais aussi de leur poids. Les tailles
                   les plus courantes vont de 8 m³ (petits travaux, gravats) à 30 m³ (grands chantiers,
                   déchets légers). Une benne remplie de gravats peut atteindre sa limite de poids avant
-                  d'être pleine.
+                  d&apos;être pleine.
                 </P>
                 <P>
                   Un doute sur la taille ? Notre{" "}
                   <Link href="/location-benne/volume" className={LINK}>
                     guide volumes en m³
                   </Link>{" "}
-                  et l'équipe CORE Environnement vous aident à choisir.
+                  et l&apos;équipe CORE Environnement vous aident à choisir.
                 </P>
 
                 <h3 className={H3}>Étape 3 : organiser la livraison</h3>
                 <P>
-                  Une fois le devis validé, la benne est livrée à l'adresse et à la date convenues.
+                  Une fois le devis validé, la benne est livrée à l&apos;adresse et à la date convenues.
                   Prévoyez un emplacement accessible pour le camion. Les dimensions et conditions
-                  d'accès sont détaillées dans la rubrique{" "}
+                  d&apos;accès sont détaillées dans la rubrique{" "}
                   <Link href="/location-benne/volume" className={LINK}>
                     Conseils — volumes et accès
                   </Link>
@@ -180,16 +182,16 @@ export function VitrineLocationBenneIdfGuide() {
 
                 <h3 className={H3}>Étape 4 : enlèvement et traitement des déchets</h3>
                 <P>
-                  Quand la benne est pleine, l'enlèvement est organisé. Des rotations sont possibles sur
+                  Quand la benne est pleine, l&apos;enlèvement est organisé. Des rotations sont possibles sur
                   les chantiers productifs. Les déchets sont orientés vers des filières de tri,
                   valorisation ou traitement adaptées.
                 </P>
               </section>
 
               <section id="prix" className={`mt-12 ${VITRINE_SCROLL_MARGIN_CLASS}`}>
-                <h2 className={H2}>Quel est le prix d'une location de benne ?</h2>
+                <h2 className={H2}>Quel est le prix d&apos;une location de benne ?</h2>
                 <P>
-                  Il n'existe pas de tarif unique : le prix varie selon le volume, la nature et le poids
+                  Il n&apos;existe pas de tarif unique : le prix varie selon le volume, la nature et le poids
                   des déchets, la durée de location et la localisation du chantier. Pour comparer les
                   offres, vérifiez ce qui est compris : livraison, durée, enlèvement, tonnage inclus et
                   traitement.
@@ -232,7 +234,7 @@ export function VitrineLocationBenneIdfGuide() {
                 <P>
                   Pour aller plus loin sur le forfait et le poids : lire{" "}
                   <Link href="/blog/prix-location-benne" className={LINK}>
-                    comprendre le prix d'une location de benne
+                    comprendre le prix d&apos;une location de benne
                   </Link>
                   .
                 </P>
@@ -243,7 +245,7 @@ export function VitrineLocationBenneIdfGuide() {
                 <ul className={UL}>
                   <li>Benne à gravats : béton, briques, tuiles, carrelage et matériaux minéraux acceptés.</li>
                   <li>Benne DIB : déchets non dangereux en mélange autorisé dans la catégorie.</li>
-                  <li>Benne à bois, déchets verts, encombrants : selon l'offre et la filière.</li>
+                  <li>Benne à bois, déchets verts, encombrants : selon l&apos;offre et la filière.</li>
                 </ul>
                 <P>
                   Les déchets dangereux (amiante, solvants, produits chimiques) ne vont pas dans une benne
@@ -260,7 +262,7 @@ export function VitrineLocationBenneIdfGuide() {
                 <h3 className={H3}>Particuliers</h3>
                 <P>
                   Rénovation, démolition légère, débarras ou aménagement extérieur : commande et tarif TTC
-                  en ligne sur l'accueil particulier.
+                  en ligne sur l&apos;accueil particulier.
                 </P>
                 <h3 className={H3}>Professionnels</h3>
                 <P>
@@ -283,10 +285,10 @@ export function VitrineLocationBenneIdfGuide() {
               </section>
 
               <section id="zones" className={`mt-12 ${VITRINE_SCROLL_MARGIN_CLASS}`}>
-                <h2 className={H2}>Zone d'intervention : Île-de-France, Oise et Eure-et-Loir</h2>
+                <h2 className={H2}>Zone d&apos;intervention : Île-de-France, Oise et Eure-et-Loir</h2>
                 <P>
-                  Nous livrons dans les huit départements d'Île-de-France et intervenons aussi dans
-                  l'Oise (60) et l'Eure-et-Loir (28).
+                  Nous livrons dans les huit départements d&apos;Île-de-France et intervenons aussi dans
+                  l&apos;Oise (60) et l&apos;Eure-et-Loir (28).
                 </P>
                 <ul className={UL}>
                   {LOCATION_BENNE_IDF_DEPARTMENT_SLUGS.map((slug) => (
@@ -322,7 +324,7 @@ export function VitrineLocationBenneIdfGuide() {
               <section id="devis" className={`mt-12 ${VITRINE_SCROLL_MARGIN_CLASS}`}>
                 <h2 className={H2}>Demandez votre devis de location de benne</h2>
                 <P>
-                  Un projet en Île-de-France, dans l'Oise ou l'Eure-et-Loir ? Obtenez un tarif adapté et
+                  Un projet en Île-de-France, dans l&apos;Oise ou l&apos;Eure-et-Loir ? Obtenez un tarif adapté et
                   organisez la livraison de votre benne.
                 </P>
                 <div className="mt-6 flex flex-col items-start gap-4">

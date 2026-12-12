@@ -51,8 +51,8 @@ export const SITE_IMAGES = {
     gravats: "/images/tunnel-dechets-tas-gravats-renovation.webp",
     meubles: "/images/tunnel-dechets-debarras-meubles-domicile.webp",
     jardin: "/images/tunnel-dechets-verts-jardin.webp",
-    melange: "/images/tunnel-dechets-travaux-melange.webp",
-    terre: "/images/tunnel-dechets-terre-excavee-jardin.webp",
+    melange: "/images/tri/v2/tri-dechets-travaux-melanges-v2.webp",
+    terre: "/images/tri/v2/tri-terre-excavee-cailloux-v2.webp",
     bois: "/images/tunnel-dechets-bois-renovation.webp",
   },
   /** Vignettes tunnel commande professionnelle (WebP ≤400 px). */
@@ -70,6 +70,18 @@ export const SITE_IMAGES = {
     acides: "/images/tunnel-pro-dechet-acides-bases-corrosifs.webp",
     solvants: "/images/tunnel-pro-dechet-solvants-diluants.webp",
     peintures: "/images/tunnel-pro-dechet-peintures-colles-vernis.webp",
+  },
+  /** Vignettes tunnel tri v2 — référencer par carte, pas de remplacement global des clés proWaste partagées. */
+  triV2: {
+    boisANonTraite: "/images/tri/v2/tri-bois-a-non-traite-v2.webp",
+    boisBTraitePeint: "/images/tri/v2/tri-bois-b-traite-peint-v2.webp",
+    ferrailles: "/images/tri/v2/tri-ferrailles-chutes-metalliques-v2.webp",
+    papiersCarton: "/images/tri/v2/tri-papiers-cartons-tries-v2.webp",
+    plastiques: "/images/tri/v2/tri-films-flacons-plastique-v2.webp",
+    chiffonsSouilles: "/images/tri/v2/tri-chiffons-materiels-souilles-v2.webp",
+    emballagesVidesSouilles: "/images/tri/v2/tri-emballages-vides-souilles-v2.webp",
+    solvantsDiluants: "/images/tri/v2/tri-bidons-solvants-diluants-v2.webp",
+    peinturesCollesVernis: "/images/tri/v2/tri-pots-peintures-colles-vernis-v2.webp",
   },
   prixLocationBenneArticle: {
     cover: "/images/benne-chantier-allee-privee.webp",

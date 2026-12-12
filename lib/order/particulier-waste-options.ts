@@ -56,7 +56,7 @@ const PARTICULIER_WASTE_OPTIONS_RAW: readonly ParticulierWasteOption[] = [
     description: "Plusieurs matériaux à évacuer après vos travaux.",
     cardSubtitle: "Pour les déchets de travaux en mélange",
     imageSrc: SITE_IMAGES.waste.melange,
-    imageAlt: "Tas de déchets de travaux en mélange sur un chantier",
+    imageAlt: "",
     family: "gravats_melanges",
   },
   {
@@ -65,7 +65,7 @@ const PARTICULIER_WASTE_OPTIONS_RAW: readonly ParticulierWasteOption[] = [
     description: "Pour vos travaux de terrassement.",
     cardSubtitle: "Pour la terre et les cailloux (gravats propres)",
     imageSrc: SITE_IMAGES.waste.terre,
-    imageAlt: "Terre excavée et cailloux pour benne gravats propres",
+    imageAlt: "",
     family: "gravats_propres",
   },
   {

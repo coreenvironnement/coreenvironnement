@@ -1,3 +1,5 @@
+import type { ReactNode } from "react"
+
 import Link from "next/link"
 
 import {
@@ -37,7 +39,7 @@ const UL = "mt-3 list-disc space-y-2 pl-5 text-base leading-relaxed text-brand-m
 const CALLOUT =
   "mt-4 rounded-xl border border-brand-green/12 bg-brand-warm px-4 py-3 text-sm leading-relaxed text-brand-muted"
 
-function P({ children }: { children: string }) {
+function P({ children }: { children: ReactNode }) {
   return <p className={BODY}>{children}</p>
 }
 
@@ -118,7 +120,7 @@ export function VitrineDechetsDibGuide() {
                   Le sigle DIB signifie Déchets Industriels Banals. Cette appellation est couramment
                   utilisée par les professionnels de la collecte et du traitement des déchets pour
                   désigner les déchets non dangereux et non inertes issus des activités
-                  professionnelles, lorsqu'ils sont collectés en mélange.
+                  professionnelles, lorsqu&apos;ils sont collectés en mélange.
                 </P>
                 <P>
                   Les DIB sont notamment produits par les entreprises du bâtiment, les industries, les
@@ -126,13 +128,13 @@ export function VitrineDechetsDibGuide() {
                   centre de tri ou une installation adaptée après regroupement dans un contenant.
                 </P>
                 <P>
-                  Contrairement aux matières collectées séparément, les déchets DIB n'ont pas fait
-                  l'objet d'un tri préalable par catégorie ou constituent un flux résiduel en mélange
+                  Contrairement aux matières collectées séparément, les déchets DIB n&apos;ont pas fait
+                  l&apos;objet d&apos;un tri préalable par catégorie ou constituent un flux résiduel en mélange
                   après tri à la source.
                 </P>
                 <P>
                   Le terme DIB est une appellation professionnelle courante. Dans la réglementation,
-                  les notions de déchets d'activités économiques (DAE) et de déchets non dangereux
+                  les notions de déchets d&apos;activités économiques (DAE) et de déchets non dangereux
                   sont notamment utilisées.
                 </P>
               </section>
@@ -140,20 +142,20 @@ export function VitrineDechetsDibGuide() {
               <section id="exemples" className={`mt-12 ${VITRINE_SCROLL_MARGIN_CLASS}`}>
                 <h2 className={H2}>2. Quels sont les exemples de déchets DIB ?</h2>
                 <P>
-                  La composition dépend de l'activité, des opérations réalisées et des matières
-                  générées. Voici des exemples susceptibles d'être retrouvés dans une benne DIB,
-                  sous réserve des conditions d'acceptation de la filière.
+                  La composition dépend de l&apos;activité, des opérations réalisées et des matières
+                  générées. Voici des exemples susceptibles d&apos;être retrouvés dans une benne DIB,
+                  sous réserve des conditions d&apos;acceptation de la filière.
                 </P>
-                <h3 className={H3}>Les déchets d'emballage</h3>
+                <h3 className={H3}>Les déchets d&apos;emballage</h3>
                 <ul className={UL}>
-                  <li>Cartons d'emballage, films plastiques, housses de protection.</li>
+                  <li>Cartons d&apos;emballage, films plastiques, housses de protection.</li>
                   <li>Emballages souillés non dangereux, emballages composites non séparables.</li>
                   <li>Matériaux de conditionnement.</li>
                 </ul>
                 <h3 className={H3}>Les déchets de bois</h3>
                 <P>
                   Petits morceaux de bois, éléments de mobilier non dangereux, déchets de menuiserie,
-                  chutes de matériaux composites à base de bois — lorsqu'ils ne sont pas collectés
+                  chutes de matériaux composites à base de bois — lorsqu&apos;ils ne sont pas collectés
                   séparément. Les bois A et B triés disposent de filières dédiées.
                 </P>
                 <h3 className={H3}>Les déchets plastiques</h3>
@@ -167,7 +169,7 @@ export function VitrineDechetsDibGuide() {
                 </ul>
                 <p className={CALLOUT}>
                   À retenir : une benne DIB accueille des déchets non dangereux en mélange. Elle ne
-                  doit pas servir à évacuer indistinctement tous les déchets d'un chantier. Communiquez
+                  doit pas servir à évacuer indistinctement tous les déchets d&apos;un chantier. Communiquez
                   la composition au prestataire avant réservation. Voir aussi le{" "}
                   <Link href="/location-benne/dechets-acceptes" className={LINK}>
                     guide déchets acceptés
@@ -243,7 +245,7 @@ export function VitrineDechetsDibGuide() {
                   <li>Identifier les déchets produits et ce qui peut être collecté en mélange.</li>
                   <li>Respecter les consignes de tri pour les matières à filière séparée.</li>
                   <li>Prévoir un contenant adapté au volume et à la durée.</li>
-                  <li>Organiser enlèvements ou rotations pour éviter l'accumulation.</li>
+                  <li>Organiser enlèvements ou rotations pour éviter l&apos;accumulation.</li>
                   <li>Orienter le mélange vers une installation capable de le traiter.</li>
                 </ul>
               </section>
@@ -251,7 +253,7 @@ export function VitrineDechetsDibGuide() {
               <section id="location-benne" className={`mt-12 ${VITRINE_SCROLL_MARGIN_CLASS}`}>
                 <h2 className={H2}>6. Location de benne DIB : quelle solution choisir ?</h2>
                 <P>
-                  La location d'une benne DIB regroupe les déchets non dangereux en mélange sur le
+                  La location d&apos;une benne DIB regroupe les déchets non dangereux en mélange sur le
                   chantier ou le site. Volumes courants : 8 m³ (petits volumes), 10 m³ (intermédiaire),
                   15 à 20 m³ (volumes importants), 30 m³ (gros volumes légers).
                 </P>
@@ -288,8 +290,8 @@ export function VitrineDechetsDibGuide() {
                   filières adaptées.
                 </P>
                 <P>
-                  Intervention dans les huit départements d'Île-de-France, ainsi que l'Oise (60) et
-                  l'Eure-et-Loir (28).
+                  Intervention dans les huit départements d&apos;Île-de-France, ainsi que l&apos;Oise (60) et
+                  l&apos;Eure-et-Loir (28).
                 </P>
                 <ul className={UL}>
                   {DECHETS_DIB_DEPARTMENT_SLUGS.map((slug) => (
